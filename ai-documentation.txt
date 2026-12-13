@@ -1,160 +1,40 @@
-# 12-13-2026 
-- asked Gemini to help build a custom .gitignore based on my environment build & positron
-
-- asked Gemini & Claude Opus 5.5 about 
-"WARNING: overwriting environment variables set in the machine
-overwriting variable ['TYPST_FONT_PATHS', 'TYPST_PACKAGE_PATH']" 
-after activating environment, 
-discovered it could possibly be due to a setting I accidentally changed in positron
-
+# 12-13-2026
+ 
+(Entries cleaned and formatted with Claude Opus 5.5.)
+ 
+--Gemini--
+Prompt: Build a custom .gitignore for my conda environment and Positron.
+Answer: .gitignore covering env files, conda, editor files, Quarto/knitr, Jupyter, Python and R.
+ 
+--Gemini + Claude Opus 5.5--
+Prompt: What does the TYPST "overwriting environment variables" warning mean after activating my environment?
+Answer: Harmless; the environment was being activated twice. Removed the duplicate mamba init block from ~/.zshrc.
+ 
 --Claude Opus 5.5--
-
-Prompt: 
-
-can you make me a really nice yaml header for my quarto doc?
-
-Answer:
-
----
-title: "Project Title"
-author: " "
-date: today
-engine: knitr
-format:
-  html:
-    toc: true
-    code-fold: true
-    df-print: paged
-    embed-resources: true
-  typst:
-    toc: true
-execute:
-  warning: false
-  message: false
----
-
+Prompt: Why does Quarto rendering exit my environment?
+Answer: Added a ~/.zshrc snippet so Positron terminals and Quarto rendering use proj_03-environment.
+ 
 --Claude Opus 5.5--
-
-Prompt:
-
-asked why my quarto rendering exits the virtual environment
-
-Answer: 
-
-gave code to change setting to properly point positron at environment
-
-
+Prompt: Make a simple Quarto YAML header for R.
+Answer: Header with title, author, date, engine: knitr, toc, code-fold and df-print: paged; fixed a duplicated toc key error.
+ 
 --Claude Opus 5.5--
-
-Prompt: 
-
-why does it say other formats and how to update my gitignore temporarily to ignore the rendered outputs
-
-Answer: 
-Why "Other Formats" shows up: your header lists two formats, html and typst.
-
-...
-
-Then add the rules to .gitignore, inside a clearly marked block so it's easy to find and delete later. Run this from anywhere in your project:
-
-bash
-cat >> "$(git rev-parse --show-toplevel)/.gitignore" << 'EOF'
-
-# >>> TEMP: ignore Quarto rendered outputs (remove when generating reports)
-**/quarto_docs/*.html
-**/quarto_docs/*.pdf
-**/quarto_docs/*_files/
-**/.quarto/
-# <<< TEMP
-EOF
-
-Run git status, and the rendered files should no longer be listed.
-
-When you need the reports again, open .gitignore and delete everything from # >>> TEMP through # <<< TEMP. The rendered files will show up in git status again, ready to add and commit.
-
-You can keep .quarto/ ignored permanently. It's only Quarto's cache and never needs committing, so you can leave that one line in place when you delete the rest.
-
-
+Prompt: How do I temporarily ignore rendered Quarto outputs?
+Answer: A marked TEMP block in .gitignore for rendered HTML, PDF and _files/ folders.
+ 
 --Claude Opus 5.5--
-
-Prompt: 
-
-ERROR: YAMLException: duplicated mapping key (quarto_docs/analysis_stage01.qmd, 10:5)
- 9:     embed-resources: true
-10:     toc: true
-       ~~
-11: execute:
-
-Answer: 
-
-The error means toc: true appears twice under html:. YAML doesn't allow the same key twice in one block. Most likely the typst: line was deleted, so typst's toc: true ended up sitting under html:.
-
-
---Claude Opus 5.5-- 
-
-Prompt: 
-
-for big datasets what is the best practice to include them on github?
-
-... 
-
-just a zip no
-
-...
-
-it does not mess up the thing right? affect the data?
-
-...
-
-
-Answer:
-
-Yes. Ignore the unzipped data and keep the zip tracked. Add these lines to .gitignore, adjusting the folder names to match yours:
-
-...
-
-Or append them in one go from your project folder:
-
-cat >> "$(git rev-parse --show-toplevel)/.gitignore" << 'EOF'
-
-# Unzipped data (rebuilt from data/data.zip)
-data/raw/
-
-# Mac junk
-.DS_Store
-__MACOSX/
-EOF
-
-Then commit the zip and the updated .gitignore:
-
-bash
-git add .gitignore data/data.zip
-git commit -m "Add zipped dataset"
-
-
+Prompt: Best practice for storing large datasets on GitHub? Is a zip fine?
+Answer: Commit data/data.zip (zipping is lossless) and ignore the unzipped data/raw/.
+ 
 --Claude Opus 5.5--
-
-Prompt (paraphrased): how to set up environment for this kind of data and general planning 
-
-Answer (paraphrased): Binder needs a good environment to work from, for efficiency, get that fixed and pin down the versions
-
-
+Prompt: Which packages do I need for mostly-R analysis, and how do I pin them?
+Answer: Cleaned and pinned environment.yml; added r-rmarkdown, r-fixest, r-janitor, r-slider, r-modelsummary and r-testthat.
+ 
 --Claude Opus 5.5--
-
-Prompt (paraphrased): quarto website planning
-
-Answer (paraphrased):  add # --- Quarto website output ---
-/_site/ to .gitignore and set embed-resources to false
-
+Prompt: Plan the Makefile, Binder and Quarto website for the assignment requirements.
+Answer: Minimal project structure; publish with quarto publish gh-pages; add /_site/ to .gitignore.
+ 
 --Claude Opus 5.5--
-
-Prompt (paraphrased): given that these are my committed questions/hypotheses, 
-and my current project structure, and the necessary components of the project, can you make a starter README?
-
-Answer (paraphrased): created README
-
---Claude Opus 5.5--
-
-Prompt (paraphrased): dependency tracking advice
-
-Answer (paraphrased): pin in environment and standard practice on the qmd code snippet
+Prompt: Make a simple starter README based on my research questions and project structure.
+Answer: Starter README with badges, overview, Quick Start, data section and structure tree.
+ 
