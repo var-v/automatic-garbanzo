@@ -28,3 +28,27 @@ Data storage:
 - Really unlikely for a CSV, but worth checking.
 
 
+---Possible methods---
+
+Summary statistics:
+
+- Contingency tables
+- Relative frequencies
+- Five-number summaries
+- Time series charts
+- Boxplots
+
+Inferential statistics:
+
+- Regression discontinuity
+- Difference in differences 
+- Difference in discontinuities
+- Hypothesis testing
+    1. HA: There is evidence of a deterrence effect
+    2. HA: The deterrence effect changes over time with the crime trend
+- Regression
+- Two-stage least squares
+- Instrumental variables?
+- Certain methods work best for time-series data
+
+
