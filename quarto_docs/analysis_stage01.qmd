@@ -12,6 +12,11 @@ execute:
   message: false
 ---
 
-```{r}
 
+## Session Info
+
+```{r}
+#| label: session-info
+sessionInfo()
 ```
+

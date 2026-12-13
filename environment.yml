@@ -5,34 +5,34 @@ channels:
 dependencies:
   # --- Core ---
   - python=3.12
-  - r-base
-  - quarto
-  - make
+  - r-base=4.5.3
+  - quarto=1.11.9
+  - make=4.4
 
   # --- Jupyter / Binder ---
-  - jupyterlab
-  - nbconvert
-  - r-irkernel
+  - jupyterlab=4.6
+  - nbconvert=7.18
+  - r-irkernel=1.3
 
   # --- R: data & documents ---
-  - r-tidyverse       # dplyr, ggplot2, lubridate, readr, ...
-  - r-janitor         # cleaning column names, quick tabulations
-  - r-rmarkdown
-  - r-knitr
-  - r-testthat
+  - r-tidyverse=2.0
+  - r-janitor=2.2
+  - r-rmarkdown=2.32
+  - r-knitr=1.52
 
   # --- R: analysis ---
-  - r-fixest          # regression, diff-in-diff, IV/2SLS
-  - r-slider          # rolling averages for time trends
+  - r-fixest=0.14     # regression, diff-in-diff, IV/2SLS
+  - r-slider=0.3      # rolling averages
 
-  # --- R: tables & figures ---
-  - r-ggplot2
-  - r-gt
-  - r-modelsummary
-  - r-gridextra
+  # --- R: tables, figures & tests ---
+  - r-ggplot2=4.0
+  - r-gt=1.4
+  - r-modelsummary=2.6
+  - r-gridextra=2.3
+  - r-testthat=3.3    # function tests
 
   # --- Python ---
-  - pandas
-  - matplotlib
-  - seaborn
-  - openpyxl
+  - pandas=3.1
+  - matplotlib=3.11
+  - seaborn=0.13
+  - openpyxl=3.1

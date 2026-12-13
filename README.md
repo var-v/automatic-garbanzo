@@ -41,6 +41,15 @@ make publish    # publish the website to GitHub Pages
  
 Run `make clean` to remove generated outputs.
  
+
+## Tested With
+
+- Positron 2026.11.1
+- R 4.5 · Python 3.12 · Quarto 1.11.9
+- macOS (Apple Silicon)
+
+Exact package versions are pinned in [`environment.yml`](environment.yml).
+
 ## Data
  
 Source: [link to police transparency logs]
