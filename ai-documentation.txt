@@ -1,2 +1,4 @@
 # 12-13-2026 
 - asked Gemini to help build a custom .gitignore based on my environment build & positron
+- asked Gemini & Claude Opus 5.5 about "WARNING: overwriting environment variables set in the machine
+overwriting variable ['TYPST_FONT_PATHS', 'TYPST_PACKAGE_PATH']" after activating environment, discovered it could possibly be due to a setting I accidentally changed in positron
