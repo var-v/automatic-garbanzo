@@ -1,23 +1,38 @@
 name: proj_03-environment
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
-  - python=3.14
-  - jupyterlab
-  - make
-  - pandoc
-  - r-tidyverse
-  - r-gtable
-  - r-gt
+  # --- Core ---
+  - python=3.12
   - r-base
-  - nbconvert
-  - r-gridextra
-  - r-ggplot2
-  - r-markdown
-  - r-knitr
-  - r-irkernel
-  - pandas
-  - seaborn
-  - matplotlib
-  - openpyxl
   - quarto
+  - make
+
+  # --- Jupyter / Binder ---
+  - jupyterlab
+  - nbconvert
+  - r-irkernel
+
+  # --- R: data & documents ---
+  - r-tidyverse       # dplyr, ggplot2, lubridate, readr, ...
+  - r-janitor         # cleaning column names, quick tabulations
+  - r-rmarkdown
+  - r-knitr
+
+  # --- R: analysis ---
+  - r-fixest          # regression, diff-in-diff, IV/2SLS
+  - r-rdrobust        # regression discontinuity
+  - r-slider          # rolling averages for time trends
+
+  # --- R: tables & figures ---
+  - r-ggplot2
+  - r-gt
+  - r-modelsummary
+  - r-gridextra
+
+  # --- Python ---
+  - pandas
+  - matplotlib
+  - seaborn
+  - openpyxl

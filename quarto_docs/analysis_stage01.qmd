@@ -6,9 +6,12 @@ format:
     toc: true
     code-fold: true
     df-print: paged
-    embed-resources: true
+    embed-resources: false
 execute:
   warning: false
   message: false
 ---
 
+```{r}
+
+```

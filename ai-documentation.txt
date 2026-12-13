@@ -130,3 +130,18 @@ Then commit the zip and the updated .gitignore:
 bash
 git add .gitignore data/data.zip
 git commit -m "Add zipped dataset"
+
+
+--Claude Opus 5.5--
+
+Prompt (paraphrased): how to set up environment for this kind of data and general planning 
+
+Answer (paraphrased): Binder needs a good environment to work from, for efficiency, get that fixed and pin down the versions
+
+
+--Claude Opus 5.5--
+
+Prompt (paraphrased): quarto website planning
+
+Answer (paraphrased):  add # --- Quarto website output ---
+/_site/ to .gitignore and set embed-resources to false
