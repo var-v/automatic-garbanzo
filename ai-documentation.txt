@@ -78,3 +78,8 @@ Answer: Put the CSVs in data/raw/, zip the contents into data/data.zip (11 MB vs
 --Claude Opus 5.5--
 Prompt: How do I record the data source and download date/time in the README?
 Answer: Updated the README Data section with the ArcGIS Online source (owner: gis_apiservice_pd), download date and time (December 13, 2026, 3:42 PM PST) and a table of the three files.
+
+--Claude Opus 5.5--
+Prompt: Command to zip the data and commit it.
+Answer: zip the contents of data/raw/ into data/data.zip (excluding .DS_Store), 
+check the size with ls -lh, and commit with "Add zipped BPD datasets".
