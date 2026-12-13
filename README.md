@@ -71,9 +71,12 @@ proj_03/
 │   └── figures/                     # saved plots for the report
 ├── scripts/
 │   ├── r/
-│   │   ├── functions.R              # documented analysis functions
+│   │   ├── clean.R                  # parse_datetime_clean(), load_and_clean()
+│   │   ├── aggregate.R              # count_by_beat_week()
+│   │   ├── analyze.R                # model and test functions
+│   │   ├── plot.R                   # plot_trend()
 │   │   └── test_functions.R         # tests for each function
-│   └── python/                      # Python scripts (if any)
+│   └── python/                      # Python scripts 
 ├── quarto_docs/
 │   └── analysis_stage01.qmd         # analysis notebook
 ├── jupyter_nb_docs/                 # Binder notebook
