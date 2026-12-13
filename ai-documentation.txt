@@ -145,3 +145,10 @@ Prompt (paraphrased): quarto website planning
 
 Answer (paraphrased):  add # --- Quarto website output ---
 /_site/ to .gitignore and set embed-resources to false
+
+--Claude Opus 5.5--
+
+Prompt (paraphrased): given that these are my committed questions/hypotheses, 
+and my current project structure, and the necessary components of the project, can you make a starter README?
+
+Answer (paraphrased): created README
