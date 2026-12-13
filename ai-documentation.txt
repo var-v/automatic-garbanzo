@@ -44,3 +44,23 @@ Prompt: Commands to create the folders and files in my README structure tree; as
 Answer: mkdir/touch commands for output/data, output/figures, functions.R, test_functions.R, index.qmd, about.qmd, _quarto.yml and postBuild; 
 renamed analysis_stage01.qmd to analysis.qmd with git mv; 
 made postBuild executable. Commit: "Scaffold project structure to match README".
+
+--Claude Opus 5.5--
+Prompt: How would a deterrence effect show up? What do studies usually measure it by?
+Answer: Less crime where/when patrol increases vs. comparable places/times; patrol measured by officer-initiated activity, crime by citizen-reported incidents/calls, counted per area per time period.
+
+--Claude Opus 5.5--
+Prompt: I need 3 datasets.
+Answer: Berkeley PD stop data (patrol), calls for service (public demand), and crime incidents (outcome), joined by police beat and week.
+
+--Claude Opus 5.5--
+Prompt: The data is messy.
+Answer: Keep only date, location (beat) and type; aggregate to beat-week counts; drop and record rows with missing dates/beats.
+
+--Claude Opus 5.5--
+Prompt: The data has datetime bugs; what's a smooth solution?
+Answer: One parse_datetime_clean() function using lubridate::parse_date_time with multiple formats and a fixed time zone, reporting unparsed values, plus a matching testthat test.
+
+--Claude Opus 5.5--
+Prompt: Do I need at least four R scripts?
+Answer: The requirement is four functions, not four scripts; one functions.R plus test_functions.R is enough, or split by purpose for organization.
