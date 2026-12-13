@@ -64,3 +64,17 @@ Answer: One parse_datetime_clean() function using lubridate::parse_date_time wit
 --Claude Opus 5.5--
 Prompt: Do I need at least four R scripts?
 Answer: The requirement is four functions, not four scripts; one functions.R plus test_functions.R is enough, or split by purpose for organization.
+
+--Claude Opus 5.5--
+Prompt: Would these three datasets work? Keep the plan simple, with a reason for each choice.
+Answer: Patrol = officer-initiated security checks (excluding HQ); 
+crime = de-duplicated cases without narcotics/warrants; block x week, 2021-2026; 
+last week's patrol with block and week fixed effects; use of force citywide as context.
+
+--Claude Opus 5.5--
+Prompt: What's the plan to zip and work on the data? Does it even need to be zipped?
+Answer: Put the CSVs in data/raw/, zip the contents into data/data.zip (11 MB vs. 59 MB for the largest raw file), commit it; clean in clean.R and save cleaned data to output/data/.
+
+--Claude Opus 5.5--
+Prompt: How do I record the data source and download date/time in the README?
+Answer: Updated the README Data section with the ArcGIS Online source (owner: gis_apiservice_pd), download date and time (December 13, 2026, 3:42 PM PST) and a table of the three files.

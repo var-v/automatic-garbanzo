@@ -52,7 +52,13 @@ Exact package versions are pinned in [`environment.yml`](environment.yml).
 
 ## Data
  
-Source: [link to police transparency logs]
+Source: Berkeley Police Department, published on [ArcGIS Online](https://www.arcgis.com/home/search.html?restrict=false&sortField=relevance&sortOrder=desc&searchTerm=owner%3A%22gis_apiservice_pd%22&mode=keyword#content) (owner: `gis_apiservice_pd`), downloaded December 13, 2026 at 3:42 PM PST.
+
+| File | Contents |
+|---|---|
+| `callsforservice_pst.csv` | Calls for service, 2021–2026 |
+| `bpd_cases_data.csv` | Reported cases, 2016–2026 |
+| `use_of_force.csv` | Use of force incidents, 2021–2026 |
  
 The raw CSVs are stored in `data/data.zip` and unzipped into `data/raw/`, which is not tracked by Git.
  
