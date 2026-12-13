@@ -88,3 +88,45 @@ ERROR: YAMLException: duplicated mapping key (quarto_docs/analysis_stage01.qmd, 
 Answer: 
 
 The error means toc: true appears twice under html:. YAML doesn't allow the same key twice in one block. Most likely the typst: line was deleted, so typst's toc: true ended up sitting under html:.
+
+
+--Claude Opus 5.5-- 
+
+Prompt: 
+
+for big datasets what is the best practice to include them on github?
+
+... 
+
+just a zip no
+
+...
+
+it does not mess up the thing right? affect the data?
+
+...
+
+
+Answer:
+
+Yes. Ignore the unzipped data and keep the zip tracked. Add these lines to .gitignore, adjusting the folder names to match yours:
+
+...
+
+Or append them in one go from your project folder:
+
+cat >> "$(git rev-parse --show-toplevel)/.gitignore" << 'EOF'
+
+# Unzipped data (rebuilt from data/data.zip)
+data/raw/
+
+# Mac junk
+.DS_Store
+__MACOSX/
+EOF
+
+Then commit the zip and the updated .gitignore:
+
+bash
+git add .gitignore data/data.zip
+git commit -m "Add zipped dataset"
