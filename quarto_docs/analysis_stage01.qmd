@@ -1,0 +1,15 @@
+---
+title: "Analysis, Stage 1"
+engine: knitr
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: paged
+    embed-resources: true
+    toc: true
+execute:
+  warning: false
+  message: false
+---
+

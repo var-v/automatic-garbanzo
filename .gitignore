@@ -41,3 +41,9 @@ dist/
 .Ruserdata
 .Rproj.user/
 rsconnect/
+# >>> TEMP: ignore Quarto rendered outputs (remove when generating reports)
+**/quarto_docs/*.html
+**/quarto_docs/*.pdf
+**/quarto_docs/*_files/
+**/.quarto/
+# <<< TEMP
