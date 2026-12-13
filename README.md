@@ -75,7 +75,7 @@ proj_03/
 │   │   └── test_functions.R         # tests for each function
 │   └── python/                      # Python scripts (if any)
 ├── quarto_docs/
-│   └── analysis.qmd                 # analysis notebook
+│   └── analysis_stage01.qmd         # analysis notebook
 ├── jupyter_nb_docs/                 # Binder notebook
 ├── reports/                         # PDF export of the report
 ├── index.qmd                        # main report (website home page)
