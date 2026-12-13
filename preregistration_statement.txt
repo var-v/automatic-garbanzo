@@ -1,3 +1,5 @@
-Is there evidence of a "deterrence effect" in the data? 
+Question 1: Is there evidence of a "deterrence effect" in the data? 
 
 In criminology, the deterrence effect is the idea that increased patrol helps prevent the occurrence of crime.
+
+Question 2: Is it possible to see how this deterrence effect changes over time, and how that relates to trends in crime?
