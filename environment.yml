@@ -1,0 +1,24 @@
+name: proj_03-environment
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - seaborn
+  - r-knitr
+  - r-gt
+  - r-ggplot2
+  - jupyterlab
+  - make
+  - pandoc
+  - pandas
+  - matplotlib
+  - quarto
+  - r-gridextra
+  - r-irkernel
+  - r-markdown
+  - openpyxl
+  - r-gtable
+  - nbconvert
+  - r-base
+  - r-tidyverse
+prefix: /Users/varv/miniforge3/envs/proj_03-environment
