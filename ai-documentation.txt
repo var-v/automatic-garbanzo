@@ -73,3 +73,18 @@ Run git status, and the rendered files should no longer be listed.
 When you need the reports again, open .gitignore and delete everything from # >>> TEMP through # <<< TEMP. The rendered files will show up in git status again, ready to add and commit.
 
 You can keep .quarto/ ignored permanently. It's only Quarto's cache and never needs committing, so you can leave that one line in place when you delete the rest.
+
+
+--Claude Opus 5.5--
+
+Prompt: 
+
+ERROR: YAMLException: duplicated mapping key (quarto_docs/analysis_stage01.qmd, 10:5)
+ 9:     embed-resources: true
+10:     toc: true
+       ~~
+11: execute:
+
+Answer: 
+
+The error means toc: true appears twice under html:. YAML doesn't allow the same key twice in one block. Most likely the typst: line was deleted, so typst's toc: true ended up sitting under html:.
