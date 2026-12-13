@@ -19,6 +19,7 @@ dependencies:
   - r-janitor         # cleaning column names, quick tabulations
   - r-rmarkdown
   - r-knitr
+  - r-testthat
 
   # --- R: analysis ---
   - r-fixest          # regression, diff-in-diff, IV/2SLS
