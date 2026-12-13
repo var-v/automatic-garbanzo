@@ -23,7 +23,6 @@ dependencies:
 
   # --- R: analysis ---
   - r-fixest          # regression, diff-in-diff, IV/2SLS
-  - r-rdrobust        # regression discontinuity
   - r-slider          # rolling averages for time trends
 
   # --- R: tables & figures ---
