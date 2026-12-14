@@ -3,19 +3,108 @@ title: "Plot"
 engine: knitr
 format:
   html:
+    theme: lux
     toc: true
+    number-sections: true
     code-fold: true
     df-print: paged
-    embed-resources: false
+    include-in-header:
+      text: |
+        <style>
+          th { text-transform: none !important; }
+        </style>
 execute:
   warning: false
   message: false
 ---
+## Setup
+```{r}
+set.seed(123)
+library(tidyverse)
+```
 
+## Read the panel
+```{r}
+panel <- readRDS("../output/data/panel_block_week.rds")
+head(panel, n = 5)
+```
+
+## Functions
+```{r}
+# Purpose: draw a weekly count as a line over time.
+# Input: weekly, a data frame with columns week and n; y_label, a character label.
+# Output: a ggplot object.
+plot_weekly <- function(weekly, y_label) {
+  ggplot(weekly, aes(x = week, y = n)) +
+    geom_line() +
+    labs(x = NULL, y = y_label) +
+    theme_minimal()
+}
+```
+
+## Weekly totals
+```{r}
+weekly <- panel |>
+  group_by(week) |>
+  summarize(patrol = sum(patrol),
+            crime  = sum(crime),
+            force  = first(force_citywide))
+head(weekly, n = 5)
+```
+
+## Patrol over time
+```{r}
+fig_patrol <- plot_weekly(select(weekly, week, n = patrol), "Security checks per week")
+fig_patrol
+```
+
+## Crime over time
+```{r}
+fig_crime <- plot_weekly(select(weekly, week, n = crime), "Public-reported cases per week")
+fig_crime
+```
+
+## Use of force over time
+```{r}
+fig_force <- plot_weekly(select(weekly, week, n = force), "Use of force incidents per week")
+fig_force
+```
+
+## Patrol and crime by block
+Each point is one block, with its totals over the whole period.
+
+```{r}
+by_block <- panel |>
+  group_by(block) |>
+  summarize(patrol = sum(patrol),
+            crime  = sum(crime))
+
+fig_blocks <- ggplot(by_block, aes(x = patrol, y = crime)) +
+  geom_point(alpha = 0.3) +
+  labs(x = "Total security checks", y = "Total public-reported cases") +
+  theme_minimal()
+fig_blocks
+```
+
+```{r}
+cor(by_block$patrol, by_block$crime)
+```
+
+## Save
+```{r}
+ggsave("../output/figures/fig01_patrol_weekly.png", fig_patrol, width = 8, height = 4)
+ggsave("../output/figures/fig02_crime_weekly.png",  fig_crime,  width = 8, height = 4)
+ggsave("../output/figures/fig03_force_weekly.png",  fig_force,  width = 8, height = 4)
+ggsave("../output/figures/fig04_patrol_crime_by_block.png", fig_blocks, width = 6, height = 5)
+```
 
 ## Session Info
 
+::: {.callout-note collapse="true" title="Show session info"}
 ```{r}
 #| label: session-info
-sessionInfo()
+R.version.string
+info <- sessionInfo()
+sapply(info$otherPkgs, function(pkg) pkg$Version)
 ```
+:::

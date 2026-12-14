@@ -173,3 +173,11 @@ Answer: Join patrol and crime on block and week with explicit by =, complete() s
 --Claude Fable 5.2--
 Prompt: Write aggregate.qmd.
 Answer: Reads cleaned data, builds the block-week panel with count_by_block_week() and add_patrol_lags(), checks the join, drops partial weeks, adds citywide use of force by week, saves panel_block_week.rds.
+
+--Claude Fable 5.2--
+Prompt: Write analyze.qmd.
+Answer: Three fepois models with block and week fixed effects (main with last week's patrol, placebo with next week's, and the effect by year), summarized as estimates, 95% intervals and percent change, saved to model_results.rds.
+
+--Claude Fable 5.2--
+Prompt: Should plotting come before the analysis?
+Answer: Yes; order is clean, aggregate, plot, analyze. Wrote plot.qmd with weekly patrol, crime and use of force trends and a block-level patrol vs. crime scatter, saved to output/figures/.
