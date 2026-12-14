@@ -13,6 +13,8 @@ format:
         </style>
 ---
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/var-v/automatic-garbanzo/HEAD)
+
 ## Questions
 
 In criminology, the deterrence effect is the idea that more police patrol prevents crime. This project asked two preregistered questions:
@@ -20,7 +22,17 @@ In criminology, the deterrence effect is the idea that more police patrol preven
 1. Is there evidence of a deterrence effect in the data?
 2. How does the deterrence effect change over time, and how does that relate to trends in crime?
 
-## Data
+## Preregistration
+
+The [preregistration](preregistration_statement.qmd) was written before the analysis began. It defines the deterrence effect, poses the two questions, and states two hypotheses: that there is evidence of a deterrence effect, and that it changes over time with the crime trend. It lists possible methods, from summary statistics such as contingency tables and time series charts to designs such as regression discontinuity and difference in differences. It also limits AI to simple coding templates, so the code could be checked.
+
+## Functions
+
+The analysis runs in this order. Each notebook saves its results for the next.
+
+### Clean
+
+[Clean](quarto_docs/clean.qmd): read, inspect and clean the three datasets.
 
 The data are three public Berkeley Police Department logs, downloaded on December 13, 2026:
 
@@ -30,11 +42,19 @@ The data are three public Berkeley Police Department logs, downloaded on Decembe
 | Cases | Crime: theft, burglary, robbery and assault cases |
 | Use of force | Cleaned and plotted, not used in the analysis |
 
-All three were limited to the weeks they share, from February 22, 2021 to December 6, 2026, and activity logged at police headquarters was removed. The [Clean](quarto_docs/clean.qmd) notebook lists every cleaning choice.
+All three were limited to the weeks they share, from February 22, 2021 to December 6, 2026, and activity logged at police headquarters was removed. The Clean notebook lists every cleaning choice and defines each variable.
 
 These are records, not direct measures. A security check is logged by an officer, and a case exists only if a crime was reported.
 
-## What the data shows
+### Aggregate
+
+[Aggregate](quarto_docs/aggregate.qmd): count patrol and crime by block and week.
+
+Patrol and crime are joined on block and week, and a block and week with no events counts as zero. The notebook checks that there is one row per block and week, and that no events were lost or duplicated. Use of force has no address, so it is added as a citywide count per week.
+
+### Plot
+
+[Plot](quarto_docs/plot.qmd): describe patrol and crime over time and across blocks.
 
 ![Security checks per week](output/figures/fig01_patrol_weekly.png)
 
@@ -46,22 +66,31 @@ Patrol and crime moved in different directions over the period. Reported crime r
 
 This is a description, not a test. It does not show that patrol caused the change in crime.
 
-## Why there is no test of deterrence
+### Analyze
+
+[Analyze](quarto_docs/analyze.qmd): exploratory model results.
 
 Police are sent where crime already is, so patrol and crime are linked for reasons that have nothing to do with deterrence. Testing deterrence needs a design that uses a change in patrol that crime did not cause, such as the regression discontinuity or difference-in-differences designs named in the preregistration.
 
-The model in the [Analyze](quarto_docs/analyze.qmd) notebook does not use such a design. It also came after the data had been explored many times, so any test chosen now would be shaped by what had already been seen. Its results are exploratory only. The [case study](quarto_docs/analysis_stage01.qmd) explains how this happened.
+The model in the Analyze notebook does not use such a design. It also came after the data had been explored many times, so any test chosen now would be shaped by what had already been seen. Its results are exploratory only.
+
+## Stage 1
+
+The [case study](quarto_docs/analysis_stage01.qmd) explains how this happened. AI was asked for code templates, but it made the design decisions: the measures, the block-by-week unit, the cleaning rules and the model. It did not flag that these left the preregistered plan. On seeing that the model could not test the question, the analyst stopped the analysis, had each notebook reviewed against introductory statistics, and restricted the project to description. The case study lists the errors at each stage and the lessons for using AI in statistics.
+
+## Stage 2
+
+[An example of what went wrong](quarto_docs/analysis_stage02.qmd): coding by hand catches the first major error. The cleaning was redone by hand from the raw files. The AI version had dropped rows with missing values, mostly based on one variable, and then used that variable as a foundation for the analysis. Here, columns with missing values are dropped instead, so every observation is kept, and rows are dropped only for a recorded reason.
 
 ## Answers
 
 1. **Is there evidence of a deterrence effect?** This data, analyzed this way, cannot show evidence for or against one.
 2. **How does it change over time?** No effect was estimated, so its change over time cannot be described. Patrol and crime moved in different directions over time, but that pattern alone does not show deterrence.
 
-## Notebooks
+## About
 
-The analysis runs in this order. Each notebook saves its results for the next.
+[About](about.qmd): reflections on trade-offs, using AI for statistics, and going back to basic methodology.
 
-1. [Clean](quarto_docs/clean.qmd): read, inspect and clean the three datasets.
-2. [Aggregate](quarto_docs/aggregate.qmd): count patrol and crime by block and week.
-3. [Plot](quarto_docs/plot.qmd): describe patrol and crime over time and across blocks.
-4. [Analyze](quarto_docs/analyze.qmd): exploratory model results.
+## AI log
+
+[AI log](ai_documentation.qmd): how AI was used throughout the project.

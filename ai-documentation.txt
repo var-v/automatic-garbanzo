@@ -411,3 +411,11 @@ Answer: Added a "How the variables are defined" table to each, with nothing else
 --Claude Opus 5.5--
 Prompt: This shows that you did check the join?
 Answer: Partly. aggregate.qmd checks that the panel has one row per block and week and that no events were lost or duplicated. It does not check whether the same block is written the same way in calls and cases. The earlier claim that the join key was "never checked" was too broad; corrected to "checked for lost or duplicated events, but not for matching block names."
+
+--Claude Opus 5.5--
+Prompt: Look at the rendered site pages (PDFs).
+Answer: The site builds and works: every page rendered, the figures show, the join checks were all TRUE, and the AI log page shows [model] in place of names. To fix: literal ** on the preregistration page (spaces inside the bold markers), three spacing typos on the About page, no Binder badge image on the site, and the OpenStax sentence still missing from the Stage 1 Limitations. Flagged for the author: the About page says the AI realized inference was not possible, but the author made that decision; the "...1" column is a leftover row number from the CSV export.
+
+--Claude Opus 5.5--
+Prompt: Make the index cover all the pages in navbar order.
+Answer: index.qmd now summarizes each page in navbar order: questions, preregistration, the four Functions notebooks, Stage 1, Stage 2, answers, About and AI log. The author's original sentences are kept; the Binder badge is added at the top; variable definitions stay on the Clean page.
