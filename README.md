@@ -6,10 +6,10 @@
  
 *Does increased police patrol prevent crime, and how does that change over time?*
  
-STAT 159 · Fall 2026 
+STAT 159 · Fall 2026
  
-[![Website](https://img.shields.io/badge/website-online-2ea44f)](https://[user].github.io/[repo])
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/[user]/[repo]/HEAD)
+[![Website](https://img.shields.io/badge/website-online-2ea44f)](https://var-v.github.io/automatic-garbanzo)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/var-v/automatic-garbanzo/HEAD)
 ![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
 ![Quarto](https://img.shields.io/badge/Quarto-75AADB?logo=quarto&logoColor=white)
  
@@ -20,26 +20,39 @@ STAT 159 · Fall 2026
 In criminology, the *deterrence effect* is the idea that increased patrol helps prevent crime. Using police transparency logs, this project asks:
  
 1. Is there evidence of a deterrence effect in the data?
-2. How does this effect change over time, and how does that relate to trends in crime?
+2. Is it possible to see how this deterrence effect changes over time, and how that relates to trends in crime?
+ 
+The analysis plan is in [`preregistration_statement.txt`](preregistration_statement.txt).
+ 
+## Analysis
+ 
+<!-- TODO (author): a few sentences on the analysis conducted and how the project changed. -->
+ 
+- **Stage 1** (`quarto_docs/analysis_stage01.qmd`): case study of the first analysis.
+- **Stage 2** (`quarto_docs/analysis_stage02.qmd`): what went wrong.
  
 ## Quick Start
  
-**View the results:** visit the [project website](https://[user].github.io/[repo]).
+**View the results:** visit the [project website](https://var-v.github.io/automatic-garbanzo).
  
-**Run it in your browser:** click the Binder badge above. No installation needed.
+**Run it in your browser:** click the Binder badge above. No installation needed. In JupyterLab, open `jupyter_nb_docs/run_all.ipynb` and run all cells.
  
 **Run it locally:**
  
 ```bash
-conda env create -f environment.yml
+make env                             # create or update the conda environment
 conda activate proj_03-environment
-make data       # unzip data/data.zip into data/raw/
-make test       # run the function tests
-make all        # render the analysis and website
+make all                             # unzip data, run tests, run notebooks, build site
 ```
  
-Run `make clean` to remove generated outputs.
+Open `_site/index.html` to view the site locally.
  
+Other commands:
+ 
+```bash
+make test    # run the function tests only
+make clean   # remove generated outputs (raw data is left alone)
+```
  
 ## Tested With
  
@@ -76,7 +89,7 @@ proj_03/
 │   └── figures/                     # saved plots for the report
 ├── scripts/
 │   └── r/
-│       ├── clean.R                  # to_week(), clean_block(), clean_calls(), clean_cases(), clean_force()
+│       ├── clean.R                  # to_week(), clean_block(), clean_calls(), clean_cases(), clean_force
 │       ├── aggregate.R              # count_by_block_week(), add_patrol_lags()
 │       ├── plot.R                   # plot_weekly()
 │       ├── analyze.R                # fit_main(), fit_placebo(), fit_by_year(), summarize_model()
@@ -86,18 +99,26 @@ proj_03/
 │   ├── aggregate.qmd                # 2. build block-week panel
 │   ├── plot.qmd                     # 3. make figures
 │   ├── analyze.qmd                  # 4. exploratory models
-│   ├── analysis_stage01.qmd         # case study
-│   └── test_functions.qmd           # run function tests    
-├── jupyter_nb_docs/                 # Binder notebook
-├── reports/                         # PDF export of the report
+│   ├── test_functions.qmd           # run function tests
+│   ├── analysis_stage01.qmd         # stage 1: case study
+│   └── analysis_stage02.qmd         # stage 2: what went wrong
+├── jupyter_nb_docs/
+│   └── run_all.ipynb                # Binder notebook: runs the whole project
 ├── index.qmd                        # main report (website home page)
-├── about.qmd                        # author contributions
+├── preregistration_statement.qmd    # analysis plan (website page)
+├── preregistration_statement.txt    # analysis plan (original)
+├── about.qmd                        # author contributions and reflections
+├── ai_documentation.qmd             # AI usage log (website page)
+├── ai-documentation.txt             # AI usage log (complete)
 ├── _quarto.yml                      # website configuration
 ├── Makefile                         # build commands
 ├── postBuild                        # Binder setup (unzips data)
 ├── environment.yml                  # conda environment (also used by Binder)
-├── preregistration_statement.txt    # analysis plan
-├── ai-documentation.txt             # AI usage log
+├── LICENSE                          # MIT (code), CC BY 4.0 (text and figures)
 └── README.md
 ```
+ 
+## License
+ 
+Code: MIT. Text and figures: CC BY 4.0. The BPD data is not covered. See [`LICENSE`](LICENSE).
  

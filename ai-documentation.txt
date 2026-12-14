@@ -347,3 +347,15 @@ Answer: Suggested trimming stray spaces before filtering label lines. Flagged tw
 --Claude Opus 5.5--
 Prompt: Keep page settings on the individual pages, not in _quarto.yml.
 Answer: Remove the format: block from _quarto.yml so each page's own header sets its look; pages without one get Quarto's default. Added a matching header to ai_documentation.qmd.
+
+--Claude Opus 5.5--
+Prompt: Fix _quarto.yml so pages keep their own settings; what order does the site show?
+Answer: Removed the format: block and added ai_documentation.qmd to the render list and navbar. The navbar sets the order visitors see; the render list sets the order files run.
+
+--Claude Opus 5.5--
+Prompt: Check the Makefile.
+Answer: Meets the spec (env, all, no publish target). make -n all printed the commands in order with no errors, so the tabs are correct.
+
+--Claude Opus 5.5--
+Prompt: Check and update the README.
+Answer: Filled in the repo links, used the preregistration wording for the questions, switched Quick Start to make env and make all, added the missing files to the tree and a License section. Left a TODO for the author's description of the analysis. reports/ was removed with git rm -r.
