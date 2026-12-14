@@ -1,0 +1,67 @@
+---
+title: "Preregistration Statement"
+format:
+  html:
+    theme: lux
+    toc: true
+    include-in-header:
+      text: |
+        <style>
+          th { text-transform: none !important; }
+        </style>
+---
+
+** In criminology, the "deterrence effect" is the idea that increased patrol helps prevent the occurrence of crime. **
+
+-------------
+
+Question 1: 
+
+Is there evidence of a deterrence effect in the data? 
+
+Question 2: 
+
+Is it possible to see how this deterrence effect changes over time, and how that relates to trends in crime?
+
+---Anticipated challenges---
+
+Computational: 
+
+- My coding skills are rusty, especially for particular types of statistical tests. 
+- A solution is to use Claude for help with simple coding templates for document setup, data cleaning, and statistical tests.
+- Statistical analyses are very sensitive to inputs, and I need to be able to work on the code to ensure valid conclusions/inferences.
+- Simple code structure makes it easier to do this.
+
+
+Data storage: 
+
+- The police transparency logs are long CSVs, multiple need to be stored, and that is a lot for GitHub.
+- A solution is to compress the files with .zip. Or, convert to parquet. 
+- Need to make sure that any file compression doesn't affect the data.
+- Really unlikely for a CSV, but worth checking.
+
+
+---Possible methods---
+
+Summary statistics:
+
+- Contingency tables
+- Relative frequencies
+- Five-number summaries
+- Time series charts
+- Boxplots
+
+Inferential statistics:
+
+- Regression discontinuity
+- Difference in differences 
+- Difference in discontinuities
+- Hypothesis testing
+    1. HA: There is evidence of a deterrence effect
+    2. HA: The deterrence effect changes over time with the crime trend
+- Regression
+- Two-stage least squares
+- Instrumental variables?
+- Certain methods work best for time-series data
+
+
