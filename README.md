@@ -2,7 +2,7 @@
  
 <div align="center">
  
-# Project 3: Patrol and the Deterrence Effect
+# 🚨 Project 3: Patrol and the Deterrence Effect 🚨
  
 *Does increased police patrol prevent crime, and how does that change over time?*
  
