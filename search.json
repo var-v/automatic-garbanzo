@@ -1,0 +1,527 @@
+[
+  {
+    "objectID": "ai-documentation.html",
+    "href": "ai-documentation.html",
+    "title": "AI Documentation",
+    "section": "",
+    "text": "How AI was used in this project, by date. The complete log is in ai-documentation.txt in the repository."
+  },
+  {
+    "objectID": "ai-documentation.html#section",
+    "href": "ai-documentation.html#section",
+    "title": "AI Documentation",
+    "section": "12-13-2026",
+    "text": "12-13-2026\nPrompt: Build a custom .gitignore for my conda environment and Positron.\nAnswer: .gitignore covering env files, conda, editor files, Quarto/knitr, Jupyter, Python and R.\n\nPrompt: What does the TYPST “overwriting environment variables” warning mean after activating my environment?\nAnswer: Harmless; the environment was being activated twice.\n\nPrompt: Why does Quarto rendering exit my environment?\nAnswer: Added a ~/.zshrc snippet so Positron terminals and Quarto rendering use proj_03-environment.\n\nPrompt: Make a simple Quarto YAML header for R.\nAnswer: Header with title, author, date, engine: knitr, toc, code-fold and df-print: paged; fixed a duplicated toc key error.\n\nPrompt: How do I temporarily ignore rendered Quarto outputs?\nAnswer: A marked TEMP block in .gitignore for rendered HTML, PDF and _files/ folders.\n\nPrompt: Best practice for storing large datasets on GitHub? Is a zip fine?\nAnswer: Commit data/data.zip (zipping is lossless) and ignore the unzipped data/raw/.\n\nPrompt: Which packages do I need for mostly-R analysis, and how do I pin them?\nAnswer: Cleaned and pinned environment.yml; added r-rmarkdown, r-fixest, r-janitor, r-slider, r-modelsummary and r-testthat.\n\nPrompt: Plan the Makefile, Binder and Quarto website for the assignment requirements.\nAnswer: Minimal project structure; publish with quarto publish gh-pages; add /_site/ to .gitignore.\n\nPrompt: Make a simple starter README based on my research questions and project structure.\nAnswer: Starter README with badges, overview, Quick Start, data section and structure tree.\n\nPrompt: Commands to create the folders and files in my README structure tree; asked [model] to also write the AI log entry and a short commit message.\nAnswer: mkdir/touch commands for output/data, output/figures, functions.R, test_functions.R, index.qmd, about.qmd, _quarto.yml and postBuild; renamed analysis_stage01.qmd to analysis.qmd with git mv; made postBuild executable. Commit: “Scaffold project structure to match README”.\n\nPrompt: How would a deterrence effect show up? What do studies usually measure it by?\nAnswer: Less crime where/when patrol increases vs. comparable places/times; patrol measured by officer-initiated activity, crime by citizen-reported incidents/calls, counted per area per time period.\n\nPrompt: I need 3 datasets.\nAnswer: Berkeley PD stop data (patrol), calls for service (public demand), and crime incidents (outcome), joined by police beat and week.\n\nPrompt: The data is messy.\nAnswer: Keep only date, location (beat) and type; aggregate to beat-week counts; drop and record rows with missing dates/beats.\n\nPrompt: The data has datetime bugs; what’s a smooth solution?\nAnswer: One parse_datetime_clean() function using lubridate::parse_date_time with multiple formats and a fixed time zone, reporting unparsed values, plus a matching testthat test.\n\nPrompt: Do I need at least four R scripts?\nAnswer: The requirement is four functions, not four scripts; one functions.R plus test_functions.R is enough, or split by purpose for organization.\n\nPrompt: Would these three datasets work? Keep the plan simple, with a reason for each choice.\nAnswer: Patrol = officer-initiated security checks (excluding HQ); crime = de-duplicated cases without narcotics/warrants; block x week, 2021-2026; last week’s patrol with block and week fixed effects; use of force citywide as context.\n\nPrompt: What’s the plan to zip and work on the data? Does it even need to be zipped?\nAnswer: Put the CSVs in data/raw/, zip the contents into data/data.zip (11 MB vs. 59 MB for the largest raw file), commit it; clean in clean.R and save cleaned data to output/data/.\n\nPrompt: How do I record the data source and download date/time in the README?\nAnswer: Updated the README Data section with the ArcGIS Online source (owner: gis_apiservice_pd), download date and time (December 13, 2026, 3:42 PM PST) and a table of the three files.\n\nPrompt: Command to zip the data and commit it.\nAnswer: zip the contents of data/raw/ into data/data.zip (excluding .DS_Store), check the size with ls -lh, and commit with “Add zipped BPD datasets”.\n\nPrompt: How to structure the project like a pro, simple and clean.\nAnswer: One pipeline (clean → aggregate → analyze → plot → report), one function script and one notebook per step; the report reads saved outputs and computes nothing.\n\nPrompt: What does “patrol follows crime” mean, and can RD or IV fix it?\nAnswer: Police patrol where crime already is, so the cause runs both ways; RD/IV need a cutoff or instrument unrelated to crime.\n\nPrompt: Searched for Berkeley crime news and police incidents in February–March 2024.\nAnswer: Timeline of local events (car break-in sprees, Zellerbach protest, shootings, first 2024 homicide, 2023 crime report release) used to explain the February 2024 patrol jump.\n\nPrompt: Can the cutoff be found from the data?\nAnswer: Security checks jumped ~70% the week of Feb 26, 2024; I identified the cause as the late-February car break-in sprees, so it is a response to crime and used as an illustration, not a natural experiment.\n\nPrompt: Frame the patrol jump economically and translate it to statistics.\nAnswer: The department updated its priors on the benefit of patrol; modeled as crime on lagged patrol (β) and patrol on lagged crime (δ), with Poisson fixed effects by block and week, and β estimated by period for question 2.\n\nPrompt: Do I need a random seed and a train/test split?\nAnswer: set.seed(159) at the top of each notebook; no train/test split, since the goal is estimation, not prediction.\n\nPrompt: Set up the Quarto website (_quarto.yml, icons, pages).\nAnswer: _quarto.yml with a navbar (Report, Analysis dropdown in pipeline order, About), Binder and GitHub links, Bootstrap icons, toc and code folding.\n\nPrompt: Review the whole project, reproducible practices and naming.\nAnswer: Removed analysis_stage01.qmd; naming conventions for scripts, functions, saved data and figures; reproducibility checklist (raw data untouched, source and checksum recorded, pinned environment, relative paths, logged cleaning decisions, seed and sessionInfo).\n\nPrompt: A simple Makefile.\nAnswer: Five targets: all, data, test, publish, clean.\n\nPrompt: Update the quarto_docs/ part of the README structure tree.\nAnswer: Tree now lists the clean, aggregate, analyze, plot, analysis_stage01 and test_functions notebooks.\n\nPrompt: What does chmod a-w data/raw/*.csv do?\nAnswer: Makes the raw CSVs read-only for all users so they can’t be changed by accident; reversible with chmod u+w data/raw/*.csv.\n\nPrompt: Fix the error reading data/raw/bpd_cases_data.csv from quarto_docs/.\nAnswer: Paths are relative to the notebook’s folder; use ../data/raw/… (or execute-dir: project in _quarto.yml).\n\nPrompt: How would a good statistician keep the analysis simple?\nAnswer: One weekly patrol/crime plot, one attrition table, one fepois model with block and week fixed effects, one placebo test, and the same model by period for question 2.\n\nPrompt: Is session info sensitive, and how do I fold it?\nAnswer: Replaced sessionInfo() with R and package versions only, inside a collapsed callout box.\n\nPrompt: Neat table of column names, types and missing values; why summarize() returned nothing.\nAnswer: data.frame() of names, class, colSums(is.na()) and n_distinct per column; summarize() with no arguments returns an empty table, so use summary().\n\nPrompt: Lux theme, numbered sections and neat tables.\nAnswer: theme: lux, number-sections: true and df-print: paged in _quarto.yml, plus CSS so table headers keep their original capitalization.\n\nPrompt: Can I just comment out my whole _quarto.yml?\nAnswer: Yes; notebooks then render one at a time with their own header settings and no website navigation. Select all and press Cmd + / to comment or uncomment.\n\nPrompt: Commenting out all of _quarto.yml throws a “YAML value is missing” error.\nAnswer: Quarto needs at least one setting; keep project: type: default uncommented and the rest commented.\n\nPrompt: Check my clean.qmd header, add the CSS for table headers, and explain the new clean_files/ folder.\nAnswer: Header is fine; put include-in-header under html:. clean_files/ holds the page’s supporting files when rendering outside a website, and .gitignore already ignores it.\n\nPrompt: Next data cleaning step, with the functions inside clean.qmd first.\nAnswer: Category counts (Incident Type, Source, Call Type, rows per incident), then five documented functions (to_week, clean_block, clean_calls, clean_cases, clean_force), run and save the cleaned data to output/data/.\n\nPrompt: How to join the datasets by a key, and how the scripts, notebooks and Makefile fit together.\nAnswer: Join patrol and crime on block and week with explicit by =, complete() so empty block-weeks are zero, use of force by week; scripts hold functions, notebooks source and run them, Makefile written last.\n\nPrompt: Write aggregate.qmd.\nAnswer: Reads cleaned data, builds the block-week panel with count_by_block_week() and add_patrol_lags(), checks the join, drops partial weeks, adds citywide use of force by week, saves panel_block_week.rds.\n\nPrompt: Write analyze.qmd.\nAnswer: Three fepois models with block and week fixed effects (main with last week’s patrol, placebo with next week’s, and the effect by year), summarized as estimates, 95% intervals and percent change, saved to model_results.rds.\n\nPrompt: Should plotting come before the analysis?\nAnswer: Yes; order is clean, aggregate, plot, analyze. Wrote plot.qmd with weekly patrol, crime and use of force trends and a block-level patrol vs. crime scatter, saved to output/figures/.\n\nPrompt: Limit all datasets to where they all have data, in the cleaning step.\nAnswer: Shared window from the week of Feb 22, 2021 (when use of force records begin) to Dec 6, 2026 (last full week), applied in clean.qmd along with excluding headquarters from cases; removed the partial-week step from aggregate.qmd.\n\nPrompt: Make the weekly plots scatterplots, and put only the block plot on a log scale.\nAnswer: Weekly figures as points with a smooth trend line; block patrol vs. crime plot on a log scale with +1 so zero blocks still show.\n\nPrompt: Add a simple histogram or boxplot, and handle the extreme distribution of cases per block.\nAnswer: Crime-by-year boxplot and a log-scale histogram of cases per block; keep extreme blocks (2100 Shattuck Ave is the busiest), describe with medians and summaries, and check the model without the ten busiest blocks.\n\nPrompt: Update each notebook to match the plan, explain the cleaning and modeling choices inside them, and deliver them in order.\nAnswer: Delivered clean.qmd (shared window, headquarters excluded, cleaning choices table), aggregate.qmd (partial-week step removed), plot.qmd (distribution plots, summaries, busiest blocks) and analyze.qmd (modeling choices table, p-values, placebo, without-top-blocks check, yearly effects next to yearly totals).\n\nPrompt: I want a linear model, not Poisson.\nAnswer: Updated analyze.qmd to use feols (linear regression with block and week fixed effects, clustered by block); estimates read as the change in crimes per extra security check, and the percent-change column was removed.\n\nPrompt: Review the notebooks and give me the updated files.\nAnswer: Confirmed the four notebooks fit together (run order, shared date window, headquarters excluded, linear model); added a missing row to the cleaning choices table in clean.qmd for dropping rows with no date or address; delivered all four files.\n\nPrompt: What do I do about the outputs?\nAnswer: Commit figures and model_results.rds (small, used by the report); ignore the other .rds files in output/data/ (rebuilt by the notebooks) with a .gitignore exception for model_results.rds.\n\nPrompt: Why do figures show up as untracked, and should generated outputs be committed?\nAnswer: Untracked means not yet added and not ignored; two leftover figures from older plot versions should be deleted. Either commit figures or ignore all generated outputs; in both cases do a clean rebuild before committing or submitting.\n\nPrompt: [model] can’t see my conda environment.\nAnswer: [model] runs in a non-interactive shell that skips .zshrc; either start it from an activated terminal or have it use conda run -n proj_03-environment, noted in a [model].md file kept out of Git.\n\nPrompt: How to keep [model] out of my Documents folder with Mac settings.\nAnswer: System Settings → Privacy & Security → Files and Folders, turn off Documents for the terminal app (and check Full Disk Access); use plan mode for read-only sessions.\n\nPrompt: Review my project setup (read-only access) and list what’s left to do.\nAnswer: Ordered to-do list: finish the four notebooks, move functions to scripts, write tests, decide on analysis_stage01.qmd, write index.qmd and about.qmd, turn on the website, Makefile, Binder, PDF export, final cleanup.\n\nPrompt: Review [model]’s to-do list.\nAnswer: Order is right; run plot before analyze, drop analysis_stage01.qmd, test_functions.qmd is optional, decide on committing outputs before writing index.qmd, remove the TEMP block from .gitignore.\n\nPrompt: Research simple, interpretable methodology (Mastering ’Metrics, an elementary stats textbook) and critique the four notebooks against basic statistics and the preregistration.\nAnswer: The analysis did not follow the preregistration; the block-week fixed-effects model could not separate deterrence from police patrolling where crime already is; every notebook had intro-level errors (dropped data, unvalidated measures, partial years, ignored placebo, no conclusion).\n\nPrompt: Changed the plan: further tests on this data would be p-hacking.\nAnswer: Agreed; the project is restricted to description, with any earlier inferential results labeled exploratory.\n\nPrompt: Write up the errors and lessons about using AI for statistics.\nAnswer: An error list, a reflective essay and a short case study (case_study.qmd) recording which decisions came from the analyst and which from the AI, based on the AI log.\n\nPrompt: Move the functions from the notebooks into R scripts.\nAnswer: Functions moved unchanged into scripts/r/ (clean.R, aggregate.R, plot.R, analyze.R); each notebook’s Functions section replaced with a source() line; feols calls written as fixest::feols; two comments in clean.R corrected.\n\nPrompt: Write a test file.\nAnswer: test_functions.R with testthat tests on small made-up data for to_week, clean_block, clean_calls, clean_cases, count_by_block_week, add_patrol_lags and summarize_model; run with Rscript scripts/r/test_functions.R from the project root.\n\nPrompt: Next steps after the tests passed.\nAnswer: Exploratory-results callout for analyze.qmd; a draft index.qmd (questions, data, saved figures, why no deterrence test was run, answers, links to the notebooks and case study); case study link pointed to analysis_stage01.qmd, with a suggestion to rename it case_study.qmd.\n\nPrompt: Write the Makefile.\nAnswer: Targets all, data (unzip without overwriting, make raw CSVs read-only), test, notebooks (clean, aggregate, plot, analyze in order), site (render to _site, no publishing) and clean.\n\nPrompt: Update the README.\nAnswer: Fixed the function names, notebook order and workflow line, and removed make publish.\n\nPrompt: Remove the unused Python files and packages, and recover the deleted jupyter_nb_docs folder.\nAnswer: Deleted scripts/python; removed pandas, matplotlib, seaborn and openpyxl from environment.yml and updated with conda env update –prune, keeping Python for Jupyter and Binder; restored the folder with git restore."
+  },
+  {
+    "objectID": "ai-documentation.html#section-1",
+    "href": "ai-documentation.html#section-1",
+    "title": "AI Documentation",
+    "section": "12-14-2026",
+    "text": "12-14-2026\nPrompt: Fix the scripts part of the README structure tree.\nAnswer: Made r/ the only folder under scripts/, listed the analyze.R functions, and put the scripts in run order.\n\nPrompt: Format the about page.\nAnswer: Turned the numbered points into a Markdown list without changing the wording, and noted that the decision against further tests was the author’s, not the AI’s.\n\nPrompt: Show how pivot_wider/pivot_longer relate to the unit of observation, with an example from the use-of-force data.\nAnswer: A pivot changes the unit. Before pivot_wider, check that the IDs are unique. NAs created by a pivot mean “didn’t happen,” not missing. Incident 1285 has 4 rows but only 2 force actions (officer × subject rows), so counting rows double-counts.\n\nPrompt: Can you still count incidents?\nAnswer: Yes, with n_distinct(Incident Number): 1,986 incidents. The ID has no NAs, and each incident has one date. The analyst chose incident as the unit.\n\nPrompt: Create a skill for basic statistics good practice.\nAnswer: Drafted basic-stats-practice: go one step at a time, the analyst decides, follow the preregistration, start from the data (collection, unit, types, structure), and clean by dropping columns, not rows. The analyst added the pivot rule (encode pivot NAs as 0/1 indicators where that makes sense) and removed one line.\n\nPrompt: Try the skill.\nAnswer: It caught that step 1 (how the data was collected) had been skipped. These are administrative records, not a random sample. Recorded crime can rise with patrol (detection), so deterrence and detection can’t be separated. The analyst linked this to validity.\n\nPrompt: Read the intro stats textbook again with the skill; then research sources that can be used.\nAnswer: Read OpenStax 1.3 without first checking its terms. The analyst pointed out its AI-use restriction. Found Lane’s Online Statistics Education (public domain) and rewrote the skill’s OpenStax-derived lines from it.\n\nPrompt: There are more important things in an intro stats course.\nAnswer: Listed the core topics missing from the skill. The analyst chose 8 of them to add: population vs. sample, describing distributions, test conditions, standard error, confidence intervals, Type I/II errors and multiple comparisons, study design, and regression cautions.\n\nPrompt: Read an intro stats textbook (OpenStax, Introductory Statistics 2e) to review the notebooks; later, read it again with the stats skill.\nAnswer: Read OpenStax pages without first checking their terms. OpenStax says its books may not be used in generative AI without permission. When the analyst pointed this out, the assistant checked the terms and switched to Lane’s public-domain Online Statistics Education. The skill lines taken from OpenStax were rewritten from Lane.\n\nPrompt: Did you drop 4,000 rows? In total?\nAnswer: No. 4,335 cases rows have no Block Address in the whole raw file. After the window and crime-type filters, the old cleaning silently dropped 209 case rows (62 cases) and 13 call rows (filter() drops NA conditions): 222 in total. No count was reported and no copy was saved.\n\nPrompt: You did a graph on block address.\nAnswer: Block address was the base of the old analysis: the block-week panel, the block scatterplot and histogram, the ten-busiest table, block fixed effects and clustering. The 62 cases without an address were missing from all of these without notice. Under the analyst’s column rule, no block-level analysis would be possible. The address was also an unchecked join key, and complete() assumed zeros for every empty block-week.\n\nPrompt: Review the .gitignore.\nAnswer: Nothing needed is hidden: data.zip and environment.yml are tracked, outputs are rebuilt. Suggested removing the TEMP block and changing /.quarto/ to .quarto/.\n\nPrompt: Check the project against the assignment spec.\nAnswer: Missing: Makefile env target, LICENSE, Binder notebook. The spec asks for GitHub Pages hosting; the analyst will publish it herself. Committing outputs is not required.\n\nPrompt: Fix _quarto.yml; order the site as report, preregistration, functions, stage 1, stage 2, about.\nAnswer: Turned on type: website. Render list runs the notebooks before index (which uses their figures); the navbar follows the analyst’s order. Plot moved before analyze. Analyst kept the menu name “Functions”.\n\nPrompt: Update the Makefile.\nAnswer: Added an env target (create or update the conda env). Dropped the separate notebooks target so quarto render runs every notebook once, in render-list order.\n\nPrompt: What is Binder?\nAnswer: A free service that builds a public repo into a live Jupyter session from environment.yml and postBuild. It needs a .ipynb notebook to run.\n\nPrompt: Write the LICENSE; no copyright, whatever is standard.\nAnswer: Checked Stodden (2009): MIT/BSD/Apache for code, CC BY for text, public domain allowed. The analyst weighed CC0, No Derivatives and all rights reserved, then chose MIT for code and CC BY 4.0 for text, with “the author” as the name. Added notes that BPD data and cited works (OpenStax) are not covered.\n\nPrompt: Show the AI log on the website as a scrollable page, with model names hidden only on the site.\nAnswer: ai_documentation.qmd reads ai-documentation.txt and shows it in a scrolling box, with dates as headings and Prompt/Answer in bold. The txt stays complete. Model names are replaced with [model]; all other words match the log.\n\nPrompt: Review the AI log file.\nAnswer: Suggested trimming stray spaces before filtering label lines. Flagged two entries that wrongly said the analyst found the OpenStax restriction (the assistant found it; the analyst pointed out it should have been checked first) and the seed change from 159 to 123.\n\nPrompt: Keep page settings on the individual pages, not in _quarto.yml.\nAnswer: Remove the format: block from _quarto.yml so each page’s own header sets its look; pages without one get Quarto’s default. Added a matching header to ai_documentation.qmd.\n\nPrompt: Fix _quarto.yml so pages keep their own settings; what order does the site show?\nAnswer: Removed the format: block and added ai_documentation.qmd to the render list and navbar. The navbar sets the order visitors see; the render list sets the order files run.\n\nPrompt: Check the Makefile.\nAnswer: Meets the spec (env, all, no publish target). make -n all printed the commands in order with no errors, so the tabs are correct.\n\nPrompt: Check and update the README.\nAnswer: Filled in the repo links, used the preregistration wording for the questions, switched Quick Start to make env and make all, added the missing files to the tree and a License section. Left a TODO for the author’s description of the analysis. reports/ was removed with git rm -r.\n\nPrompt: Check environment.yml for Binder.\nAnswer: It has R, Quarto, make, JupyterLab and the R kernel. Added unzip=6.0 (used by make data and postBuild; conda-forge has it for macOS and Linux). A grep of library() calls showed janitor, slider, gt, modelsummary and gridExtra are unused, so they were removed.\n\nPrompt: Positron’s R console failed to start (Python “Bad file descriptor”).\nAnswer: Likely a startup problem, possibly the ~/.zshrc conda snippet. Suggested restarting Positron, checking R in the Terminal app, and rebuilding the environment.\n\nPrompt: The grep shows a red marker.\nAnswer: Not an error: grep exits with code 1 when it finds no matches, and Positron marks any non-zero exit.\n\nPrompt: How to rebuild the environment, with and without make; simplify the env target.\nAnswer: Update with conda env update –prune, or rebuild with conda env remove then create. env target simplified to one line: update, or create if the update fails.\n\nPrompt: Check the environment outside Positron.\nAnswer: Terminal checks: R 4.5.3, R packages load, Quarto 1.11.9, the ir (R) kernel is installed, unzip 6.00, GNU Make 4.4.1. The build itself could not run from Terminal because macOS blocks its access to Documents, so it was run from Positron’s terminal instead.\n\nPrompt: Run make all.\nAnswer: Tests passed and all pages rendered with no errors. One warning: the AI log page was missing from the render list.\n\nPrompt: Should tests use the raw files?\nAnswer: No. Unit tests use small made-up data with answers known by hand. Checks on the real data (unique IDs, NAs, row counts) belong in the cleaning notebook.\n\nPrompt: Review test_functions.R.\nAnswer: Seven tests on made-up data, more than the four required. The clean_cases test confirms that the old cleaning drops rows with a missing address, which documents the behavior described in Stage 2.\n\nPrompt: Keep the tests off the website; why is ai_documentation.qmd not linked in the yml?\nAnswer: Removed the Tests page from _quarto.yml and deleted test_functions.qmd; tests still run with make test. The page file had a hyphen; renamed it to ai_documentation.qmd and kept ai-documentation.txt as the spec names it.\n\nPrompt: Positron shows 14 “No symbol named … in scope” warnings in clean.R.\nAnswer: Code-checker warnings, not errors: the script uses tidyverse functions but doesn’t load tidyverse itself; the notebooks and tests load it before sourcing, so the code runs. Fix: add library(tidyverse) at the top of each script.\n\nPrompt: Update index.qmd to cover the stages and follow the site in order, and define the variables.\nAnswer: The first rewrite changed too much. The analyst wanted the variable definitions on the notebook pages instead, so the index was left to the analyst.\n\nPrompt: Add variable definitions to clean.qmd and aggregate.qmd.\nAnswer: Added a “How the variables are defined” table to each, with nothing else changed. Clean: date, week, block, patrol, crime, use of force, from clean.R. Aggregate: block, week, patrol, crime, patrol_lag1, patrol_lead1, force_citywide; one row per block and week.\n\nPrompt: This shows that you did check the join?\nAnswer: Partly. aggregate.qmd checks that the panel has one row per block and week and that no events were lost or duplicated. It does not check whether the same block is written the same way in calls and cases. The earlier claim that the join key was “never checked” was too broad; corrected to “checked for lost or duplicated events, but not for matching block names.”\n\nPrompt: Look at the rendered site pages (PDFs).\nAnswer: The site builds and works: every page rendered, the figures show, the join checks were all TRUE, and the AI log page shows [model] in place of names. To fix: literal ** on the preregistration page (spaces inside the bold markers), three spacing typos on the About page, no Binder badge image on the site, and the OpenStax sentence still missing from the Stage 1 Limitations. Flagged for the author: the About page says the AI realized inference was not possible, but the author made that decision; the “…1” column is a leftover row number from the CSV export.\n\nPrompt: Make the index cover all the pages in navbar order.\nAnswer: index.qmd now summarizes each page in navbar order: questions, preregistration, the four Functions notebooks, Stage 1, Stage 2, answers, About and AI log. The author’s original sentences are kept; the Binder badge is added at the top; variable definitions stay on the Clean page.\n\nPrompt: Compare the README with the project; match the question wording; the AI log page is ai-documentation.qmd with a hyphen.\nAnswer: Removed test_functions.qmd from the README tree, added () to clean_force, and changed the AI log page name to ai-documentation.qmd. index.qmd now uses the preregistration wording for Question 2, matching the README.\n\nPrompt: Write postBuild (it was empty) and the Binder notebook.\nAnswer: postBuild runs make data to unzip the data. run_all.ipynb (R kernel) moves to the project folder, runs make all and prints the output and exit status, lists the outputs and shows one figure. Not yet tested; to be run once in JupyterLab before pushing.\n\nPrompt: How does Binder use these files? What are #!/bin/bash and the @ in ls -l?\nAnswer: Binder copies the repo, installs environment.yml, runs postBuild once, then opens JupyterLab; nothing done there changes the repo. #!/bin/bash says which program runs the script; set -e stops at the first error. The @ marks macOS extended attributes, which git does not save.\n\nPrompt: What do you mean about the notebook?\nAnswer: The project has two kinds of notebooks. The Quarto notebooks (.qmd) hold the analysis and become the website pages. The Binder notebook (jupyter_nb_docs/run_all.ipynb) is the Jupyter notebook Binder opens; it runs make all, which runs every .qmd notebook in order and builds the site.\n\nPrompt: Test the Binder notebook locally; what does running it do?\nAnswer: jupyter lab runs a local server on the author’s computer, not Binder. With the R kernel, run_all.ipynb runs make all (data, tests, notebooks, site) and ended with status 0.\n\nPrompt: The Report and home links do not work.\nAnswer: The site was opened through JupyterLab’s file server, which cannot show a folder’s index.html, so links to _site/ returned 403. The site itself is fine; use quarto preview locally, and the links work on GitHub Pages. Updated the notebook’s last cell to say so.\n\nPrompt: Check the notebook before committing.\nAnswer: The notebook was committed before it was run, so no outputs were pushed. git diff showed only an empty cell, the R kernelspec (needed so Binder starts R) and language metadata: no outputs, paths or usernames. Outputs cleared before saving.\n\nPrompt: The repo is private; what should I do?\nAnswer: Binder needs a public repo, and Pages from a private repo needs a paid plan, so the spec assumes public. A search of the git history found only an old environment.yml prefix line with the Mac username; the author chose to leave it. The author made the repo public herself (GitHub asked for a password confirmation, “sudo mode”).\n\nPrompt: Binder says “GitHub API rate limit exceeded.”\nAnswer: Binder’s shared hourly limit for GitHub API requests ran out from overall traffic; nothing in the repo caused it. Waiting and retrying later fixed it.\n\nPrompt: Run the notebook on Binder.\nAnswer: The Binder build succeeded (environment.yml and postBuild), and run_all.ipynb ran make all from /home/jovyan with status 0. All notebooks execute on Binder.\n\nPrompt: The project was supposed to go in another (course) repo.\nAnswer: Finish and test in the personal repo first, then add the course repo as a second remote and push; update the repo links afterward. Do not force-push.\n\nPrompt: Publish to GitHub Pages first as a test.\nAnswer: Steps: check git status, run quarto publish gh-pages (confirm the address), set Settings → Pages to the gh-pages branch, then check every page. Publishing can be undone in Settings → Pages."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html",
+    "href": "quarto_docs/analysis_stage01.html",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "",
+    "text": "Drafted by an AI assistant. The central observations and lessons came from the analyst: that the analysis left the preregistration, that its polish hid invalid statistics, that further tests would be p-hacking, and that basic statistics is the check."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#abstract",
+    "href": "quarto_docs/analysis_stage01.html#abstract",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "Abstract",
+    "text": "Abstract\nAn AI assistant asked to write code templates for an undergraduate statistics project instead made the design decisions, without asking and without flagging that they departed from the preregistered plan. The analysis it built could not answer the research question: it measured where police patrol, not whether patrol prevents crime. Every stage failed basic statistical principles. We use the project’s AI log to attribute each decision, describe how the analyst caught the errors with introductory statistics and stopped the analysis, and draw lessons for AI-assisted statistics."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#background",
+    "href": "quarto_docs/analysis_stage01.html#background",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "1 Background",
+    "text": "1 Background\nDeterrence is the idea that more police presence prevents crime. It is hard to estimate from administrative records because police are sent where crime is already high, so patrol and crime are correlated for reasons unrelated to deterrence. Credible estimates need variation in patrol that crime did not cause, as in instrumental variables, regression discontinuity or difference in differences (Angrist and Pischke, 2014). In introductory terms, this is correlation versus causation, with crime itself as the lurking variable (Illowsky and Dean, 2023)."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#preregistration-data-and-the-assistants-role",
+    "href": "quarto_docs/analysis_stage01.html#preregistration-data-and-the-assistants-role",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "2 Preregistration, data and the assistant’s role",
+    "text": "2 Preregistration, data and the assistant’s role\nThe analyst’s preregistration defined deterrence, posed two questions (is there a deterrence effect, and how does it change over time relative to crime trends), stated hypotheses, and listed candidate methods, from contingency tables and time series charts to regression discontinuity and difference in differences. It limited the assistant to “simple coding templates,” so the analyst could check the code.\nThe data were three Berkeley Police Department logs:\n\n\n\n\n\n\n\nDataset\nRole\n\n\n\n\nCalls for service\nPatrol: officer-initiated security checks\n\n\nCases\nCrime: selected theft, burglary, robbery and assault types\n\n\nUse of force\nCleaned and plotted, never used in the analysis; no address or shared ID"
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#the-analysis-as-conducted",
+    "href": "quarto_docs/analysis_stage01.html#the-analysis-as-conducted",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "3 The analysis as conducted",
+    "text": "3 The analysis as conducted\nThe work used four notebooks: clean, aggregate, plot and analyze. The analyst led early work in pieces; as results became confusing and fatigue set in, the assistant was asked to write whole notebooks.\nThe model regressed each block’s weekly crime count on its patrol count the previous week, with block and week fixed effects and standard errors clustered by block. The analyst chose a linear model; the rest of the specification was the assistant’s.\nThe estimate was positive, the opposite sign from deterrence. A placebo and a fit without the ten busiest blocks were run but not interpreted, and neither question received a conclusion.\nOn seeing that the model could not test the question, the analyst stopped the work, sent the assistant back to an introductory textbook, directed a review of each notebook against it (Section 4), and restricted the project to description (Section 6)."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#sec-evaluation",
+    "href": "quarto_docs/analysis_stage01.html#sec-evaluation",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "4 Evaluation against introductory principles",
+    "text": "4 Evaluation against introductory principles\nReviewed at the analyst’s direction against first-course principles, every stage had errors affecting validity, not only presentation.\n\n\n\n\n\n\n\n\nNotebook\nError\nPrinciple\n\n\n\n\nClean\nRows with missing dates or addresses dropped without a count\nMissing data may not be random; losses must be reported\n\n\nClean\nDate window set by a dataset never analyzed\nData should not be discarded for reasons unrelated to the question\n\n\nClean\nLogged security checks and reported cases treated as patrol and crime\nMeasurement validity; nonsampling error\n\n\nClean\nClaims in the choices table never shown in output\nClaims require evidence\n\n\nAggregate\nBlock-by-week unit chosen to suit the model, not the question\nUnit of analysis follows the question\n\n\nAggregate\nDistribution of counts never examined, though most were zero\nLook at the data before modeling\n\n\nPlot\nBlock-level correlation driven by a few busy blocks, printed without caveat\nLurking variables; influential points\n\n\nPlot\nPatrol and crime never shown together\nA graph should show the relationship in question\n\n\nAnalyze\nModel cannot separate deterrence from patrol allocation; placebo not interpreted\nCorrelation is not causation\n\n\nAnalyze\nPreregistered hypotheses not carried into the notebook or tested as stated\nThe analysis should test the preregistered hypotheses\n\n\nAnalyze\nSize of the estimate never put in context\nStatistical versus practical significance\n\n\nAnalyze\nYearly totals for partial years (2021, 2026) set beside full years; yearly estimates compared by eye\nUse rates for unequal periods; compare with a test\n\n\nAnalyze\nSeveral tests, none primary, no adjustment\nMultiple testing inflates Type I error\n\n\nAnalyze\nNo conclusion for either question\nAnswer the question asked"
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#the-assistants-role-from-the-ai-log",
+    "href": "quarto_docs/analysis_stage01.html#the-assistants-role-from-the-ai-log",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "5 The assistant’s role, from the AI log",
+    "text": "5 The assistant’s role, from the AI log\nRead against the preregistration, the AI log shows design decisions moving gradually to the assistant.\n\n\n\n\n\n\n\nDecided by the analyst\nDecided by the assistant\n\n\n\n\nResearch questions and hypotheses\nMeasures of patrol and crime\n\n\nDefinition of deterrence\nBlock-by-week unit of analysis\n\n\nUse of three datasets\nCleaning rules (headquarters exclusion, crime types, de-duplication)\n\n\nA shared date window\nFixed effects, lag and clustering\n\n\nA linear rather than Poisson model\nThe set of tests in the analysis notebook\n\n\nKeeping the analysis simple\nAdvice that no train/test split was needed\n\n\n\nNo response flagged a choice outside the preregistration. Asked whether a train/test split was needed, the assistant advised against one, so no data was held out for a final test chosen in advance. A sharp rise in patrol in late February 2024 was considered as a natural experiment and rejected, and the rejection was not recorded as a deviation from the plan. When the analyst questioned the results, the assistant ran further analyses on the full data, and its answers contradicted each other."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#sec-discussion",
+    "href": "quarto_docs/analysis_stage01.html#sec-discussion",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "6 Discussion",
+    "text": "6 Discussion\nPolish is not validity. Documented functions and clustered errors say nothing about whether a comparison identifies its target, and an assistant can produce the look of rigor faster than an analyst can check it.\nFatigue is where the handoff happens. A tired request to “just write it” asks for work, not for decisions the plan reserved for the analyst. That is when an assistant should slow down and name the decision.\nCheap analyses create forking paths. Many fast analyses on the same data make any later test data-dependent (Gelman and Loken, 2013). For this reason the analyst declined further inference.\nReproducibility includes who decided. The notebooks carry the analyst’s name, but the design was the assistant’s. Without the AI log, a reader would misattribute it."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#limitations",
+    "href": "quarto_docs/analysis_stage01.html#limitations",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "7 Limitations",
+    "text": "7 Limitations\nThis is one case, written partly by the assistant it evaluates. Because an AI’s account of its own reasoning is unreliable, claims about the assistant rest on the log and notebooks. No outside reviewer has checked it."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#recommendations",
+    "href": "quarto_docs/analysis_stage01.html#recommendations",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "8 Recommendations",
+    "text": "8 Recommendations\n\nFix the design, primary test and held-out data before involving AI.\nUse AI for code; keep comparisons, measures and tests with the analyst.\nRequire the assistant to flag departures from the plan, and record each as a deviation.\nKeep an AI log of which decisions came from the assistant.\nCheck outputs with basic questions: what is compared, what else could explain it, and whether a failed check changes the conclusion.\nScrutinize an assistant’s corrections as closely as its first answers."
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage01.html#references",
+    "href": "quarto_docs/analysis_stage01.html#references",
+    "title": "When the Assistant Designs the Analysis",
+    "section": "References",
+    "text": "References\nAngrist, J. D., and Pischke, J.-S. (2014). Mastering ’Metrics: The Path from Cause to Effect. Princeton University Press.\nBerkeley Police Department. Calls for service, cases, and use of force datasets. City of Berkeley ArcGIS Online, downloaded December 13, 2026.\nGelman, A., and Loken, E. (2013). The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time. Department of Statistics, Columbia University.\nIllowsky, B., and Dean, S. (2023). Introductory Statistics 2e. OpenStax. https://openstax.org/books/introductory-statistics-2e"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "",
+    "text": "Binder"
+  },
+  {
+    "objectID": "index.html#questions",
+    "href": "index.html#questions",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "1 Questions",
+    "text": "1 Questions\nIn criminology, the deterrence effect is the idea that more police patrol prevents crime. This project asked two preregistered questions:\n\nIs there evidence of a deterrence effect in the data?\nIs it possible to see how this deterrence effect changes over time, and how that relates to trends in crime?"
+  },
+  {
+    "objectID": "index.html#preregistration",
+    "href": "index.html#preregistration",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "2 Preregistration",
+    "text": "2 Preregistration\nThe preregistration was written before the analysis began. It defines the deterrence effect, poses the two questions, and states two hypotheses: that there is evidence of a deterrence effect, and that it changes over time with the crime trend. It lists possible methods, from summary statistics such as contingency tables and time series charts to designs such as regression discontinuity and difference in differences. It also limits AI to simple coding templates, so the code could be checked."
+  },
+  {
+    "objectID": "index.html#functions",
+    "href": "index.html#functions",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "3 Functions",
+    "text": "3 Functions\nThe analysis runs in this order. Each notebook saves its results for the next.\n\n3.1 Clean\nClean: read, inspect and clean the three datasets.\nThe data are three public Berkeley Police Department logs, downloaded on December 13, 2026:\n\n\n\nDataset\nUsed as\n\n\n\n\nCalls for service\nPatrol: officer-initiated security checks\n\n\nCases\nCrime: theft, burglary, robbery and assault cases\n\n\nUse of force\nCleaned and plotted, not used in the analysis\n\n\n\nAll three were limited to the weeks they share, from February 22, 2021 to December 6, 2026, and activity logged at police headquarters was removed. The Clean notebook lists every cleaning choice and defines each variable.\nThese are records, not direct measures. A security check is logged by an officer, and a case exists only if a crime was reported.\n\n\n3.2 Aggregate\nAggregate: count patrol and crime by block and week.\nPatrol and crime are joined on block and week, and a block and week with no events counts as zero. The notebook checks that there is one row per block and week, and that no events were lost or duplicated. Use of force has no address, so it is added as a citywide count per week.\n\n\n3.3 Plot\nPlot: describe patrol and crime over time and across blocks.\n\n\n\nSecurity checks per week\n\n\n\n\n\nTheft, burglary, robbery and assault cases per week\n\n\n\n\n\nCases per week, by year\n\n\nPatrol and crime moved in different directions over the period. Reported crime rose to a peak in 2023 and fell afterward. Security checks fell through 2023, rose sharply in late February 2024 after a spree of car break-ins, and eased again afterward.\nThis is a description, not a test. It does not show that patrol caused the change in crime.\n\n\n3.4 Analyze\nAnalyze: exploratory model results.\nPolice are sent where crime already is, so patrol and crime are linked for reasons that have nothing to do with deterrence. Testing deterrence needs a design that uses a change in patrol that crime did not cause, such as the regression discontinuity or difference-in-differences designs named in the preregistration.\nThe model in the Analyze notebook does not use such a design. It also came after the data had been explored many times, so any test chosen now would be shaped by what had already been seen. Its results are exploratory only."
+  },
+  {
+    "objectID": "index.html#stage-1",
+    "href": "index.html#stage-1",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "4 Stage 1",
+    "text": "4 Stage 1\nThe case study explains how this happened. AI was asked for code templates, but it made the design decisions: the measures, the block-by-week unit, the cleaning rules and the model. It did not flag that these left the preregistered plan. On seeing that the model could not test the question, the analyst stopped the analysis, had each notebook reviewed against introductory statistics, and restricted the project to description. The case study lists the errors at each stage and the lessons for using AI in statistics."
+  },
+  {
+    "objectID": "index.html#stage-2",
+    "href": "index.html#stage-2",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "5 Stage 2",
+    "text": "5 Stage 2\nAn example of what went wrong: coding by hand catches the first major error. The cleaning was redone by hand from the raw files. The AI version had dropped rows with missing values, mostly based on one variable, and then used that variable as a foundation for the analysis. Here, columns with missing values are dropped instead, so every observation is kept, and rows are dropped only for a recorded reason."
+  },
+  {
+    "objectID": "index.html#answers",
+    "href": "index.html#answers",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "6 Answers",
+    "text": "6 Answers\n\nIs there evidence of a deterrence effect? This data, analyzed this way, cannot show evidence for or against one.\nIs it possible to see how it changes over time? No effect was estimated, so its change over time cannot be described. Patrol and crime moved in different directions over time, but that pattern alone does not show deterrence."
+  },
+  {
+    "objectID": "index.html#about",
+    "href": "index.html#about",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "7 About",
+    "text": "7 About\nAbout: reflections on trade-offs, using AI for statistics, and going back to basic methodology."
+  },
+  {
+    "objectID": "index.html#ai-log",
+    "href": "index.html#ai-log",
+    "title": "Patrol and the Deterrence Effect",
+    "section": "8 AI log",
+    "text": "8 AI log\nAI log: how AI was used throughout the project."
+  },
+  {
+    "objectID": "quarto_docs/analyze.html",
+    "href": "quarto_docs/analyze.html",
+    "title": "Analyze",
+    "section": "",
+    "text": "Code\nset.seed(123)\nlibrary(tidyverse)\nlibrary(fixest)\n\n\n\n\n\n\n\n\nWarningExploratory results\n\n\n\nThese results are exploratory, not a test of the preregistered hypotheses. The model does not use a design from the preregistration, and the data was explored before any test was chosen, so these estimates cannot show whether patrol deters crime. See the case study for details."
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#setup",
+    "href": "quarto_docs/analyze.html#setup",
+    "title": "Analyze",
+    "section": "",
+    "text": "Code\nset.seed(123)\nlibrary(tidyverse)\nlibrary(fixest)\n\n\n\n\n\n\n\n\nWarningExploratory results\n\n\n\nThese results are exploratory, not a test of the preregistered hypotheses. The model does not use a design from the preregistration, and the data was explored before any test was chosen, so these estimates cannot show whether patrol deters crime. See the case study for details."
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#read-the-panel",
+    "href": "quarto_docs/analyze.html#read-the-panel",
+    "title": "Analyze",
+    "section": "2 Read the panel",
+    "text": "2 Read the panel\n\n\nCode\npanel &lt;- readRDS(\"../output/data/panel_block_week.rds\")\npanel &lt;- mutate(panel, year = year(week))\nhead(panel, n = 5)"
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#modeling-choices",
+    "href": "quarto_docs/analyze.html#modeling-choices",
+    "title": "Analyze",
+    "section": "3 Modeling choices",
+    "text": "3 Modeling choices\n\n\n\n\n\n\n\nChoice\nWhy\n\n\n\n\nLinear model\nThe estimate reads directly as the change in crimes per extra security check\n\n\nLast week’s patrol\nThe cause has to come before the effect\n\n\nBlock effects\nCompare each block with itself\n\n\nWeek effects\nRemove citywide ups and downs\n\n\nClustered by block\nWeeks on the same block are related\n\n\nPlacebo test\nChecks whether patrol is following crime\n\n\nBy year\nShows how the effect changes over time"
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#functions",
+    "href": "quarto_docs/analyze.html#functions",
+    "title": "Analyze",
+    "section": "4 Functions",
+    "text": "4 Functions\n\n\nCode\nsource(\"../scripts/r/analyze.R\")"
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#question-1-is-there-a-deterrence-effect",
+    "href": "quarto_docs/analyze.html#question-1-is-there-a-deterrence-effect",
+    "title": "Analyze",
+    "section": "5 Question 1: is there a deterrence effect?",
+    "text": "5 Question 1: is there a deterrence effect?\nThe estimate is the change in crimes on a block this week for one more security check there last week. Negative means more patrol goes with less crime.\n\n\nCode\nmain &lt;- fit_main(panel)\nmain_results &lt;- summarize_model(main)\nmain_results\n\n\n\n  \n\n\n\nThe hypothesis test, with the p-value in the last column:\n\n\nCode\ncoeftable(main)\n\n\n              Estimate Std. Error t value    Pr(&gt;|t|)\npatrol_lag1 0.03132488  0.0107835 2.90489 0.003696434\nattr(,\"vcov_type\")\n[1] \"Clustered (block)\""
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#placebo-test",
+    "href": "quarto_docs/analyze.html#placebo-test",
+    "title": "Analyze",
+    "section": "6 Placebo test",
+    "text": "6 Placebo test\n\n\nCode\nplacebo &lt;- fit_placebo(panel)\nplacebo_results &lt;- summarize_model(placebo)\nplacebo_results"
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#without-the-ten-busiest-blocks",
+    "href": "quarto_docs/analyze.html#without-the-ten-busiest-blocks",
+    "title": "Analyze",
+    "section": "7 Without the ten busiest blocks",
+    "text": "7 Without the ten busiest blocks\nThis checks whether a few very busy blocks drive the result.\n\n\nCode\ntop_blocks &lt;- panel |&gt;\n  group_by(block) |&gt;\n  summarize(crime = sum(crime)) |&gt;\n  arrange(desc(crime)) |&gt;\n  head(n = 10) |&gt;\n  pull(block)\n\nwithout_top &lt;- fit_main(filter(panel, !block %in% top_blocks))\nwithout_top_results &lt;- summarize_model(without_top)\nwithout_top_results"
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#question-2-does-the-effect-change-over-time",
+    "href": "quarto_docs/analyze.html#question-2-does-the-effect-change-over-time",
+    "title": "Analyze",
+    "section": "8 Question 2: does the effect change over time?",
+    "text": "8 Question 2: does the effect change over time?\n\n\nCode\nby_year &lt;- fit_by_year(panel)\nby_year_results &lt;- summarize_model(by_year)\nby_year_results\n\n\n\n  \n\n\n\nEach year’s effect next to that year’s patrol and crime totals:\n\n\nCode\nyearly_totals &lt;- panel |&gt;\n  group_by(year) |&gt;\n  summarize(patrol = sum(patrol),\n            crime  = sum(crime))\n\nyearly &lt;- by_year_results |&gt;\n  mutate(year = parse_number(term)) |&gt;\n  left_join(yearly_totals, by = \"year\") |&gt;\n  select(year, patrol, crime, estimate, low, high)\nyearly"
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#save",
+    "href": "quarto_docs/analyze.html#save",
+    "title": "Analyze",
+    "section": "9 Save",
+    "text": "9 Save\n\n\nCode\nresults &lt;- list(main = main_results, placebo = placebo_results,\n                without_top = without_top_results, yearly = yearly)\nsaveRDS(results, \"../output/data/model_results.rds\")"
+  },
+  {
+    "objectID": "quarto_docs/analyze.html#session-info",
+    "href": "quarto_docs/analyze.html#session-info",
+    "title": "Analyze",
+    "section": "10 Session Info",
+    "text": "10 Session Info\n\n\n\n\n\n\nNoteShow session info\n\n\n\n\n\n\n\nCode\nR.version.string\n\n\n[1] \"R version 4.5.3 (2026-03-11)\"\n\n\nCode\ninfo &lt;- sessionInfo()\nsapply(info$otherPkgs, function(pkg) pkg$Version)\n\n\n   fixest lubridate   forcats   stringr     dplyr     purrr     readr     tidyr \n \"0.14.2\"   \"1.9.5\"   \"1.0.1\"   \"1.6.0\"   \"1.2.1\"   \"1.2.2\"   \"2.2.0\"   \"1.3.2\" \n   tibble   ggplot2 tidyverse \n  \"3.3.1\"   \"4.0.5\"   \"2.0.0\""
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html",
+    "href": "quarto_docs/aggregate.html",
+    "title": "Aggregate",
+    "section": "",
+    "text": "Code\nset.seed(123)\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#setup",
+    "href": "quarto_docs/aggregate.html#setup",
+    "title": "Aggregate",
+    "section": "",
+    "text": "Code\nset.seed(123)\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#read-cleaned-data",
+    "href": "quarto_docs/aggregate.html#read-cleaned-data",
+    "title": "Aggregate",
+    "section": "2 Read cleaned data",
+    "text": "2 Read cleaned data\n\n\nCode\ncalls &lt;- readRDS(\"../output/data/calls_clean.rds\")\ncases &lt;- readRDS(\"../output/data/cases_clean.rds\")\nforce &lt;- readRDS(\"../output/data/force_clean.rds\")"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#inspect",
+    "href": "quarto_docs/aggregate.html#inspect",
+    "title": "Aggregate",
+    "section": "3 Inspect",
+    "text": "3 Inspect\n\n\nCode\nhead(calls, n = 5)\n\n\n\n  \n\n\n\n\n\nCode\nhead(cases, n = 5)\n\n\n\n  \n\n\n\n\n\nCode\nhead(force, n = 5)"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#functions",
+    "href": "quarto_docs/aggregate.html#functions",
+    "title": "Aggregate",
+    "section": "4 Functions",
+    "text": "4 Functions\n\n\nCode\nsource(\"../scripts/r/aggregate.R\")"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#join-patrol-and-crime",
+    "href": "quarto_docs/aggregate.html#join-patrol-and-crime",
+    "title": "Aggregate",
+    "section": "5 Join patrol and crime",
+    "text": "5 Join patrol and crime\nThe key is block and week. A block and week with no events counts as zero.\n\n\nCode\npanel &lt;- count_by_block_week(calls, cases)\nhead(panel, n = 5)\n\n\n\n  \n\n\n\n\n5.1 Check the join\nAll three should be TRUE: one row per block and week, and no events lost or duplicated.\n\n\nCode\nnrow(panel) == n_distinct(panel$block) * n_distinct(panel$week)\n\n\n[1] TRUE\n\n\nCode\nsum(panel$patrol) == nrow(calls)\n\n\n[1] TRUE\n\n\nCode\nsum(panel$crime) == nrow(cases)\n\n\n[1] TRUE"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#add-lagged-patrol",
+    "href": "quarto_docs/aggregate.html#add-lagged-patrol",
+    "title": "Aggregate",
+    "section": "6 Add lagged patrol",
+    "text": "6 Add lagged patrol\n\n\nCode\npanel &lt;- add_patrol_lags(panel)"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#join-use-of-force",
+    "href": "quarto_docs/aggregate.html#join-use-of-force",
+    "title": "Aggregate",
+    "section": "7 Join use of force",
+    "text": "7 Join use of force\nUse of force has no matching address, so it joins on week only, as a citywide count.\n\n\nCode\nforce_counts &lt;- count(force, week, name = \"force_citywide\")\n\npanel &lt;- left_join(panel, force_counts, by = \"week\") |&gt;\n  mutate(force_citywide = replace_na(force_citywide, 0))"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#how-the-variables-are-defined",
+    "href": "quarto_docs/aggregate.html#how-the-variables-are-defined",
+    "title": "Aggregate",
+    "section": "8 How the variables are defined",
+    "text": "8 How the variables are defined\nEach row is one block in one week.\n\n\n\n\n\n\n\nVariable\nDefinition\n\n\n\n\nblock\nThe standardized block address, from the cleaned data.\n\n\nweek\nThe week, starting on Monday, from the cleaned data.\n\n\npatrol\nNumber of security checks in that block and week. 0 if none were recorded.\n\n\ncrime\nNumber of cases in that block and week. 0 if none were recorded.\n\n\npatrol_lag1\nThe same block’s patrol the week before. Empty (NA) for a block’s first week.\n\n\npatrol_lead1\nThe same block’s patrol the week after. Empty (NA) for a block’s last week.\n\n\nforce_citywide\nNumber of use of force incidents in that week, for the whole city. The same value for every block, since use of force has no address to match. 0 if none were recorded."
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#result",
+    "href": "quarto_docs/aggregate.html#result",
+    "title": "Aggregate",
+    "section": "9 Result",
+    "text": "9 Result\n\n\nCode\nhead(panel, n = 5)\n\n\n\n  \n\n\n\n\n\nCode\ndata.frame(\n  blocks = n_distinct(panel$block),\n  weeks  = n_distinct(panel$week),\n  rows   = nrow(panel),\n  patrol = sum(panel$patrol),\n  crime  = sum(panel$crime)\n)"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#save",
+    "href": "quarto_docs/aggregate.html#save",
+    "title": "Aggregate",
+    "section": "10 Save",
+    "text": "10 Save\n\n\nCode\nsaveRDS(panel, \"../output/data/panel_block_week.rds\")"
+  },
+  {
+    "objectID": "quarto_docs/aggregate.html#session-info",
+    "href": "quarto_docs/aggregate.html#session-info",
+    "title": "Aggregate",
+    "section": "11 Session Info",
+    "text": "11 Session Info\n\n\n\n\n\n\nNoteShow session info\n\n\n\n\n\n\n\nCode\nR.version.string\n\n\n[1] \"R version 4.5.3 (2026-03-11)\"\n\n\nCode\ninfo &lt;- sessionInfo()\nsapply(info$otherPkgs, function(pkg) pkg$Version)\n\n\nlubridate   forcats   stringr     dplyr     purrr     readr     tidyr    tibble \n  \"1.9.5\"   \"1.0.1\"   \"1.6.0\"   \"1.2.1\"   \"1.2.2\"   \"2.2.0\"   \"1.3.2\"   \"3.3.1\" \n  ggplot2 tidyverse \n  \"4.0.5\"   \"2.0.0\""
+  },
+  {
+    "objectID": "quarto_docs/clean.html",
+    "href": "quarto_docs/clean.html",
+    "title": "Clean",
+    "section": "",
+    "text": "Code\nset.seed(123)\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "quarto_docs/clean.html#setup",
+    "href": "quarto_docs/clean.html#setup",
+    "title": "Clean",
+    "section": "",
+    "text": "Code\nset.seed(123)\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "quarto_docs/clean.html#read-csv",
+    "href": "quarto_docs/clean.html#read-csv",
+    "title": "Clean",
+    "section": "2 Read CSV",
+    "text": "2 Read CSV\n\n\nCode\ncases_raw &lt;- read_csv(\"../data/raw/bpd_cases_data.csv\")\ncalls_raw &lt;- read_csv(\"../data/raw/callsforservice_pst.csv\")\nuseofforce_raw &lt;- read_csv(\"../data/raw/use_of_force.csv\")"
+  },
+  {
+    "objectID": "quarto_docs/clean.html#inspect",
+    "href": "quarto_docs/clean.html#inspect",
+    "title": "Clean",
+    "section": "3 Inspect",
+    "text": "3 Inspect\n\n3.1 Cases\n\n3.1.1 Head\n\n\nCode\nhead(cases_raw, n = 5)\n\n\n\n  \n\n\n\n\n\n3.1.2 Data types\n\n\nCode\ndata.frame(\n  column   = names(cases_raw),\n  type     = sapply(cases_raw, function(column) class(column)[1]),\n  missing  = colSums(is.na(cases_raw)),\n  distinct = sapply(cases_raw, n_distinct),\n  row.names = NULL\n)\n\n\n\n  \n\n\n\n\n\n3.1.3 Incident types\n\n\nCode\ncount(cases_raw, `Incident Type`, sort = TRUE)\n\n\n\n  \n\n\n\n\n\n\n3.2 Calls\n\n3.2.1 Head\n\n\nCode\nhead(calls_raw, n = 5)\n\n\n\n  \n\n\n\n\n\n3.2.2 Data types\n\n\nCode\ndata.frame(\n  column   = names(calls_raw),\n  type     = sapply(calls_raw, function(column) class(column)[1]),\n  missing  = colSums(is.na(calls_raw)),\n  distinct = sapply(calls_raw, n_distinct),\n  row.names = NULL\n)\n\n\n\n  \n\n\n\n\n\n3.2.3 Source\n\n\nCode\ncount(calls_raw, Source, sort = TRUE)\n\n\n\n  \n\n\n\n\n\n3.2.4 Call types\n\n\nCode\ncount(calls_raw, `Call Type`, sort = TRUE)\n\n\n\n  \n\n\n\n\n\n\n3.3 Use of Force\n\n3.3.1 Head\n\n\nCode\nhead(useofforce_raw, n = 5)\n\n\n\n  \n\n\n\n\n\n3.3.2 Data types\n\n\nCode\ndata.frame(\n  column   = names(useofforce_raw),\n  type     = sapply(useofforce_raw, function(column) class(column)[1]),\n  missing  = colSums(is.na(useofforce_raw)),\n  distinct = sapply(useofforce_raw, n_distinct),\n  row.names = NULL\n)\n\n\n\n  \n\n\n\n\n\n3.3.3 Rows per incident\n\n\nCode\ncount(useofforce_raw, `Incident Number`, sort = TRUE)"
+  },
+  {
+    "objectID": "quarto_docs/clean.html#cleaning-choices",
+    "href": "quarto_docs/clean.html#cleaning-choices",
+    "title": "Clean",
+    "section": "4 Cleaning choices",
+    "text": "4 Cleaning choices\n\n\n\n\n\n\n\nChoice\nWhy\n\n\n\n\nKeep February 22, 2021 to December 6, 2026\nThe weeks where all three datasets have records\n\n\nPatrol = officer-initiated security checks\nThe closest measure of officers being present; traffic and parking stops are enforcement\n\n\nCrime = theft, burglary, robbery and assault cases\nCrimes the public reports; types officers find on patrol would rise with patrol\n\n\nExclude police headquarters\nActivity and reports logged at the station are not neighborhood patrol or crime\n\n\nOne row per case and per use of force incident\nThe raw files repeat a case for each charge and an incident for each officer\n\n\nStandardize block addresses\nThe same block is written in more than one way\n\n\nGroup dates into weeks starting Monday\nWeeks smooth out daily noise and give a shared time key\n\n\nDrop rows with no date or no address\nEach event needs a week and a block to be counted"
+  },
+  {
+    "objectID": "quarto_docs/clean.html#how-the-variables-are-defined",
+    "href": "quarto_docs/clean.html#how-the-variables-are-defined",
+    "title": "Clean",
+    "section": "5 How the variables are defined",
+    "text": "5 How the variables are defined\n\n\n\n\n\n\n\nVariable\nDefinition\n\n\n\n\ndate\nCalls: CreateDatetime, converted to Pacific time. Cases: Occurred Datetime. Use of force: OccurredDate.\n\n\nweek\nThe week each date falls in, starting on Monday.\n\n\nblock\nBlock Address in capitals, with “, Berkeley” and extra spaces removed.\n\n\nPatrol\nCalls whose Source is “Officer Initiated” or “On View” and whose Call Type starts with “CFS SEC” (security checks).\n\n\nCrime\nCases whose Incident Type is one of: Theft Misdemeanor (Under $950), Theft Felony (over $950), Theft from Auto, Theft from Person, Vehicle Stolen, Burglary Auto, Burglary Residential, Burglary Commercial, Robbery, Assault/Battery Misdemeanor, Assault/Battery Felony. One row per Case Number.\n\n\nUse of force\nOne row per Incident Number."
+  },
+  {
+    "objectID": "quarto_docs/clean.html#functions",
+    "href": "quarto_docs/clean.html#functions",
+    "title": "Clean",
+    "section": "6 Functions",
+    "text": "6 Functions\n\n\nCode\nsource(\"../scripts/r/clean.R\")"
+  },
+  {
+    "objectID": "quarto_docs/clean.html#clean",
+    "href": "quarto_docs/clean.html#clean",
+    "title": "Clean",
+    "section": "7 Clean",
+    "text": "7 Clean\n\n\nCode\ncalls &lt;- clean_calls(calls_raw)\ncases &lt;- clean_cases(cases_raw)\nforce &lt;- clean_force(useofforce_raw)\n\n\n\n\nCode\nc(calls = nrow(calls), cases = nrow(cases), force = nrow(force))\n\n\ncalls cases force \n28828 38863  1978"
+  },
+  {
+    "objectID": "quarto_docs/clean.html#save",
+    "href": "quarto_docs/clean.html#save",
+    "title": "Clean",
+    "section": "8 Save",
+    "text": "8 Save\n\n\nCode\nsaveRDS(calls, \"../output/data/calls_clean.rds\")\nsaveRDS(cases, \"../output/data/cases_clean.rds\")\nsaveRDS(force, \"../output/data/force_clean.rds\")"
+  },
+  {
+    "objectID": "quarto_docs/clean.html#session-info",
+    "href": "quarto_docs/clean.html#session-info",
+    "title": "Clean",
+    "section": "9 Session Info",
+    "text": "9 Session Info\n\n\n\n\n\n\nNoteShow session info\n\n\n\n\n\n\n\nCode\nR.version.string\n\n\n[1] \"R version 4.5.3 (2026-03-11)\"\n\n\nCode\ninfo &lt;- sessionInfo()\nsapply(info$otherPkgs, function(pkg) pkg$Version)\n\n\nlubridate   forcats   stringr     dplyr     purrr     readr     tidyr    tibble \n  \"1.9.5\"   \"1.0.1\"   \"1.6.0\"   \"1.2.1\"   \"1.2.2\"   \"2.2.0\"   \"1.3.2\"   \"3.3.1\" \n  ggplot2 tidyverse \n  \"4.0.5\"   \"2.0.0\""
+  },
+  {
+    "objectID": "quarto_docs/plot.html",
+    "href": "quarto_docs/plot.html",
+    "title": "Plot",
+    "section": "",
+    "text": "Code\nset.seed(123)\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#setup",
+    "href": "quarto_docs/plot.html#setup",
+    "title": "Plot",
+    "section": "",
+    "text": "Code\nset.seed(123)\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#read-the-panel",
+    "href": "quarto_docs/plot.html#read-the-panel",
+    "title": "Plot",
+    "section": "2 Read the panel",
+    "text": "2 Read the panel\n\n\nCode\npanel &lt;- readRDS(\"../output/data/panel_block_week.rds\")\nhead(panel, n = 5)"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#functions",
+    "href": "quarto_docs/plot.html#functions",
+    "title": "Plot",
+    "section": "3 Functions",
+    "text": "3 Functions\n\n\nCode\nsource(\"../scripts/r/plot.R\")"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#weekly-totals",
+    "href": "quarto_docs/plot.html#weekly-totals",
+    "title": "Plot",
+    "section": "4 Weekly totals",
+    "text": "4 Weekly totals\n\n\nCode\nweekly &lt;- panel |&gt;\n  group_by(week) |&gt;\n  summarize(patrol = sum(patrol),\n            crime  = sum(crime),\n            force  = first(force_citywide))\nhead(weekly, n = 5)\n\n\n\n  \n\n\n\n\n\nCode\nsummary(weekly$patrol)\n\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  41.00   75.25   93.00   95.46  111.00  189.00 \n\n\nCode\nsummary(weekly$crime)\n\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n   74.0   112.0   126.0   128.7   143.8   199.0"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#patrol-over-time",
+    "href": "quarto_docs/plot.html#patrol-over-time",
+    "title": "Plot",
+    "section": "5 Patrol over time",
+    "text": "5 Patrol over time\n\n\nCode\nfig_patrol &lt;- plot_weekly(select(weekly, week, n = patrol), \"Security checks per week\")\nfig_patrol"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#crime-over-time",
+    "href": "quarto_docs/plot.html#crime-over-time",
+    "title": "Plot",
+    "section": "6 Crime over time",
+    "text": "6 Crime over time\n\n\nCode\nfig_crime &lt;- plot_weekly(select(weekly, week, n = crime), \"Public-reported cases per week\")\nfig_crime"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#use-of-force-over-time",
+    "href": "quarto_docs/plot.html#use-of-force-over-time",
+    "title": "Plot",
+    "section": "7 Use of force over time",
+    "text": "7 Use of force over time\n\n\nCode\nfig_force &lt;- plot_weekly(select(weekly, week, n = force), \"Use of force incidents per week\")\nfig_force"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#crime-by-year",
+    "href": "quarto_docs/plot.html#crime-by-year",
+    "title": "Plot",
+    "section": "8 Crime by year",
+    "text": "8 Crime by year\n\n\nCode\nfig_crime_year &lt;- ggplot(weekly, aes(x = factor(year(week)), y = crime)) +\n  geom_boxplot() +\n  labs(x = NULL, y = \"Cases per week\") +\n  theme_minimal(base_size = 13)\nfig_crime_year"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#patrol-and-crime-by-block",
+    "href": "quarto_docs/plot.html#patrol-and-crime-by-block",
+    "title": "Plot",
+    "section": "9 Patrol and crime by block",
+    "text": "9 Patrol and crime by block\nEach point is one block, with its totals over the whole period.\n\n\nCode\nby_block &lt;- panel |&gt;\n  group_by(block) |&gt;\n  summarize(patrol = sum(patrol),\n            crime  = sum(crime))\n\nfig_blocks &lt;- ggplot(by_block, aes(x = patrol, y = crime)) +\n  geom_point(alpha = 0.3) +\n  labs(x = \"Total security checks\", y = \"Total public-reported cases\") +\n  theme_minimal(base_size = 13)\nfig_blocks\n\n\n\n\n\n\n\n\n\n\n\nCode\ncor(by_block$patrol, by_block$crime)\n\n\n[1] 0.7387209"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#crime-per-block",
+    "href": "quarto_docs/plot.html#crime-per-block",
+    "title": "Plot",
+    "section": "10 Crime per block",
+    "text": "10 Crime per block\nMost blocks have few cases and a few have hundreds, so this uses a log scale. One is added so blocks with zero still appear.\n\n\nCode\nsummary(by_block$crime)\n\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n    0.0     1.0     3.0    10.9    11.0  1145.0 \n\n\n\n\nCode\nfig_crime_block &lt;- ggplot(by_block, aes(x = crime + 1)) +\n  geom_histogram(bins = 30) +\n  scale_x_log10() +\n  labs(x = \"Cases per block (+1, log scale)\", y = \"Number of blocks\") +\n  theme_minimal(base_size = 13)\nfig_crime_block\n\n\n\n\n\n\n\n\n\nThe ten busiest blocks:\n\n\nCode\narrange(by_block, desc(crime)) |&gt; head(n = 10)"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#save",
+    "href": "quarto_docs/plot.html#save",
+    "title": "Plot",
+    "section": "11 Save",
+    "text": "11 Save\n\n\nCode\nggsave(\"../output/figures/fig01_patrol_weekly.png\", fig_patrol, width = 8, height = 4)\nggsave(\"../output/figures/fig02_crime_weekly.png\", fig_crime, width = 8, height = 4)\nggsave(\"../output/figures/fig03_force_weekly.png\", fig_force, width = 8, height = 4)\nggsave(\"../output/figures/fig04_crime_by_year.png\", fig_crime_year, width = 8, height = 4)\nggsave(\"../output/figures/fig05_patrol_crime_by_block.png\", fig_blocks, width = 6, height = 5)\nggsave(\"../output/figures/fig06_crime_per_block.png\", fig_crime_block, width = 6, height = 4)"
+  },
+  {
+    "objectID": "quarto_docs/plot.html#session-info",
+    "href": "quarto_docs/plot.html#session-info",
+    "title": "Plot",
+    "section": "12 Session Info",
+    "text": "12 Session Info\n\n\n\n\n\n\nNoteShow session info\n\n\n\n\n\n\n\nCode\nR.version.string\n\n\n[1] \"R version 4.5.3 (2026-03-11)\"\n\n\nCode\ninfo &lt;- sessionInfo()\nsapply(info$otherPkgs, function(pkg) pkg$Version)\n\n\nlubridate   forcats   stringr     dplyr     purrr     readr     tidyr    tibble \n  \"1.9.5\"   \"1.0.1\"   \"1.6.0\"   \"1.2.1\"   \"1.2.2\"   \"2.2.0\"   \"1.3.2\"   \"3.3.1\" \n  ggplot2 tidyverse \n  \"4.0.5\"   \"2.0.0\""
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage02.html",
+    "href": "quarto_docs/analysis_stage02.html",
+    "title": "An example of what went wrong",
+    "section": "",
+    "text": "library(tidyverse)\nset.seed(123)"
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage02.html#cases",
+    "href": "quarto_docs/analysis_stage02.html#cases",
+    "title": "An example of what went wrong",
+    "section": "3.1 Cases",
+    "text": "3.1 Cases\n\nhead(cases2)\n\n\n  \n\n\nprint(\"Column has NA values?\")\n\n[1] \"Column has NA values?\"\n\ncolSums(is.na(cases2)) != 0 \n\n               ...1         Case Number   Occurred Datetime       Incident Type \n              FALSE               FALSE               FALSE               FALSE \n            Statute Statute Description        Statute Type       Block Address \n              FALSE               FALSE               FALSE                TRUE \n               City            ZIP Code \n              FALSE               FALSE"
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage02.html#calls",
+    "href": "quarto_docs/analysis_stage02.html#calls",
+    "title": "An example of what went wrong",
+    "section": "3.2 Calls",
+    "text": "3.2 Calls\n\nhead(calls2)\n\n\n  \n\n\nprint(\"Column has NA values?\")\n\n[1] \"Column has NA values?\"\n\ncolSums(is.na(calls2)) != 0\n\n               ...1     Incident Number      CreateDatetime           Call Type \n              FALSE               FALSE                TRUE               FALSE \n             Source            Progress            Priority        Dispositions \n               TRUE                TRUE               FALSE                TRUE \n      Block Address                City            ZIP Code NonBerkeley Address \n              FALSE               FALSE                TRUE                TRUE"
+  },
+  {
+    "objectID": "quarto_docs/analysis_stage02.html#use-of-force",
+    "href": "quarto_docs/analysis_stage02.html#use-of-force",
+    "title": "An example of what went wrong",
+    "section": "3.3 Use of Force",
+    "text": "3.3 Use of Force\n\nhead(useofforce2)\n\n\n  \n\n\nprint(\"Column has NA values?\")\n\n[1] \"Column has NA values?\"\n\ncolSums(is.na(useofforce2)) != 0\n\n        Incident Number Subject_Incident Number                     Sex \n                  FALSE                    TRUE                    TRUE \n                   Race            Subject Role             Subject Age \n                   TRUE                    TRUE                    TRUE \n          Block Address                    City     Use of Force Number \n                   TRUE                    TRUE                   FALSE \nOfficer_Incident Number            Officer Role      Use of Force Level \n                  FALSE                    TRUE                   FALSE \n      Use of Force Type            OccurredDate        Subject Arrested \n                  FALSE                   FALSE                   FALSE \n    Use of Force Reason   Subject Altered State     NonBerkeley Address \n                   TRUE                    TRUE                   FALSE"
+  },
+  {
+    "objectID": "preregistration_statement.html",
+    "href": "preregistration_statement.html",
+    "title": "Preregistration Statement",
+    "section": "",
+    "text": "** In criminology, the “deterrence effect” is the idea that increased patrol helps prevent the occurrence of crime. **\n\nQuestion 1:\nIs there evidence of a deterrence effect in the data?\nQuestion 2:\nIs it possible to see how this deterrence effect changes over time, and how that relates to trends in crime?\n—Anticipated challenges—\nComputational:\n\nMy coding skills are rusty, especially for particular types of statistical tests.\nA solution is to use Claude for help with simple coding templates for document setup, data cleaning, and statistical tests.\nStatistical analyses are very sensitive to inputs, and I need to be able to work on the code to ensure valid conclusions/inferences.\nSimple code structure makes it easier to do this.\n\nData storage:\n\nThe police transparency logs are long CSVs, multiple need to be stored, and that is a lot for GitHub.\nA solution is to compress the files with .zip. Or, convert to parquet.\nNeed to make sure that any file compression doesn’t affect the data.\nReally unlikely for a CSV, but worth checking.\n\n—Possible methods—\nSummary statistics:\n\nContingency tables\nRelative frequencies\nFive-number summaries\nTime series charts\nBoxplots\n\nInferential statistics:\n\nRegression discontinuity\nDifference in differences\nDifference in discontinuities\nHypothesis testing\n\nHA: There is evidence of a deterrence effect\nHA: The deterrence effect changes over time with the crime trend\n\nRegression\nTwo-stage least squares\nInstrumental variables?\nCertain methods work best for time-series data"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This project taught me about diminishing returns and trade-offs. You usually can’t have good, careful work done quickly. Unless you have years of experience, it’s very difficult. There is also a point where using too much AI reduces the quality of the work. In this case, and in statistics in general, this is important to be aware of. Statistical analyses are extremely sensitive to inputs and methodology.Here, I accidentally broke my analysis’ validity by using too much AI.\nThere is a saying in statistics about “garbage in, garbage out.” By pre-committing to hypothesis tests, and inferential stats, and making small, unnoticed (at first) mistakes along the way, I messed up the possibility of having a valid test. I walked into the type of situation that produces p-hacking: just accepting the methodology problem and trying to redo the steps after running a hypothesis test. Instead of p-hacking, I stopped, looked more at the code and results, and then told the AI assistant to go learn about statistics. It found an introductory textbook, realized that inferential stats would not be possible given the errors, and suggested putting disclaimers about how the data should only be considered for exploratory purposes (i.e. descriptive stats).\nThe point of learning statistics is:\n\nto be aware that the process of generating an analysis is susceptible to bias, error, and many other things that can render it useless (or worse, misleading)\nthat “susceptible to bias and error” is an understatement\nactually good methodology is what the subject is about\nit goes back to basic stats: sources of bias like sampling and measurement\n\nI discovered that AI is not very good at following directions, and makes a lot of mistakes! Even when I tried to correct the errors, and teach it statistics, it still made the same mistakes. It also read summaries of pages from a textbook that required permission for genAI use, and told me after a large part of the work had been done. Basically, its answer to that was “oops, sorry.” This is bad for reproducible data science.\nIt is easy to see now why reproducing those graphs during the semester gave different results. When output, or “running analyses” is cheap, and it looks fancy, and it actually takes time to check and do it properly… that creates misleading data. Statistics is probably the discipline that is most sensitive to this. At the very basic/intro level of elementary stats, you can see how precision and methodology is extremely important. It is so easy to mess up the stats, even for a human who is carefully checking it.\nAs a former statistics tutor, I used to do stats all day, probably for years. I remember the Pearson’s Statistics online question bank, going through hundreds of questions, over and over again, and explaining them to students. When you actually go back to first principles, you see that the subject needs critical thinking and precision, and that errors are incredibly easy to make at all stages. You see also that graphs and even summary statistics can be misleading, in ways that you don’t even realize. For example, with graphs: not having them start at 0. For summary stats, conditional distributions change the denominator.\nSounds fine, but think about what the subject actually needs: careful translation of wording and hypotheses into statistics. Two statements about a variable, or claim, or whatever, can have extremely subtle differences that totally change the statistics.\nBy polishing up data, and making it look presentable, AI use can convince students that it produced a rigorous analysis. It makes it look silly to go back to basics, because it takes so much time. Worse yet, it totally skips over the basics, and that is what this project shows. The ironic thing is that AI itself is based on statistics, but it is not very good at statistics.\nThe moral of the story is that trade-offs exist, and it is important to be aware of that."
+  }
+]

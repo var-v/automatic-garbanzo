@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>AI Documentation – Patrol and the Deterrence Effect</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-82cbd601586de768cd45e35580f1d19c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+  th { text-transform: none !important; }
+</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Patrol and the Deterrence Effect</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> <i class="bi bi-house" role="img">
+</i> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./preregistration_statement.html"> <i class="bi bi-journal-check" role="img">
+</i> 
+<span class="menu-text">Preregistration</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-bar-chart" role="img">
+</i> 
+ <span class="menu-text">Functions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-functions">    
+        <li>
+    <a class="dropdown-item" href="./quarto_docs/clean.html"><i class="bi bi-eraser" role="img">
+</i> 
+ <span class="dropdown-text">1. Clean</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./quarto_docs/aggregate.html"><i class="bi bi-grid-3x3" role="img">
+</i> 
+ <span class="dropdown-text">2. Aggregate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./quarto_docs/plot.html"><i class="bi bi-image" role="img">
+</i> 
+ <span class="dropdown-text">3. Plot</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./quarto_docs/analyze.html"><i class="bi bi-graph-up" role="img">
+</i> 
+ <span class="dropdown-text">4. Analyze</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./quarto_docs/analysis_stage01.html"> <i class="bi bi-exclamation-triangle" role="img">
+</i> 
+<span class="menu-text">Stage 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./quarto_docs/analysis_stage02.html"> <i class="bi bi-arrow-repeat" role="img">
+</i> 
+<span class="menu-text">Stage 2</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> <i class="bi bi-people" role="img">
+</i> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./ai-documentation.html" aria-current="page"> <i class="bi bi-robot" role="img">
+</i> 
+<span class="menu-text">AI log</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mybinder.org/v2/gh/var-v/automatic-garbanzo/HEAD"> <i class="bi bi-rocket-takeoff" role="img">
+</i> 
+<span class="menu-text">Launch Binder</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/var-v/automatic-garbanzo"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">AI Documentation</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+  div.ai-log {
+    max-height: 700px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 1em 1.5em;
+  }
+</style>
+<p>How AI was used in this project, by date. The complete log is in <code>ai-documentation.txt</code> in the repository.</p>
+<div class="ai-log">
+<p>(Entries cleaned and formatted with [model].)</p>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">12-13-2026</h2>
+<p><strong>Prompt:</strong> Build a custom .gitignore for my conda environment and Positron.</p>
+<p><strong>Answer:</strong> .gitignore covering env files, conda, editor files, Quarto/knitr, Jupyter, Python and R.</p>
+<hr>
+<p><strong>Prompt:</strong> What does the TYPST “overwriting environment variables” warning mean after activating my environment?</p>
+<p><strong>Answer:</strong> Harmless; the environment was being activated twice.</p>
+<hr>
+<p><strong>Prompt:</strong> Why does Quarto rendering exit my environment?</p>
+<p><strong>Answer:</strong> Added a ~/.zshrc snippet so Positron terminals and Quarto rendering use proj_03-environment.</p>
+<hr>
+<p><strong>Prompt:</strong> Make a simple Quarto YAML header for R.</p>
+<p><strong>Answer:</strong> Header with title, author, date, engine: knitr, toc, code-fold and df-print: paged; fixed a duplicated toc key error.</p>
+<hr>
+<p><strong>Prompt:</strong> How do I temporarily ignore rendered Quarto outputs?</p>
+<p><strong>Answer:</strong> A marked TEMP block in .gitignore for rendered HTML, PDF and _files/ folders.</p>
+<hr>
+<p><strong>Prompt:</strong> Best practice for storing large datasets on GitHub? Is a zip fine?</p>
+<p><strong>Answer:</strong> Commit data/data.zip (zipping is lossless) and ignore the unzipped data/raw/.</p>
+<hr>
+<p><strong>Prompt:</strong> Which packages do I need for mostly-R analysis, and how do I pin them?</p>
+<p><strong>Answer:</strong> Cleaned and pinned environment.yml; added r-rmarkdown, r-fixest, r-janitor, r-slider, r-modelsummary and r-testthat.</p>
+<hr>
+<p><strong>Prompt:</strong> Plan the Makefile, Binder and Quarto website for the assignment requirements.</p>
+<p><strong>Answer:</strong> Minimal project structure; publish with quarto publish gh-pages; add /_site/ to .gitignore.</p>
+<hr>
+<p><strong>Prompt:</strong> Make a simple starter README based on my research questions and project structure.</p>
+<p><strong>Answer:</strong> Starter README with badges, overview, Quick Start, data section and structure tree.</p>
+<hr>
+<p><strong>Prompt:</strong> Commands to create the folders and files in my README structure tree; asked [model] to also write the AI log entry and a short commit message.</p>
+<p><strong>Answer:</strong> mkdir/touch commands for output/data, output/figures, functions.R, test_functions.R, index.qmd, about.qmd, _quarto.yml and postBuild; renamed analysis_stage01.qmd to analysis.qmd with git mv; made postBuild executable. Commit: “Scaffold project structure to match README”.</p>
+<hr>
+<p><strong>Prompt:</strong> How would a deterrence effect show up? What do studies usually measure it by?</p>
+<p><strong>Answer:</strong> Less crime where/when patrol increases vs.&nbsp;comparable places/times; patrol measured by officer-initiated activity, crime by citizen-reported incidents/calls, counted per area per time period.</p>
+<hr>
+<p><strong>Prompt:</strong> I need 3 datasets.</p>
+<p><strong>Answer:</strong> Berkeley PD stop data (patrol), calls for service (public demand), and crime incidents (outcome), joined by police beat and week.</p>
+<hr>
+<p><strong>Prompt:</strong> The data is messy.</p>
+<p><strong>Answer:</strong> Keep only date, location (beat) and type; aggregate to beat-week counts; drop and record rows with missing dates/beats.</p>
+<hr>
+<p><strong>Prompt:</strong> The data has datetime bugs; what’s a smooth solution?</p>
+<p><strong>Answer:</strong> One parse_datetime_clean() function using lubridate::parse_date_time with multiple formats and a fixed time zone, reporting unparsed values, plus a matching testthat test.</p>
+<hr>
+<p><strong>Prompt:</strong> Do I need at least four R scripts?</p>
+<p><strong>Answer:</strong> The requirement is four functions, not four scripts; one functions.R plus test_functions.R is enough, or split by purpose for organization.</p>
+<hr>
+<p><strong>Prompt:</strong> Would these three datasets work? Keep the plan simple, with a reason for each choice.</p>
+<p><strong>Answer:</strong> Patrol = officer-initiated security checks (excluding HQ); crime = de-duplicated cases without narcotics/warrants; block x week, 2021-2026; last week’s patrol with block and week fixed effects; use of force citywide as context.</p>
+<hr>
+<p><strong>Prompt:</strong> What’s the plan to zip and work on the data? Does it even need to be zipped?</p>
+<p><strong>Answer:</strong> Put the CSVs in data/raw/, zip the contents into data/data.zip (11 MB vs.&nbsp;59 MB for the largest raw file), commit it; clean in clean.R and save cleaned data to output/data/.</p>
+<hr>
+<p><strong>Prompt:</strong> How do I record the data source and download date/time in the README?</p>
+<p><strong>Answer:</strong> Updated the README Data section with the ArcGIS Online source (owner: gis_apiservice_pd), download date and time (December 13, 2026, 3:42 PM PST) and a table of the three files.</p>
+<hr>
+<p><strong>Prompt:</strong> Command to zip the data and commit it.</p>
+<p><strong>Answer:</strong> zip the contents of data/raw/ into data/data.zip (excluding .DS_Store), check the size with ls -lh, and commit with “Add zipped BPD datasets”.</p>
+<hr>
+<p><strong>Prompt:</strong> How to structure the project like a pro, simple and clean.</p>
+<p><strong>Answer:</strong> One pipeline (clean → aggregate → analyze → plot → report), one function script and one notebook per step; the report reads saved outputs and computes nothing.</p>
+<hr>
+<p><strong>Prompt:</strong> What does “patrol follows crime” mean, and can RD or IV fix it?</p>
+<p><strong>Answer:</strong> Police patrol where crime already is, so the cause runs both ways; RD/IV need a cutoff or instrument unrelated to crime.</p>
+<hr>
+<p><strong>Prompt:</strong> Searched for Berkeley crime news and police incidents in February–March 2024.</p>
+<p><strong>Answer:</strong> Timeline of local events (car break-in sprees, Zellerbach protest, shootings, first 2024 homicide, 2023 crime report release) used to explain the February 2024 patrol jump.</p>
+<hr>
+<p><strong>Prompt:</strong> Can the cutoff be found from the data?</p>
+<p><strong>Answer:</strong> Security checks jumped ~70% the week of Feb 26, 2024; I identified the cause as the late-February car break-in sprees, so it is a response to crime and used as an illustration, not a natural experiment.</p>
+<hr>
+<p><strong>Prompt:</strong> Frame the patrol jump economically and translate it to statistics.</p>
+<p><strong>Answer:</strong> The department updated its priors on the benefit of patrol; modeled as crime on lagged patrol (β) and patrol on lagged crime (δ), with Poisson fixed effects by block and week, and β estimated by period for question 2.</p>
+<hr>
+<p><strong>Prompt:</strong> Do I need a random seed and a train/test split?</p>
+<p><strong>Answer:</strong> set.seed(159) at the top of each notebook; no train/test split, since the goal is estimation, not prediction.</p>
+<hr>
+<p><strong>Prompt:</strong> Set up the Quarto website (_quarto.yml, icons, pages).</p>
+<p><strong>Answer:</strong> _quarto.yml with a navbar (Report, Analysis dropdown in pipeline order, About), Binder and GitHub links, Bootstrap icons, toc and code folding.</p>
+<hr>
+<p><strong>Prompt:</strong> Review the whole project, reproducible practices and naming.</p>
+<p><strong>Answer:</strong> Removed analysis_stage01.qmd; naming conventions for scripts, functions, saved data and figures; reproducibility checklist (raw data untouched, source and checksum recorded, pinned environment, relative paths, logged cleaning decisions, seed and sessionInfo).</p>
+<hr>
+<p><strong>Prompt:</strong> A simple Makefile.</p>
+<p><strong>Answer:</strong> Five targets: all, data, test, publish, clean.</p>
+<hr>
+<p><strong>Prompt:</strong> Update the quarto_docs/ part of the README structure tree.</p>
+<p><strong>Answer:</strong> Tree now lists the clean, aggregate, analyze, plot, analysis_stage01 and test_functions notebooks.</p>
+<hr>
+<p><strong>Prompt:</strong> What does chmod a-w data/raw/*.csv do?</p>
+<p><strong>Answer:</strong> Makes the raw CSVs read-only for all users so they can’t be changed by accident; reversible with chmod u+w data/raw/*.csv.</p>
+<hr>
+<p><strong>Prompt:</strong> Fix the error reading data/raw/bpd_cases_data.csv from quarto_docs/.</p>
+<p><strong>Answer:</strong> Paths are relative to the notebook’s folder; use ../data/raw/… (or execute-dir: project in _quarto.yml).</p>
+<hr>
+<p><strong>Prompt:</strong> How would a good statistician keep the analysis simple?</p>
+<p><strong>Answer:</strong> One weekly patrol/crime plot, one attrition table, one fepois model with block and week fixed effects, one placebo test, and the same model by period for question 2.</p>
+<hr>
+<p><strong>Prompt:</strong> Is session info sensitive, and how do I fold it?</p>
+<p><strong>Answer:</strong> Replaced sessionInfo() with R and package versions only, inside a collapsed callout box.</p>
+<hr>
+<p><strong>Prompt:</strong> Neat table of column names, types and missing values; why summarize() returned nothing.</p>
+<p><strong>Answer:</strong> data.frame() of names, class, colSums(is.na()) and n_distinct per column; summarize() with no arguments returns an empty table, so use summary().</p>
+<hr>
+<p><strong>Prompt:</strong> Lux theme, numbered sections and neat tables.</p>
+<p><strong>Answer:</strong> theme: lux, number-sections: true and df-print: paged in _quarto.yml, plus CSS so table headers keep their original capitalization.</p>
+<hr>
+<p><strong>Prompt:</strong> Can I just comment out my whole _quarto.yml?</p>
+<p><strong>Answer:</strong> Yes; notebooks then render one at a time with their own header settings and no website navigation. Select all and press Cmd + / to comment or uncomment.</p>
+<hr>
+<p><strong>Prompt:</strong> Commenting out all of _quarto.yml throws a “YAML value is missing” error.</p>
+<p><strong>Answer:</strong> Quarto needs at least one setting; keep project: type: default uncommented and the rest commented.</p>
+<hr>
+<p><strong>Prompt:</strong> Check my clean.qmd header, add the CSS for table headers, and explain the new clean_files/ folder.</p>
+<p><strong>Answer:</strong> Header is fine; put include-in-header under html:. clean_files/ holds the page’s supporting files when rendering outside a website, and .gitignore already ignores it.</p>
+<hr>
+<p><strong>Prompt:</strong> Next data cleaning step, with the functions inside clean.qmd first.</p>
+<p><strong>Answer:</strong> Category counts (Incident Type, Source, Call Type, rows per incident), then five documented functions (to_week, clean_block, clean_calls, clean_cases, clean_force), run and save the cleaned data to output/data/.</p>
+<hr>
+<p><strong>Prompt:</strong> How to join the datasets by a key, and how the scripts, notebooks and Makefile fit together.</p>
+<p><strong>Answer:</strong> Join patrol and crime on block and week with explicit by =, complete() so empty block-weeks are zero, use of force by week; scripts hold functions, notebooks source and run them, Makefile written last.</p>
+<hr>
+<p><strong>Prompt:</strong> Write aggregate.qmd.</p>
+<p><strong>Answer:</strong> Reads cleaned data, builds the block-week panel with count_by_block_week() and add_patrol_lags(), checks the join, drops partial weeks, adds citywide use of force by week, saves panel_block_week.rds.</p>
+<hr>
+<p><strong>Prompt:</strong> Write analyze.qmd.</p>
+<p><strong>Answer:</strong> Three fepois models with block and week fixed effects (main with last week’s patrol, placebo with next week’s, and the effect by year), summarized as estimates, 95% intervals and percent change, saved to model_results.rds.</p>
+<hr>
+<p><strong>Prompt:</strong> Should plotting come before the analysis?</p>
+<p><strong>Answer:</strong> Yes; order is clean, aggregate, plot, analyze. Wrote plot.qmd with weekly patrol, crime and use of force trends and a block-level patrol vs.&nbsp;crime scatter, saved to output/figures/.</p>
+<hr>
+<p><strong>Prompt:</strong> Limit all datasets to where they all have data, in the cleaning step.</p>
+<p><strong>Answer:</strong> Shared window from the week of Feb 22, 2021 (when use of force records begin) to Dec 6, 2026 (last full week), applied in clean.qmd along with excluding headquarters from cases; removed the partial-week step from aggregate.qmd.</p>
+<hr>
+<p><strong>Prompt:</strong> Make the weekly plots scatterplots, and put only the block plot on a log scale.</p>
+<p><strong>Answer:</strong> Weekly figures as points with a smooth trend line; block patrol vs.&nbsp;crime plot on a log scale with +1 so zero blocks still show.</p>
+<hr>
+<p><strong>Prompt:</strong> Add a simple histogram or boxplot, and handle the extreme distribution of cases per block.</p>
+<p><strong>Answer:</strong> Crime-by-year boxplot and a log-scale histogram of cases per block; keep extreme blocks (2100 Shattuck Ave is the busiest), describe with medians and summaries, and check the model without the ten busiest blocks.</p>
+<hr>
+<p><strong>Prompt:</strong> Update each notebook to match the plan, explain the cleaning and modeling choices inside them, and deliver them in order.</p>
+<p><strong>Answer:</strong> Delivered clean.qmd (shared window, headquarters excluded, cleaning choices table), aggregate.qmd (partial-week step removed), plot.qmd (distribution plots, summaries, busiest blocks) and analyze.qmd (modeling choices table, p-values, placebo, without-top-blocks check, yearly effects next to yearly totals).</p>
+<hr>
+<p><strong>Prompt:</strong> I want a linear model, not Poisson.</p>
+<p><strong>Answer:</strong> Updated analyze.qmd to use feols (linear regression with block and week fixed effects, clustered by block); estimates read as the change in crimes per extra security check, and the percent-change column was removed.</p>
+<hr>
+<p><strong>Prompt:</strong> Review the notebooks and give me the updated files.</p>
+<p><strong>Answer:</strong> Confirmed the four notebooks fit together (run order, shared date window, headquarters excluded, linear model); added a missing row to the cleaning choices table in clean.qmd for dropping rows with no date or address; delivered all four files.</p>
+<hr>
+<p><strong>Prompt:</strong> What do I do about the outputs?</p>
+<p><strong>Answer:</strong> Commit figures and model_results.rds (small, used by the report); ignore the other .rds files in output/data/ (rebuilt by the notebooks) with a .gitignore exception for model_results.rds.</p>
+<hr>
+<p><strong>Prompt:</strong> Why do figures show up as untracked, and should generated outputs be committed?</p>
+<p><strong>Answer:</strong> Untracked means not yet added and not ignored; two leftover figures from older plot versions should be deleted. Either commit figures or ignore all generated outputs; in both cases do a clean rebuild before committing or submitting.</p>
+<hr>
+<p><strong>Prompt:</strong> [model] can’t see my conda environment.</p>
+<p><strong>Answer:</strong> [model] runs in a non-interactive shell that skips .zshrc; either start it from an activated terminal or have it use conda run -n proj_03-environment, noted in a [model].md file kept out of Git.</p>
+<hr>
+<p><strong>Prompt:</strong> How to keep [model] out of my Documents folder with Mac settings.</p>
+<p><strong>Answer:</strong> System Settings → Privacy &amp; Security → Files and Folders, turn off Documents for the terminal app (and check Full Disk Access); use plan mode for read-only sessions.</p>
+<hr>
+<p><strong>Prompt:</strong> Review my project setup (read-only access) and list what’s left to do.</p>
+<p><strong>Answer:</strong> Ordered to-do list: finish the four notebooks, move functions to scripts, write tests, decide on analysis_stage01.qmd, write index.qmd and about.qmd, turn on the website, Makefile, Binder, PDF export, final cleanup.</p>
+<hr>
+<p><strong>Prompt:</strong> Review [model]’s to-do list.</p>
+<p><strong>Answer:</strong> Order is right; run plot before analyze, drop analysis_stage01.qmd, test_functions.qmd is optional, decide on committing outputs before writing index.qmd, remove the TEMP block from .gitignore.</p>
+<hr>
+<p><strong>Prompt:</strong> Research simple, interpretable methodology (Mastering ’Metrics, an elementary stats textbook) and critique the four notebooks against basic statistics and the preregistration.</p>
+<p><strong>Answer:</strong> The analysis did not follow the preregistration; the block-week fixed-effects model could not separate deterrence from police patrolling where crime already is; every notebook had intro-level errors (dropped data, unvalidated measures, partial years, ignored placebo, no conclusion).</p>
+<hr>
+<p><strong>Prompt:</strong> Changed the plan: further tests on this data would be p-hacking.</p>
+<p><strong>Answer:</strong> Agreed; the project is restricted to description, with any earlier inferential results labeled exploratory.</p>
+<hr>
+<p><strong>Prompt:</strong> Write up the errors and lessons about using AI for statistics.</p>
+<p><strong>Answer:</strong> An error list, a reflective essay and a short case study (case_study.qmd) recording which decisions came from the analyst and which from the AI, based on the AI log.</p>
+<hr>
+<p><strong>Prompt:</strong> Move the functions from the notebooks into R scripts.</p>
+<p><strong>Answer:</strong> Functions moved unchanged into scripts/r/ (clean.R, aggregate.R, plot.R, analyze.R); each notebook’s Functions section replaced with a source() line; feols calls written as fixest::feols; two comments in clean.R corrected.</p>
+<hr>
+<p><strong>Prompt:</strong> Write a test file.</p>
+<p><strong>Answer:</strong> test_functions.R with testthat tests on small made-up data for to_week, clean_block, clean_calls, clean_cases, count_by_block_week, add_patrol_lags and summarize_model; run with Rscript scripts/r/test_functions.R from the project root.</p>
+<hr>
+<p><strong>Prompt:</strong> Next steps after the tests passed.</p>
+<p><strong>Answer:</strong> Exploratory-results callout for analyze.qmd; a draft index.qmd (questions, data, saved figures, why no deterrence test was run, answers, links to the notebooks and case study); case study link pointed to analysis_stage01.qmd, with a suggestion to rename it case_study.qmd.</p>
+<hr>
+<p><strong>Prompt:</strong> Write the Makefile.</p>
+<p><strong>Answer:</strong> Targets all, data (unzip without overwriting, make raw CSVs read-only), test, notebooks (clean, aggregate, plot, analyze in order), site (render to _site, no publishing) and clean.</p>
+<hr>
+<p><strong>Prompt:</strong> Update the README.</p>
+<p><strong>Answer:</strong> Fixed the function names, notebook order and workflow line, and removed make publish.</p>
+<hr>
+<p><strong>Prompt:</strong> Remove the unused Python files and packages, and recover the deleted jupyter_nb_docs folder.</p>
+<p><strong>Answer:</strong> Deleted scripts/python; removed pandas, matplotlib, seaborn and openpyxl from environment.yml and updated with conda env update –prune, keeping Python for Jupyter and Binder; restored the folder with git restore.</p>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1">12-14-2026</h2>
+<p><strong>Prompt:</strong> Fix the scripts part of the README structure tree.</p>
+<p><strong>Answer:</strong> Made r/ the only folder under scripts/, listed the analyze.R functions, and put the scripts in run order.</p>
+<hr>
+<p><strong>Prompt:</strong> Format the about page.</p>
+<p><strong>Answer:</strong> Turned the numbered points into a Markdown list without changing the wording, and noted that the decision against further tests was the author’s, not the AI’s.</p>
+<hr>
+<p><strong>Prompt:</strong> Show how pivot_wider/pivot_longer relate to the unit of observation, with an example from the use-of-force data.</p>
+<p><strong>Answer:</strong> A pivot changes the unit. Before pivot_wider, check that the IDs are unique. NAs created by a pivot mean “didn’t happen,” not missing. Incident 1285 has 4 rows but only 2 force actions (officer × subject rows), so counting rows double-counts.</p>
+<hr>
+<p><strong>Prompt:</strong> Can you still count incidents?</p>
+<p><strong>Answer:</strong> Yes, with n_distinct(<code>Incident Number</code>): 1,986 incidents. The ID has no NAs, and each incident has one date. The analyst chose incident as the unit.</p>
+<hr>
+<p><strong>Prompt:</strong> Create a skill for basic statistics good practice.</p>
+<p><strong>Answer:</strong> Drafted basic-stats-practice: go one step at a time, the analyst decides, follow the preregistration, start from the data (collection, unit, types, structure), and clean by dropping columns, not rows. The analyst added the pivot rule (encode pivot NAs as 0/1 indicators where that makes sense) and removed one line.</p>
+<hr>
+<p><strong>Prompt:</strong> Try the skill.</p>
+<p><strong>Answer:</strong> It caught that step 1 (how the data was collected) had been skipped. These are administrative records, not a random sample. Recorded crime can rise with patrol (detection), so deterrence and detection can’t be separated. The analyst linked this to validity.</p>
+<hr>
+<p><strong>Prompt:</strong> Read the intro stats textbook again with the skill; then research sources that can be used.</p>
+<p><strong>Answer:</strong> Read OpenStax 1.3 without first checking its terms. The analyst pointed out its AI-use restriction. Found Lane’s Online Statistics Education (public domain) and rewrote the skill’s OpenStax-derived lines from it.</p>
+<hr>
+<p><strong>Prompt:</strong> There are more important things in an intro stats course.</p>
+<p><strong>Answer:</strong> Listed the core topics missing from the skill. The analyst chose 8 of them to add: population vs.&nbsp;sample, describing distributions, test conditions, standard error, confidence intervals, Type I/II errors and multiple comparisons, study design, and regression cautions.</p>
+<hr>
+<p><strong>Prompt:</strong> Read an intro stats textbook (OpenStax, Introductory Statistics 2e) to review the notebooks; later, read it again with the stats skill.</p>
+<p><strong>Answer:</strong> Read OpenStax pages without first checking their terms. OpenStax says its books may not be used in generative AI without permission. When the analyst pointed this out, the assistant checked the terms and switched to Lane’s public-domain Online Statistics Education. The skill lines taken from OpenStax were rewritten from Lane.</p>
+<hr>
+<p><strong>Prompt:</strong> Did you drop 4,000 rows? In total?</p>
+<p><strong>Answer:</strong> No.&nbsp;4,335 cases rows have no Block Address in the whole raw file. After the window and crime-type filters, the old cleaning silently dropped 209 case rows (62 cases) and 13 call rows (filter() drops NA conditions): 222 in total. No count was reported and no copy was saved.</p>
+<hr>
+<p><strong>Prompt:</strong> You did a graph on block address.</p>
+<p><strong>Answer:</strong> Block address was the base of the old analysis: the block-week panel, the block scatterplot and histogram, the ten-busiest table, block fixed effects and clustering. The 62 cases without an address were missing from all of these without notice. Under the analyst’s column rule, no block-level analysis would be possible. The address was also an unchecked join key, and complete() assumed zeros for every empty block-week.</p>
+<hr>
+<p><strong>Prompt:</strong> Review the .gitignore.</p>
+<p><strong>Answer:</strong> Nothing needed is hidden: data.zip and environment.yml are tracked, outputs are rebuilt. Suggested removing the TEMP block and changing /.quarto/ to .quarto/.</p>
+<hr>
+<p><strong>Prompt:</strong> Check the project against the assignment spec.</p>
+<p><strong>Answer:</strong> Missing: Makefile env target, LICENSE, Binder notebook. The spec asks for GitHub Pages hosting; the analyst will publish it herself. Committing outputs is not required.</p>
+<hr>
+<p><strong>Prompt:</strong> Fix _quarto.yml; order the site as report, preregistration, functions, stage 1, stage 2, about.</p>
+<p><strong>Answer:</strong> Turned on type: website. Render list runs the notebooks before index (which uses their figures); the navbar follows the analyst’s order. Plot moved before analyze. Analyst kept the menu name “Functions”.</p>
+<hr>
+<p><strong>Prompt:</strong> Update the Makefile.</p>
+<p><strong>Answer:</strong> Added an env target (create or update the conda env). Dropped the separate notebooks target so quarto render runs every notebook once, in render-list order.</p>
+<hr>
+<p><strong>Prompt:</strong> What is Binder?</p>
+<p><strong>Answer:</strong> A free service that builds a public repo into a live Jupyter session from environment.yml and postBuild. It needs a .ipynb notebook to run.</p>
+<hr>
+<p><strong>Prompt:</strong> Write the LICENSE; no copyright, whatever is standard.</p>
+<p><strong>Answer:</strong> Checked Stodden (2009): MIT/BSD/Apache for code, CC BY for text, public domain allowed. The analyst weighed CC0, No Derivatives and all rights reserved, then chose MIT for code and CC BY 4.0 for text, with “the author” as the name. Added notes that BPD data and cited works (OpenStax) are not covered.</p>
+<hr>
+<p><strong>Prompt:</strong> Show the AI log on the website as a scrollable page, with model names hidden only on the site.</p>
+<p><strong>Answer:</strong> ai_documentation.qmd reads ai-documentation.txt and shows it in a scrolling box, with dates as headings and Prompt/Answer in bold. The txt stays complete. Model names are replaced with [model]; all other words match the log.</p>
+<hr>
+<p><strong>Prompt:</strong> Review the AI log file.</p>
+<p><strong>Answer:</strong> Suggested trimming stray spaces before filtering label lines. Flagged two entries that wrongly said the analyst found the OpenStax restriction (the assistant found it; the analyst pointed out it should have been checked first) and the seed change from 159 to 123.</p>
+<hr>
+<p><strong>Prompt:</strong> Keep page settings on the individual pages, not in _quarto.yml.</p>
+<p><strong>Answer:</strong> Remove the format: block from _quarto.yml so each page’s own header sets its look; pages without one get Quarto’s default. Added a matching header to ai_documentation.qmd.</p>
+<hr>
+<p><strong>Prompt:</strong> Fix _quarto.yml so pages keep their own settings; what order does the site show?</p>
+<p><strong>Answer:</strong> Removed the format: block and added ai_documentation.qmd to the render list and navbar. The navbar sets the order visitors see; the render list sets the order files run.</p>
+<hr>
+<p><strong>Prompt:</strong> Check the Makefile.</p>
+<p><strong>Answer:</strong> Meets the spec (env, all, no publish target). make -n all printed the commands in order with no errors, so the tabs are correct.</p>
+<hr>
+<p><strong>Prompt:</strong> Check and update the README.</p>
+<p><strong>Answer:</strong> Filled in the repo links, used the preregistration wording for the questions, switched Quick Start to make env and make all, added the missing files to the tree and a License section. Left a TODO for the author’s description of the analysis. reports/ was removed with git rm -r.</p>
+<hr>
+<p><strong>Prompt:</strong> Check environment.yml for Binder.</p>
+<p><strong>Answer:</strong> It has R, Quarto, make, JupyterLab and the R kernel. Added unzip=6.0 (used by make data and postBuild; conda-forge has it for macOS and Linux). A grep of library() calls showed janitor, slider, gt, modelsummary and gridExtra are unused, so they were removed.</p>
+<hr>
+<p><strong>Prompt:</strong> Positron’s R console failed to start (Python “Bad file descriptor”).</p>
+<p><strong>Answer:</strong> Likely a startup problem, possibly the ~/.zshrc conda snippet. Suggested restarting Positron, checking R in the Terminal app, and rebuilding the environment.</p>
+<hr>
+<p><strong>Prompt:</strong> The grep shows a red marker.</p>
+<p><strong>Answer:</strong> Not an error: grep exits with code 1 when it finds no matches, and Positron marks any non-zero exit.</p>
+<hr>
+<p><strong>Prompt:</strong> How to rebuild the environment, with and without make; simplify the env target.</p>
+<p><strong>Answer:</strong> Update with conda env update –prune, or rebuild with conda env remove then create. env target simplified to one line: update, or create if the update fails.</p>
+<hr>
+<p><strong>Prompt:</strong> Check the environment outside Positron.</p>
+<p><strong>Answer:</strong> Terminal checks: R 4.5.3, R packages load, Quarto 1.11.9, the ir (R) kernel is installed, unzip 6.00, GNU Make 4.4.1. The build itself could not run from Terminal because macOS blocks its access to Documents, so it was run from Positron’s terminal instead.</p>
+<hr>
+<p><strong>Prompt:</strong> Run make all.</p>
+<p><strong>Answer:</strong> Tests passed and all pages rendered with no errors. One warning: the AI log page was missing from the render list.</p>
+<hr>
+<p><strong>Prompt:</strong> Should tests use the raw files?</p>
+<p><strong>Answer:</strong> No.&nbsp;Unit tests use small made-up data with answers known by hand. Checks on the real data (unique IDs, NAs, row counts) belong in the cleaning notebook.</p>
+<hr>
+<p><strong>Prompt:</strong> Review test_functions.R.</p>
+<p><strong>Answer:</strong> Seven tests on made-up data, more than the four required. The clean_cases test confirms that the old cleaning drops rows with a missing address, which documents the behavior described in Stage 2.</p>
+<hr>
+<p><strong>Prompt:</strong> Keep the tests off the website; why is ai_documentation.qmd not linked in the yml?</p>
+<p><strong>Answer:</strong> Removed the Tests page from _quarto.yml and deleted test_functions.qmd; tests still run with make test. The page file had a hyphen; renamed it to ai_documentation.qmd and kept ai-documentation.txt as the spec names it.</p>
+<hr>
+<p><strong>Prompt:</strong> Positron shows 14 “No symbol named … in scope” warnings in clean.R.</p>
+<p><strong>Answer:</strong> Code-checker warnings, not errors: the script uses tidyverse functions but doesn’t load tidyverse itself; the notebooks and tests load it before sourcing, so the code runs. Fix: add library(tidyverse) at the top of each script.</p>
+<hr>
+<p><strong>Prompt:</strong> Update index.qmd to cover the stages and follow the site in order, and define the variables.</p>
+<p><strong>Answer:</strong> The first rewrite changed too much. The analyst wanted the variable definitions on the notebook pages instead, so the index was left to the analyst.</p>
+<hr>
+<p><strong>Prompt:</strong> Add variable definitions to clean.qmd and aggregate.qmd.</p>
+<p><strong>Answer:</strong> Added a “How the variables are defined” table to each, with nothing else changed. Clean: date, week, block, patrol, crime, use of force, from clean.R. Aggregate: block, week, patrol, crime, patrol_lag1, patrol_lead1, force_citywide; one row per block and week.</p>
+<hr>
+<p><strong>Prompt:</strong> This shows that you did check the join?</p>
+<p><strong>Answer:</strong> Partly. aggregate.qmd checks that the panel has one row per block and week and that no events were lost or duplicated. It does not check whether the same block is written the same way in calls and cases. The earlier claim that the join key was “never checked” was too broad; corrected to “checked for lost or duplicated events, but not for matching block names.”</p>
+<hr>
+<p><strong>Prompt:</strong> Look at the rendered site pages (PDFs).</p>
+<p><strong>Answer:</strong> The site builds and works: every page rendered, the figures show, the join checks were all TRUE, and the AI log page shows [model] in place of names. To fix: literal ** on the preregistration page (spaces inside the bold markers), three spacing typos on the About page, no Binder badge image on the site, and the OpenStax sentence still missing from the Stage 1 Limitations. Flagged for the author: the About page says the AI realized inference was not possible, but the author made that decision; the “…1” column is a leftover row number from the CSV export.</p>
+<hr>
+<p><strong>Prompt:</strong> Make the index cover all the pages in navbar order.</p>
+<p><strong>Answer:</strong> index.qmd now summarizes each page in navbar order: questions, preregistration, the four Functions notebooks, Stage 1, Stage 2, answers, About and AI log. The author’s original sentences are kept; the Binder badge is added at the top; variable definitions stay on the Clean page.</p>
+<hr>
+<p><strong>Prompt:</strong> Compare the README with the project; match the question wording; the AI log page is ai-documentation.qmd with a hyphen.</p>
+<p><strong>Answer:</strong> Removed test_functions.qmd from the README tree, added () to clean_force, and changed the AI log page name to ai-documentation.qmd. index.qmd now uses the preregistration wording for Question 2, matching the README.</p>
+<hr>
+<p><strong>Prompt:</strong> Write postBuild (it was empty) and the Binder notebook.</p>
+<p><strong>Answer:</strong> postBuild runs make data to unzip the data. run_all.ipynb (R kernel) moves to the project folder, runs make all and prints the output and exit status, lists the outputs and shows one figure. Not yet tested; to be run once in JupyterLab before pushing.</p>
+<hr>
+<p><strong>Prompt:</strong> How does Binder use these files? What are #!/bin/bash and the @ in ls -l?</p>
+<p><strong>Answer:</strong> Binder copies the repo, installs environment.yml, runs postBuild once, then opens JupyterLab; nothing done there changes the repo. #!/bin/bash says which program runs the script; set -e stops at the first error. The @ marks macOS extended attributes, which git does not save.</p>
+<hr>
+<p><strong>Prompt:</strong> What do you mean about the notebook?</p>
+<p><strong>Answer:</strong> The project has two kinds of notebooks. The Quarto notebooks (.qmd) hold the analysis and become the website pages. The Binder notebook (jupyter_nb_docs/run_all.ipynb) is the Jupyter notebook Binder opens; it runs make all, which runs every .qmd notebook in order and builds the site.</p>
+<hr>
+<p><strong>Prompt:</strong> Test the Binder notebook locally; what does running it do?</p>
+<p><strong>Answer:</strong> jupyter lab runs a local server on the author’s computer, not Binder. With the R kernel, run_all.ipynb runs make all (data, tests, notebooks, site) and ended with status 0.</p>
+<hr>
+<p><strong>Prompt:</strong> The Report and home links do not work.</p>
+<p><strong>Answer:</strong> The site was opened through JupyterLab’s file server, which cannot show a folder’s index.html, so links to _site/ returned 403. The site itself is fine; use quarto preview locally, and the links work on GitHub Pages. Updated the notebook’s last cell to say so.</p>
+<hr>
+<p><strong>Prompt:</strong> Check the notebook before committing.</p>
+<p><strong>Answer:</strong> The notebook was committed before it was run, so no outputs were pushed. git diff showed only an empty cell, the R kernelspec (needed so Binder starts R) and language metadata: no outputs, paths or usernames. Outputs cleared before saving.</p>
+<hr>
+<p><strong>Prompt:</strong> The repo is private; what should I do?</p>
+<p><strong>Answer:</strong> Binder needs a public repo, and Pages from a private repo needs a paid plan, so the spec assumes public. A search of the git history found only an old environment.yml prefix line with the Mac username; the author chose to leave it. The author made the repo public herself (GitHub asked for a password confirmation, “sudo mode”).</p>
+<hr>
+<p><strong>Prompt:</strong> Binder says “GitHub API rate limit exceeded.”</p>
+<p><strong>Answer:</strong> Binder’s shared hourly limit for GitHub API requests ran out from overall traffic; nothing in the repo caused it. Waiting and retrying later fixed it.</p>
+<hr>
+<p><strong>Prompt:</strong> Run the notebook on Binder.</p>
+<p><strong>Answer:</strong> The Binder build succeeded (environment.yml and postBuild), and run_all.ipynb ran make all from /home/jovyan with status 0. All notebooks execute on Binder.</p>
+<hr>
+<p><strong>Prompt:</strong> The project was supposed to go in another (course) repo.</p>
+<p><strong>Answer:</strong> Finish and test in the personal repo first, then add the course repo as a second remote and push; update the repo links afterward. Do not force-push.</p>
+<hr>
+<p><strong>Prompt:</strong> Publish to GitHub Pages first as a test.</p>
+<p><strong>Answer:</strong> Steps: check git status, run quarto publish gh-pages (confirm the address), set Settings → Pages to the gh-pages branch, then check every page. Publishing can be undone in Settings → Pages.</p>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

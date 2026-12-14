@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Clean – Patrol and the Deterrence Effect</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-82cbd601586de768cd45e35580f1d19c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+<style>
+  th { text-transform: none !important; }
+</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Patrol and the Deterrence Effect</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> <i class="bi bi-house" role="img">
+</i> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../preregistration_statement.html"> <i class="bi bi-journal-check" role="img">
+</i> 
+<span class="menu-text">Preregistration</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-bar-chart" role="img">
+</i> 
+ <span class="menu-text">Functions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-functions">    
+        <li>
+    <a class="dropdown-item" href="../quarto_docs/clean.html"><i class="bi bi-eraser" role="img">
+</i> 
+ <span class="dropdown-text">1. Clean</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../quarto_docs/aggregate.html"><i class="bi bi-grid-3x3" role="img">
+</i> 
+ <span class="dropdown-text">2. Aggregate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../quarto_docs/plot.html"><i class="bi bi-image" role="img">
+</i> 
+ <span class="dropdown-text">3. Plot</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../quarto_docs/analyze.html"><i class="bi bi-graph-up" role="img">
+</i> 
+ <span class="dropdown-text">4. Analyze</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../quarto_docs/analysis_stage01.html"> <i class="bi bi-exclamation-triangle" role="img">
+</i> 
+<span class="menu-text">Stage 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../quarto_docs/analysis_stage02.html"> <i class="bi bi-arrow-repeat" role="img">
+</i> 
+<span class="menu-text">Stage 2</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> <i class="bi bi-people" role="img">
+</i> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../ai-documentation.html"> <i class="bi bi-robot" role="img">
+</i> 
+<span class="menu-text">AI log</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mybinder.org/v2/gh/var-v/automatic-garbanzo/HEAD"> <i class="bi bi-rocket-takeoff" role="img">
+</i> 
+<span class="menu-text">Launch Binder</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/var-v/automatic-garbanzo"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup"><span class="header-section-number">1</span> Setup</a></li>
+  <li><a href="#read-csv" id="toc-read-csv" class="nav-link" data-scroll-target="#read-csv"><span class="header-section-number">2</span> Read CSV</a></li>
+  <li><a href="#inspect" id="toc-inspect" class="nav-link" data-scroll-target="#inspect"><span class="header-section-number">3</span> Inspect</a>
+  <ul class="collapse">
+  <li><a href="#cases" id="toc-cases" class="nav-link" data-scroll-target="#cases"><span class="header-section-number">3.1</span> Cases</a></li>
+  <li><a href="#calls" id="toc-calls" class="nav-link" data-scroll-target="#calls"><span class="header-section-number">3.2</span> Calls</a></li>
+  <li><a href="#use-of-force" id="toc-use-of-force" class="nav-link" data-scroll-target="#use-of-force"><span class="header-section-number">3.3</span> Use of Force</a></li>
+  </ul></li>
+  <li><a href="#cleaning-choices" id="toc-cleaning-choices" class="nav-link" data-scroll-target="#cleaning-choices"><span class="header-section-number">4</span> Cleaning choices</a></li>
+  <li><a href="#how-the-variables-are-defined" id="toc-how-the-variables-are-defined" class="nav-link" data-scroll-target="#how-the-variables-are-defined"><span class="header-section-number">5</span> How the variables are defined</a></li>
+  <li><a href="#functions" id="toc-functions" class="nav-link" data-scroll-target="#functions"><span class="header-section-number">6</span> Functions</a></li>
+  <li><a href="#clean" id="toc-clean" class="nav-link" data-scroll-target="#clean"><span class="header-section-number">7</span> Clean</a></li>
+  <li><a href="#save" id="toc-save" class="nav-link" data-scroll-target="#save"><span class="header-section-number">8</span> Save</a></li>
+  <li><a href="#session-info" id="toc-session-info" class="nav-link" data-scroll-target="#session-info"><span class="header-section-number">9</span> Session Info</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Clean</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="setup" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="setup"><span class="header-section-number">1</span> Setup</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="read-csv" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="read-csv"><span class="header-section-number">2</span> Read CSV</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cases_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/raw/bpd_cases_data.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>calls_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/raw/callsforservice_pst.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>useofforce_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/raw/use_of_force.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="inspect" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="inspect"><span class="header-section-number">3</span> Inspect</h2>
+<section id="cases" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="cases"><span class="header-section-number">3.1</span> Cases</h3>
+<section id="head" class="level4" data-number="3.1.1">
+<h4 data-number="3.1.1" class="anchored" data-anchor-id="head"><span class="header-section-number">3.1.1</span> Head</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cases_raw, <span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["...1"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["Case Number"],"name":[2],"type":["chr"],"align":["left"]},{"label":["Occurred Datetime"],"name":[3],"type":["dttm"],"align":["right"]},{"label":["Incident Type"],"name":[4],"type":["chr"],"align":["left"]},{"label":["Statute"],"name":[5],"type":["chr"],"align":["left"]},{"label":["Statute Description"],"name":[6],"type":["chr"],"align":["left"]},{"label":["Statute Type"],"name":[7],"type":["chr"],"align":["left"]},{"label":["Block Address"],"name":[8],"type":["chr"],"align":["left"]},{"label":["City"],"name":[9],"type":["chr"],"align":["left"]},{"label":["ZIP Code"],"name":[10],"type":["dbl"],"align":["right"]}],"data":[{"1":"152452","2":"2026-00054954","3":"2026-12-11 03:00:00","4":"Vehicle Stolen","5":"VC 10851 (A)","6":"TAKE VEHICLE W/O OWNER'S CONSENT/VEHICLE THEFT","7":"Vehicle Code","8":"1300 HARMON ST","9":"BERKELEY","10":"94702"},{"1":"152231","2":"2026-00053546","3":"2026-11-29 00:45:00","4":"Disturbance","5":"PC 273.6(A)","6":"VIOLATE COURT ORDER TO PREVENT DOMESTIC VIOLENCE","7":"Penal Code","8":"1300 HARMON ST","9":"BERKELEY","10":"94702"},{"1":"154165","2":"2026-00091795","3":"2026-11-23 22:17:00","4":"Theft Misdemeanor (Under $950)","5":"PC 484 (A)","6":"PETTY THEFT (ALL OTHER)","7":"Penal Code","8":"1300 HARMON ST","9":"BERKELEY","10":"94702"},{"1":"151435","2":"2026-00049381","3":"2026-10-30 23:45:00","4":"Disturbance","5":"PC 273.6(A)","6":"VIOLATE COURT ORDER TO PREVENT DOMESTIC VIOLENCE","7":"Penal Code","8":"1300 HARMON ST","9":"BERKELEY","10":"94702"},{"1":"150120","2":"2026-00042417","3":"2026-09-22 19:30:00","4":"Disturbance","5":"PC 273.6(A)","6":"VIOLATE COURT ORDER TO PREVENT DOMESTIC VIOLENCE","7":"Penal Code","8":"1300 HARMON ST","9":"BERKELEY","10":"94702"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="data-types" class="level4" data-number="3.1.2">
+<h4 data-number="3.1.2" class="anchored" data-anchor-id="data-types"><span class="header-section-number">3.1.2</span> Data types</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">column   =</span> <span class="fu">names</span>(cases_raw),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">type     =</span> <span class="fu">sapply</span>(cases_raw, <span class="cf">function</span>(column) <span class="fu">class</span>(column)[<span class="dv">1</span>]),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">missing  =</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(cases_raw)),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">distinct =</span> <span class="fu">sapply</span>(cases_raw, n_distinct),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">NULL</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["column"],"name":[1],"type":["chr"],"align":["left"]},{"label":["type"],"name":[2],"type":["chr"],"align":["left"]},{"label":["missing"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["distinct"],"name":[4],"type":["int"],"align":["right"]}],"data":[{"1":"...1","2":"numeric","3":"0","4":"152159"},{"1":"Case Number","2":"character","3":"0","4":"111107"},{"1":"Occurred Datetime","2":"POSIXct","3":"0","4":"100025"},{"1":"Incident Type","2":"character","3":"0","4":"41"},{"1":"Statute","2":"character","3":"0","4":"1262"},{"1":"Statute Description","2":"character","3":"0","4":"1182"},{"1":"Statute Type","2":"character","3":"0","4":"14"},{"1":"Block Address","2":"character","3":"4335","4":"4893"},{"1":"City","2":"character","3":"0","4":"1"},{"1":"ZIP Code","2":"numeric","3":"0","4":"15"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="incident-types" class="level4" data-number="3.1.3">
+<h4 data-number="3.1.3" class="anchored" data-anchor-id="incident-types"><span class="header-section-number">3.1.3</span> Incident types</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(cases_raw, <span class="st">`</span><span class="at">Incident Type</span><span class="st">`</span>, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["Incident Type"],"name":[1],"type":["chr"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"Theft Misdemeanor (Under $950)","2":"22690"},{"1":"Burglary Auto","2":"16007"},{"1":"Disturbance","2":"13965"},{"1":"Vehicle Stolen","2":"9983"},{"1":"Theft Felony (over $950)","2":"8697"},{"1":"Vandalism","2":"7866"},{"1":"Narcotics Violation","2":"7809"},{"1":"Burglary Residential","2":"7678"},{"1":"Assault/Battery Misdemeanor","2":"7086"},{"1":"Theft from Auto","2":"5278"},{"1":"Domestic violence","2":"5274"},{"1":"Robbery","2":"5253"},{"1":"Burglary Commercial","2":"5162"},{"1":"Fraud/Forgery","2":"4781"},{"1":"Identity Theft","2":"3956"},{"1":"Vehicle Code Violation","2":"3902"},{"1":"Assault/Battery Felony","2":"3775"},{"1":"Alcohol Related Offense","2":"2595"},{"1":"Gun/Weapon","2":"2317"},{"1":"Brandishing a weapon","2":"1458"},{"1":"Sexual Assault Felony","2":"1404"},{"1":"Vehicle Recovered","2":"1030"},{"1":"Arson","2":"708"},{"1":"Child Abuse","2":"676"},{"1":"Sexual Assault Misdemeanor","2":"664"},{"1":"Theft from Person","2":"566"},{"1":"Sexual Assault Juvenile","2":"452"},{"1":"2nd Response","2":"293"},{"1":"Outside Agency Report","2":"224"},{"1":"Municipal Code Offense","2":"98"},{"1":"Kidnapping","2":"89"},{"1":"Runaway Juvenile (601 W&I)","2":"80"},{"1":"Driving under the influence","2":"73"},{"1":"Missing Junvenile","2":"64"},{"1":"Disturbance - Noise","2":"59"},{"1":"Homicide","2":"58"},{"1":"Prostitution, gambling, etc.","2":"48"},{"1":"City Incident Documentation","2":"23"},{"1":"Death Investigation","2":"12"},{"1":"Missing Adult","2":"5"},{"1":"Property Control","2":"1"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="calls" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="calls"><span class="header-section-number">3.2</span> Calls</h3>
+<section id="head-1" class="level4" data-number="3.2.1">
+<h4 data-number="3.2.1" class="anchored" data-anchor-id="head-1"><span class="header-section-number">3.2.1</span> Head</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(calls_raw, <span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["...1"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["Incident Number"],"name":[2],"type":["chr"],"align":["left"]},{"label":["CreateDatetime"],"name":[3],"type":["dttm"],"align":["right"]},{"label":["Call Type"],"name":[4],"type":["chr"],"align":["left"]},{"label":["Source"],"name":[5],"type":["chr"],"align":["left"]},{"label":["Progress"],"name":[6],"type":["chr"],"align":["left"]},{"label":["Priority"],"name":[7],"type":["chr"],"align":["left"]},{"label":["Dispositions"],"name":[8],"type":["chr"],"align":["left"]},{"label":["Block Address"],"name":[9],"type":["chr"],"align":["left"]},{"label":["City"],"name":[10],"type":["chr"],"align":["left"]},{"label":["ZIP Code"],"name":[11],"type":["dbl"],"align":["right"]},{"label":["NonBerkeley Address"],"name":[12],"type":["chr"],"align":["left"]}],"data":[{"1":"366228","2":"2026-00055128","3":"2026-12-12 13:11:07","4":"CFS 1033A - Audible Alarm","5":"Telephone","6":"In Progress","7":"Level 3","8":"Building Secure and Tight","9":"1 SAN MATEO RD","10":"BERKELEY","11":"94707","12":"NA"},{"1":"366227","2":"2026-00055127","3":"2026-12-12 13:03:54","4":"CFS SEC - Security Check","5":"Officer Initiated","6":"In Progress","7":"Level 4","8":"MDT Narrative Only","9":"2100 MARTIN LUTHER KING JR WAY","10":"BERKELEY","11":"94703","12":"NA"},{"1":"366226","2":"2026-00055124","3":"2026-12-12 12:32:11","4":"CFS A911 - Ascertain 911","5":"911 Call","6":"In Progress","7":"Level 1","8":"MDT Narrative Only","9":"2300 SPAULDING AVE","10":"BERKELEY","11":"94703","12":"NA"},{"1":"366225","2":"2026-00055126","3":"2026-12-12 12:20:23","4":"CFS 415E - Noise Disturbance","5":"Telephone","6":"In Progress","7":"Level 4","8":"MDT Narrative Only","9":"2600 SACRAMENTO ST","10":"BERKELEY","11":"94702","12":"NA"},{"1":"366224","2":"2026-00055125","3":"2026-12-12 12:17:59","4":"CFS 415E - Noise Disturbance","5":"Telephone","6":"In Progress","7":"Level 4","8":"MDT Narrative Only","9":"1800 SOLANO AVE","10":"BERKELEY","11":"94707","12":"NA"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="data-types-1" class="level4" data-number="3.2.2">
+<h4 data-number="3.2.2" class="anchored" data-anchor-id="data-types-1"><span class="header-section-number">3.2.2</span> Data types</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">column   =</span> <span class="fu">names</span>(calls_raw),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">type     =</span> <span class="fu">sapply</span>(calls_raw, <span class="cf">function</span>(column) <span class="fu">class</span>(column)[<span class="dv">1</span>]),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">missing  =</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(calls_raw)),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">distinct =</span> <span class="fu">sapply</span>(calls_raw, n_distinct),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">NULL</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["column"],"name":[1],"type":["chr"],"align":["left"]},{"label":["type"],"name":[2],"type":["chr"],"align":["left"]},{"label":["missing"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["distinct"],"name":[4],"type":["int"],"align":["right"]}],"data":[{"1":"...1","2":"numeric","3":"0","4":"363948"},{"1":"Incident Number","2":"character","3":"0","4":"363948"},{"1":"CreateDatetime","2":"POSIXct","3":"82","4":"363241"},{"1":"Call Type","2":"character","3":"0","4":"137"},{"1":"Source","2":"character","3":"42","4":"13"},{"1":"Progress","2":"character","3":"43","4":"6"},{"1":"Priority","2":"character","3":"0","4":"10"},{"1":"Dispositions","2":"character","3":"269","4":"360"},{"1":"Block Address","2":"character","3":"0","4":"5893"},{"1":"City","2":"character","3":"0","4":"1"},{"1":"ZIP Code","2":"numeric","3":"1099","4":"15"},{"1":"NonBerkeley Address","2":"character","3":"361823","4":"856"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="source" class="level4" data-number="3.2.3">
+<h4 data-number="3.2.3" class="anchored" data-anchor-id="source"><span class="header-section-number">3.2.3</span> Source</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(calls_raw, Source, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["Source"],"name":[1],"type":["chr"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"Telephone","2":"179332"},{"1":"Officer Initiated","2":"90104"},{"1":"911 Call","2":"84664"},{"1":"OnLine","2":"9644"},{"1":"Other","2":"115"},{"1":"NA","2":"42"},{"1":"On View","2":"22"},{"1":"CHP Transfer","2":"15"},{"1":"Cellular","2":"5"},{"1":"Traffic Stop","2":"2"},{"1":"Alarm","2":"1"},{"1":"CHP","2":"1"},{"1":"Voice over Internet Protocol","2":"1"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="call-types" class="level4" data-number="3.2.4">
+<h4 data-number="3.2.4" class="anchored" data-anchor-id="call-types"><span class="header-section-number">3.2.4</span> Call types</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(calls_raw, <span class="st">`</span><span class="at">Call Type</span><span class="st">`</span>, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["Call Type"],"name":[1],"type":["chr"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"CFS SEC - Security Check","2":"36589"},{"1":"CFS 415 - Disturbance","2":"32014"},{"1":"CFS T - Traffic Stop","2":"23715"},{"1":"CFS 1033A - Audible Alarm","2":"22268"},{"1":"CFS 1042 - Welfare Check","2":"17522"},{"1":"CFS W911 - Wireless 911","2":"16665"},{"1":"CFS 484 - Theft","2":"14184"},{"1":"CFS 415E - Noise Disturbance","2":"13903"},{"1":"CFS PRKVIO - Parking Violation","2":"11984"},{"1":"CFS ADVICE - Advice","2":"11722"},{"1":"CFS SUSCIR - Susp. Circ.","2":"10979"},{"1":"CFS AID - Aid to Citizen","2":"9648"},{"1":"CFS 602L - Trespassing","2":"8772"},{"1":"CFS SUSPER - Susp. Person","2":"8005"},{"1":"CFS 459A - Auto Burglary","2":"7035"},{"1":"CFS 10851 - Stolen Vehicle","2":"6275"},{"1":"CFS 487 - Grand Theft","2":"6141"},{"1":"CFS A911 - Ascertain 911","2":"5906"},{"1":"CFS 242 - Battery","2":"5785"},{"1":"CFS FLAG - Flag Down","2":"5725"},{"1":"CFS 20002 - Hit & Run Prop.","2":"4574"},{"1":"CFS 5150 - Mentally Ill","2":"4497"},{"1":"CFS 415F - Family Disturbance","2":"4281"},{"1":"CFS 459 - Burglary","2":"3588"},{"1":"CFS PCVIO - PC Violation","2":"3566"},{"1":"CFS SUSVEH - Susp. Vehicle","2":"3452"},{"1":"CFS 1124 - Abandoned Vehicle","2":"3316"},{"1":"CFS 1194 - Pedestrian Stop","2":"3264"},{"1":"CFS TRFHAZ - Traffic Hazard","2":"3179"},{"1":"CFS 1181 - Minor Injuries","2":"3152"},{"1":"CFS 23103 - Reckless Vehicle","2":"3049"},{"1":"CFS BMCVIO - BMC Violation","2":"3038"},{"1":"CFS FOUND - Found Property","2":"2684"},{"1":"CFS 594 - Vandalism","2":"2423"},{"1":"CFS 1196 - Suspicoius Vehicle","2":"2401"},{"1":"CFS 1182 - Non Injury","2":"2127"},{"1":"CFS 10852 - Vehicle Damage","2":"1945"},{"1":"CFS 1148 - Transportation","2":"1829"},{"1":"CFS 530 5 - Identity Theft","2":"1678"},{"1":"CFS OUTAID - Outside Assist","2":"1328"},{"1":"CFS RECOVR - Recovered Stolen","2":"1247"},{"1":"CFS LDRPT - Loud Report","2":"1244"},{"1":"CFS 1183 - Unknown Injuries","2":"1233"},{"1":"CFS 1033S - Silent Alarm","2":"1199"},{"1":"CFS 1057 - Missing Person","2":"1142"},{"1":"CFS VCVIO - Vehicle Violation","2":"1131"},{"1":"CFS 417 - Brandishing Weapon","2":"1074"},{"1":"CFS LOST - Lost Property","2":"1069"},{"1":"CFS 211 - Robbery","2":"1024"},{"1":"CFS 1062B - Civil Standby","2":"1012"},{"1":"CFS 1053 - Person Down","2":"972"},{"1":"CFS ANIMAL - Animal Matter","2":"940"},{"1":"CFS INFO - Information","2":"935"},{"1":"CFS 1067 - Call for Help","2":"832"},{"1":"CFS 653M - Harrassing Phone Calls","2":"795"},{"1":"CFS DRUGS - Drugs Inv.","2":"769"},{"1":"CFS 314 - Indecent Exposure","2":"763"},{"1":"CFS FALL - Fall on City Prop.","2":"702"},{"1":"CFS TROV - Rest. Order Vio","2":"624"},{"1":"CFS DBF - Dead Body","2":"554"},{"1":"CFS 261 - Rape","2":"478"},{"1":"CFS 1194B - Bike Stop","2":"463"},{"1":"CFS CRTVIO - Court Order Violation","2":"458"},{"1":"CFS 1091E - Dog Bite","2":"434"},{"1":"CFS 245 - Assault w/Deadly Weapon","2":"420"},{"1":"CFS 273 5 - Domestic Violence","2":"380"},{"1":"CFS 20001 - Hit & Run Injuries","2":"365"},{"1":"CFS GUN - Person with Gun","2":"348"},{"1":"CFS UNK - Unknown Problem","2":"324"},{"1":"CFS 23152 - DUI","2":"320"},{"1":"CFS 1091B - Barking Dog","2":"316"},{"1":"CFS 1198 - Code 1 Assist","2":"314"},{"1":"CFS 243 - Serious Battery","2":"288"},{"1":"CFS 451 - Arson","2":"288"},{"1":"CFS 1057AR - Missing At Risk","2":"262"},{"1":"CFS 601 - Runaway","2":"262"},{"1":"CFS DAMAGE - Property Damage","2":"257"},{"1":"CFS FADEST - Firearm Destruction","2":"252"},{"1":"CFS LJ - LoJack Incident","2":"244"},{"1":"CFS 647F - Intoxicated in Public","2":"235"},{"1":"CFS CRTRPT - Court Order Violation","2":"234"},{"1":"CFS 23109 - Exhibition of Speed","2":"228"},{"1":"CFS 243E1 - Domestic Violence","2":"228"},{"1":"CFS ILLDMP - Illegal Dumping","2":"227"},{"1":"CFS WARARR - Warrant Arrest","2":"225"},{"1":"CFS KNOCK - Knock & Talk","2":"203"},{"1":"CFS SEARCH - Search Warrant","2":"197"},{"1":"CFS 23110 - Throw at Vehicle","2":"185"},{"1":"CFS 597 - Cruelty to Animals","2":"157"},{"1":"CFS FNDPER - Found Person","2":"157"},{"1":"CFS 244 - Caustic Chemicals","2":"132"},{"1":"CFS HATE - Hate Crime","2":"124"},{"1":"CFS 470 - Forgery","2":"110"},{"1":"CFS 10855 - Embezzled Vehicle","2":"106"},{"1":"CFS 1091V - Vicious Animal","2":"103"},{"1":"CFS 601I - Incorrigible","2":"92"},{"1":"CFS 1070 - Prowler","2":"83"},{"1":"CFS 537 - Defrauding Innkeeper","2":"74"},{"1":"CFS 215 - Carjacking","2":"70"},{"1":"CFS 288 - Sexual Molest","2":"70"},{"1":"CFS REPO - Repossession","2":"70"},{"1":"CFS VVER - VIN Verification","2":"70"},{"1":"CFS SUBP - Subpoena","2":"67"},{"1":"CFS BPVIO - BP Code Violation","2":"55"},{"1":"CFS SURVE - Surveillance","2":"54"},{"1":"CFS 1071 - Shooting","2":"53"},{"1":"CFS 246 - Shots at Dwelling","2":"47"},{"1":"CFS 496 - Poss. Stolen Prop.","2":"44"},{"1":"A4TECH","2":"43"},{"1":"CFS DEMO - Demonstration","2":"39"},{"1":"CFS 647J - Lodging in Public","2":"33"},{"1":"CFS 484C - Theft In-Custody","2":"32"},{"1":"CFS 330 - Gambling","2":"23"},{"1":"CFS 1033G - GPS Bank Alarm","2":"19"},{"1":"CFS 220 - Sexual Assault","2":"14"},{"1":"CFS CM - City Manager Report","2":"13"},{"1":"CFS 207 - Kidnapping","2":"11"},{"1":"CFS 212 5 - Res. Robbery","2":"11"},{"1":"VREL - Vehicle Release","2":"10"},{"1":"CFS 647AB - Prostitution","2":"9"},{"1":"CFS FOOT - Foot Chase","2":"9"},{"1":"CFS TROL - TRO Log","2":"9"},{"1":"CFS 1079 - Bomb Threat","2":"7"},{"1":"CFS 1080 - Explosion","2":"5"},{"1":"CFS MED2 - Code 2 5150","2":"3"},{"1":"CFS 148 - Resisting/Obstructing","2":"2"},{"1":"CFS BOMB - Bomb Tech Incident","2":"2"},{"1":"CFS RES-ELEV - Elevator Rescue","2":"2"},{"1":"CFS RIOT - Riot","2":"2"},{"1":"CFS 1033T - ETS (Bank)","2":"1"},{"1":"CFS 1180 - Major Injuries","2":"1"},{"1":"CFS 4390 - Prescription Fraud","2":"1"},{"1":"CFS BART - Bart Tunnel Incident","2":"1"},{"1":"CFS FIRE - Structure Fire","2":"1"},{"1":"CFS HOT - Vehicle Pursuit","2":"1"},{"1":"CFS MUTMED - Medical Mutual Aid Request","2":"1"},{"1":"CFS REG - Registrant","2":"1"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="use-of-force" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="use-of-force"><span class="header-section-number">3.3</span> Use of Force</h3>
+<section id="head-2" class="level4" data-number="3.3.1">
+<h4 data-number="3.3.1" class="anchored" data-anchor-id="head-2"><span class="header-section-number">3.3.1</span> Head</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(useofforce_raw, <span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["Incident Number"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["Subject_Incident Number"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["Sex"],"name":[3],"type":["chr"],"align":["left"]},{"label":["Race"],"name":[4],"type":["chr"],"align":["left"]},{"label":["Subject Role"],"name":[5],"type":["chr"],"align":["left"]},{"label":["Subject Age"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["Block Address"],"name":[7],"type":["chr"],"align":["left"]},{"label":["City"],"name":[8],"type":["chr"],"align":["left"]},{"label":["Use of Force Number"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["Officer_Incident Number"],"name":[10],"type":["dbl"],"align":["right"]},{"label":["Officer Role"],"name":[11],"type":["chr"],"align":["left"]},{"label":["Use of Force Level"],"name":[12],"type":["chr"],"align":["left"]},{"label":["Use of Force Type"],"name":[13],"type":["chr"],"align":["left"]},{"label":["OccurredDate"],"name":[14],"type":["date"],"align":["right"]},{"label":["Subject Arrested"],"name":[15],"type":["chr"],"align":["left"]},{"label":["Use of Force Reason"],"name":[16],"type":["chr"],"align":["left"]},{"label":["Subject Altered State"],"name":[17],"type":["chr"],"align":["left"]},{"label":["NonBerkeley Address"],"name":[18],"type":["lgl"],"align":["right"]}],"data":[{"1":"4504","2":"3094","3":"Male","4":"Black","5":"Arrested","6":"26","7":"2300 Block of Prince","8":"Berkeley","9":"8731","10":"10603","11":"Primary Officer","12":"Level 2","13":"Level 2 Handgun Pointed","14":"2026-12-13","15":"Yes","16":"Clearing a Structure","17":"None detected","18":"FALSE"},{"1":"4504","2":"3094","3":"Male","4":"Black","5":"Arrested","6":"26","7":"2300 Block of Prince","8":"Berkeley","9":"8730","10":"10602","11":"Cover Officer","12":"Level 2","13":"Level 2 Handgun Pointed","14":"2026-12-13","15":"Yes","16":"Clearing a Structure","17":"None detected","18":"FALSE"},{"1":"1506","2":"346","3":"Male","4":"Black","5":"Arrested","6":"60","7":"2300 Block of Prince","8":"Berkeley","9":"1135","10":"2466","11":"Cover Officer","12":"Level 2","13":"Level 2 Control Hold PCT","14":"2021-05-07","15":"Yes","16":"Combative","17":"Alchohol and unknown drugs","18":"FALSE"},{"1":"1506","2":"346","3":"Male","4":"Black","5":"Arrested","6":"60","7":"2300 Block of Prince","8":"Berkeley","9":"1134","10":"2465","11":"Primary Officer","12":"Level 1","13":"Level 1 Grab","14":"2021-05-07","15":"Yes","16":"Combative","17":"Alchohol and unknown drugs","18":"FALSE"},{"1":"4503","2":"3093","3":"Male","4":"White","5":"NA","6":"49","7":"2000 Block of University","8":"Berkeley","9":"8729","10":"10601","11":"Supervisor","12":"Level 1","13":"Level 1 Grab","14":"2026-12-12","15":"Yes","16":"Assault on Citizen","17":"Alcohol and unknown drugs","18":"FALSE"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="data-types-2" class="level4" data-number="3.3.2">
+<h4 data-number="3.3.2" class="anchored" data-anchor-id="data-types-2"><span class="header-section-number">3.3.2</span> Data types</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">column   =</span> <span class="fu">names</span>(useofforce_raw),</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">type     =</span> <span class="fu">sapply</span>(useofforce_raw, <span class="cf">function</span>(column) <span class="fu">class</span>(column)[<span class="dv">1</span>]),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">missing  =</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(useofforce_raw)),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">distinct =</span> <span class="fu">sapply</span>(useofforce_raw, n_distinct),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">NULL</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["column"],"name":[1],"type":["chr"],"align":["left"]},{"label":["type"],"name":[2],"type":["chr"],"align":["left"]},{"label":["missing"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["distinct"],"name":[4],"type":["int"],"align":["right"]}],"data":[{"1":"Incident Number","2":"numeric","3":"0","4":"1986"},{"1":"Subject_Incident Number","2":"numeric","3":"49","4":"1933"},{"1":"Sex","2":"character","3":"50","4":"5"},{"1":"Race","2":"character","3":"50","4":"10"},{"1":"Subject Role","2":"character","3":"109","4":"8"},{"1":"Subject Age","2":"numeric","3":"306","4":"82"},{"1":"Block Address","2":"character","3":"231","4":"890"},{"1":"City","2":"character","3":"212","4":"22"},{"1":"Use of Force Number","2":"numeric","3":"0","4":"7656"},{"1":"Officer_Incident Number","2":"numeric","3":"0","4":"5261"},{"1":"Officer Role","2":"character","3":"13","4":"9"},{"1":"Use of Force Level","2":"character","3":"0","4":"5"},{"1":"Use of Force Type","2":"character","3":"0","4":"41"},{"1":"OccurredDate","2":"Date","3":"0","4":"1288"},{"1":"Subject Arrested","2":"character","3":"0","4":"2"},{"1":"Use of Force Reason","2":"character","3":"1","4":"19"},{"1":"Subject Altered State","2":"character","3":"9","4":"10"},{"1":"NonBerkeley Address","2":"logical","3":"0","4":"2"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="rows-per-incident" class="level4" data-number="3.3.3">
+<h4 data-number="3.3.3" class="anchored" data-anchor-id="rows-per-incident"><span class="header-section-number">3.3.3</span> Rows per incident</h4>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(useofforce_raw, <span class="st">`</span><span class="at">Incident Number</span><span class="st">`</span>, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["Incident Number"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"3410","2":"120"},{"1":"1327","2":"56"},{"1":"4442","2":"51"},{"1":"2865","2":"48"},{"1":"2912","2":"44"},{"1":"1348","2":"42"},{"1":"2034","2":"40"},{"1":"2179","2":"40"},{"1":"3967","2":"40"},{"1":"3817","2":"36"},{"1":"4316","2":"36"},{"1":"1503","2":"33"},{"1":"2486","2":"32"},{"1":"2605","2":"32"},{"1":"2684","2":"32"},{"1":"1341","2":"30"},{"1":"2047","2":"30"},{"1":"3438","2":"30"},{"1":"4003","2":"30"},{"1":"2734","2":"28"},{"1":"3806","2":"28"},{"1":"4124","2":"28"},{"1":"4402","2":"28"},{"1":"1779","2":"26"},{"1":"3150","2":"25"},{"1":"2919","2":"24"},{"1":"3003","2":"24"},{"1":"3397","2":"24"},{"1":"3826","2":"24"},{"1":"4123","2":"24"},{"1":"4170","2":"24"},{"1":"4221","2":"24"},{"1":"4225","2":"24"},{"1":"2561","2":"22"},{"1":"4135","2":"22"},{"1":"2261","2":"21"},{"1":"2859","2":"21"},{"1":"4116","2":"21"},{"1":"2661","2":"20"},{"1":"2663","2":"20"},{"1":"3031","2":"20"},{"1":"3126","2":"20"},{"1":"3327","2":"20"},{"1":"3813","2":"20"},{"1":"4062","2":"20"},{"1":"4216","2":"20"},{"1":"4294","2":"20"},{"1":"4338","2":"20"},{"1":"4022","2":"19"},{"1":"4327","2":"19"},{"1":"2374","2":"18"},{"1":"2834","2":"18"},{"1":"3071","2":"18"},{"1":"3103","2":"18"},{"1":"3116","2":"18"},{"1":"3128","2":"18"},{"1":"3300","2":"18"},{"1":"3398","2":"18"},{"1":"3654","2":"18"},{"1":"3838","2":"18"},{"1":"3899","2":"18"},{"1":"4077","2":"18"},{"1":"4120","2":"18"},{"1":"3924","2":"17"},{"1":"4490","2":"17"},{"1":"1488","2":"16"},{"1":"1786","2":"16"},{"1":"2601","2":"16"},{"1":"2899","2":"16"},{"1":"3004","2":"16"},{"1":"3200","2":"16"},{"1":"3542","2":"16"},{"1":"3642","2":"16"},{"1":"3658","2":"16"},{"1":"3697","2":"16"},{"1":"3872","2":"16"},{"1":"3962","2":"16"},{"1":"4169","2":"16"},{"1":"4173","2":"16"},{"1":"4184","2":"16"},{"1":"1296","2":"15"},{"1":"1375","2":"15"},{"1":"1556","2":"15"},{"1":"2490","2":"15"},{"1":"3098","2":"15"},{"1":"3161","2":"15"},{"1":"3346","2":"15"},{"1":"3708","2":"15"},{"1":"3742","2":"15"},{"1":"3897","2":"15"},{"1":"3984","2":"15"},{"1":"4185","2":"15"},{"1":"4258","2":"15"},{"1":"4301","2":"15"},{"1":"4394","2":"15"},{"1":"1463","2":"14"},{"1":"2301","2":"14"},{"1":"2373","2":"14"},{"1":"2466","2":"14"},{"1":"2517","2":"14"},{"1":"3101","2":"14"},{"1":"3400","2":"14"},{"1":"3494","2":"14"},{"1":"3540","2":"14"},{"1":"3669","2":"14"},{"1":"3818","2":"14"},{"1":"3835","2":"14"},{"1":"4052","2":"14"},{"1":"4079","2":"14"},{"1":"4243","2":"14"},{"1":"4251","2":"14"},{"1":"4273","2":"14"},{"1":"4403","2":"14"},{"1":"4406","2":"14"},{"1":"4411","2":"14"},{"1":"4413","2":"14"},{"1":"1437","2":"13"},{"1":"2454","2":"13"},{"1":"2494","2":"13"},{"1":"2514","2":"13"},{"1":"3979","2":"13"},{"1":"4027","2":"13"},{"1":"4454","2":"13"},{"1":"1316","2":"12"},{"1":"1317","2":"12"},{"1":"2079","2":"12"},{"1":"2176","2":"12"},{"1":"2372","2":"12"},{"1":"2428","2":"12"},{"1":"2480","2":"12"},{"1":"2526","2":"12"},{"1":"2646","2":"12"},{"1":"2683","2":"12"},{"1":"2765","2":"12"},{"1":"2780","2":"12"},{"1":"2871","2":"12"},{"1":"2883","2":"12"},{"1":"2952","2":"12"},{"1":"2971","2":"12"},{"1":"3002","2":"12"},{"1":"3113","2":"12"},{"1":"3218","2":"12"},{"1":"3220","2":"12"},{"1":"3238","2":"12"},{"1":"3274","2":"12"},{"1":"3443","2":"12"},{"1":"3459","2":"12"},{"1":"3461","2":"12"},{"1":"3473","2":"12"},{"1":"3481","2":"12"},{"1":"3490","2":"12"},{"1":"3499","2":"12"},{"1":"3760","2":"12"},{"1":"3767","2":"12"},{"1":"3851","2":"12"},{"1":"3867","2":"12"},{"1":"3881","2":"12"},{"1":"3927","2":"12"},{"1":"4001","2":"12"},{"1":"4078","2":"12"},{"1":"4107","2":"12"},{"1":"4119","2":"12"},{"1":"4130","2":"12"},{"1":"4164","2":"12"},{"1":"4260","2":"12"},{"1":"4378","2":"12"},{"1":"4412","2":"12"},{"1":"1385","2":"11"},{"1":"2349","2":"11"},{"1":"2420","2":"11"},{"1":"2475","2":"11"},{"1":"2674","2":"11"},{"1":"2898","2":"11"},{"1":"3786","2":"11"},{"1":"3869","2":"11"},{"1":"3894","2":"11"},{"1":"3968","2":"11"},{"1":"4255","2":"11"},{"1":"4292","2":"11"},{"1":"4416","2":"11"},{"1":"4436","2":"11"},{"1":"4489","2":"11"},{"1":"1286","2":"10"},{"1":"1287","2":"10"},{"1":"1340","2":"10"},{"1":"1583","2":"10"},{"1":"1776","2":"10"},{"1":"2091","2":"10"},{"1":"2314","2":"10"},{"1":"2352","2":"10"},{"1":"2542","2":"10"},{"1":"2562","2":"10"},{"1":"2694","2":"10"},{"1":"2711","2":"10"},{"1":"2781","2":"10"},{"1":"2822","2":"10"},{"1":"2872","2":"10"},{"1":"2877","2":"10"},{"1":"2986","2":"10"},{"1":"2987","2":"10"},{"1":"3032","2":"10"},{"1":"3184","2":"10"},{"1":"3199","2":"10"},{"1":"3264","2":"10"},{"1":"3318","2":"10"},{"1":"3385","2":"10"},{"1":"3412","2":"10"},{"1":"3470","2":"10"},{"1":"3504","2":"10"},{"1":"3680","2":"10"},{"1":"3699","2":"10"},{"1":"3842","2":"10"},{"1":"3846","2":"10"},{"1":"3952","2":"10"},{"1":"3998","2":"10"},{"1":"4059","2":"10"},{"1":"4085","2":"10"},{"1":"4109","2":"10"},{"1":"4143","2":"10"},{"1":"4150","2":"10"},{"1":"4156","2":"10"},{"1":"4157","2":"10"},{"1":"4172","2":"10"},{"1":"4198","2":"10"},{"1":"4250","2":"10"},{"1":"4434","2":"10"},{"1":"4453","2":"10"},{"1":"1291","2":"9"},{"1":"1304","2":"9"},{"1":"1312","2":"9"},{"1":"1313","2":"9"},{"1":"1370","2":"9"},{"1":"1767","2":"9"},{"1":"1903","2":"9"},{"1":"1910","2":"9"},{"1":"2337","2":"9"},{"1":"2409","2":"9"},{"1":"2470","2":"9"},{"1":"2504","2":"9"},{"1":"2547","2":"9"},{"1":"2619","2":"9"},{"1":"2628","2":"9"},{"1":"2768","2":"9"},{"1":"2776","2":"9"},{"1":"2850","2":"9"},{"1":"2882","2":"9"},{"1":"2890","2":"9"},{"1":"2931","2":"9"},{"1":"3067","2":"9"},{"1":"3217","2":"9"},{"1":"3245","2":"9"},{"1":"3448","2":"9"},{"1":"3472","2":"9"},{"1":"3536","2":"9"},{"1":"3554","2":"9"},{"1":"3626","2":"9"},{"1":"3692","2":"9"},{"1":"3700","2":"9"},{"1":"3779","2":"9"},{"1":"3785","2":"9"},{"1":"3850","2":"9"},{"1":"3906","2":"9"},{"1":"3990","2":"9"},{"1":"4005","2":"9"},{"1":"4008","2":"9"},{"1":"4061","2":"9"},{"1":"4067","2":"9"},{"1":"4071","2":"9"},{"1":"4205","2":"9"},{"1":"4206","2":"9"},{"1":"4219","2":"9"},{"1":"4269","2":"9"},{"1":"4341","2":"9"},{"1":"4381","2":"9"},{"1":"4409","2":"9"},{"1":"4485","2":"9"},{"1":"4492","2":"9"},{"1":"1318","2":"8"},{"1":"1342","2":"8"},{"1":"1344","2":"8"},{"1":"1502","2":"8"},{"1":"1555","2":"8"},{"1":"1586","2":"8"},{"1":"1633","2":"8"},{"1":"1685","2":"8"},{"1":"1724","2":"8"},{"1":"1996","2":"8"},{"1":"2080","2":"8"},{"1":"2092","2":"8"},{"1":"2099","2":"8"},{"1":"2262","2":"8"},{"1":"2345","2":"8"},{"1":"2411","2":"8"},{"1":"2459","2":"8"},{"1":"2505","2":"8"},{"1":"2516","2":"8"},{"1":"2552","2":"8"},{"1":"2645","2":"8"},{"1":"2688","2":"8"},{"1":"2732","2":"8"},{"1":"2745","2":"8"},{"1":"2748","2":"8"},{"1":"2773","2":"8"},{"1":"2820","2":"8"},{"1":"2831","2":"8"},{"1":"2835","2":"8"},{"1":"2837","2":"8"},{"1":"2923","2":"8"},{"1":"2937","2":"8"},{"1":"2959","2":"8"},{"1":"2977","2":"8"},{"1":"3014","2":"8"},{"1":"3072","2":"8"},{"1":"3100","2":"8"},{"1":"3114","2":"8"},{"1":"3135","2":"8"},{"1":"3173","2":"8"},{"1":"3188","2":"8"},{"1":"3192","2":"8"},{"1":"3227","2":"8"},{"1":"3241","2":"8"},{"1":"3268","2":"8"},{"1":"3288","2":"8"},{"1":"3338","2":"8"},{"1":"3421","2":"8"},{"1":"3445","2":"8"},{"1":"3502","2":"8"},{"1":"3514","2":"8"},{"1":"3528","2":"8"},{"1":"3530","2":"8"},{"1":"3655","2":"8"},{"1":"3672","2":"8"},{"1":"3731","2":"8"},{"1":"3771","2":"8"},{"1":"3783","2":"8"},{"1":"3803","2":"8"},{"1":"3814","2":"8"},{"1":"3820","2":"8"},{"1":"3833","2":"8"},{"1":"3848","2":"8"},{"1":"3915","2":"8"},{"1":"3921","2":"8"},{"1":"3986","2":"8"},{"1":"4040","2":"8"},{"1":"4042","2":"8"},{"1":"4043","2":"8"},{"1":"4050","2":"8"},{"1":"4054","2":"8"},{"1":"4096","2":"8"},{"1":"4099","2":"8"},{"1":"4131","2":"8"},{"1":"4160","2":"8"},{"1":"4293","2":"8"},{"1":"4333","2":"8"},{"1":"4365","2":"8"},{"1":"4387","2":"8"},{"1":"4395","2":"8"},{"1":"4405","2":"8"},{"1":"4407","2":"8"},{"1":"4432","2":"8"},{"1":"4457","2":"8"},{"1":"4464","2":"8"},{"1":"4469","2":"8"},{"1":"1345","2":"7"},{"1":"1368","2":"7"},{"1":"1397","2":"7"},{"1":"1523","2":"7"},{"1":"1637","2":"7"},{"1":"1839","2":"7"},{"1":"1885","2":"7"},{"1":"1906","2":"7"},{"1":"2319","2":"7"},{"1":"2320","2":"7"},{"1":"2322","2":"7"},{"1":"2358","2":"7"},{"1":"2394","2":"7"},{"1":"2407","2":"7"},{"1":"2447","2":"7"},{"1":"2503","2":"7"},{"1":"2507","2":"7"},{"1":"2530","2":"7"},{"1":"2537","2":"7"},{"1":"2566","2":"7"},{"1":"2652","2":"7"},{"1":"2655","2":"7"},{"1":"2667","2":"7"},{"1":"2668","2":"7"},{"1":"2687","2":"7"},{"1":"2761","2":"7"},{"1":"2880","2":"7"},{"1":"2954","2":"7"},{"1":"2962","2":"7"},{"1":"2965","2":"7"},{"1":"2974","2":"7"},{"1":"3048","2":"7"},{"1":"3094","2":"7"},{"1":"3115","2":"7"},{"1":"3130","2":"7"},{"1":"3208","2":"7"},{"1":"3406","2":"7"},{"1":"3467","2":"7"},{"1":"3469","2":"7"},{"1":"3483","2":"7"},{"1":"3506","2":"7"},{"1":"3571","2":"7"},{"1":"3614","2":"7"},{"1":"3629","2":"7"},{"1":"3660","2":"7"},{"1":"3682","2":"7"},{"1":"3709","2":"7"},{"1":"3733","2":"7"},{"1":"3774","2":"7"},{"1":"3905","2":"7"},{"1":"4060","2":"7"},{"1":"4091","2":"7"},{"1":"4128","2":"7"},{"1":"4179","2":"7"},{"1":"4209","2":"7"},{"1":"4306","2":"7"},{"1":"4313","2":"7"},{"1":"4318","2":"7"},{"1":"4328","2":"7"},{"1":"4339","2":"7"},{"1":"4377","2":"7"},{"1":"4380","2":"7"},{"1":"4417","2":"7"},{"1":"4420","2":"7"},{"1":"4431","2":"7"},{"1":"4437","2":"7"},{"1":"4446","2":"7"},{"1":"4461","2":"7"},{"1":"1254","2":"6"},{"1":"1297","2":"6"},{"1":"1299","2":"6"},{"1":"1302","2":"6"},{"1":"1374","2":"6"},{"1":"1412","2":"6"},{"1":"1435","2":"6"},{"1":"1493","2":"6"},{"1":"1508","2":"6"},{"1":"1557","2":"6"},{"1":"1589","2":"6"},{"1":"1673","2":"6"},{"1":"1680","2":"6"},{"1":"1838","2":"6"},{"1":"1883","2":"6"},{"1":"1884","2":"6"},{"1":"1979","2":"6"},{"1":"2159","2":"6"},{"1":"2177","2":"6"},{"1":"2182","2":"6"},{"1":"2340","2":"6"},{"1":"2346","2":"6"},{"1":"2363","2":"6"},{"1":"2381","2":"6"},{"1":"2400","2":"6"},{"1":"2410","2":"6"},{"1":"2435","2":"6"},{"1":"2451","2":"6"},{"1":"2457","2":"6"},{"1":"2492","2":"6"},{"1":"2496","2":"6"},{"1":"2515","2":"6"},{"1":"2558","2":"6"},{"1":"2560","2":"6"},{"1":"2621","2":"6"},{"1":"2643","2":"6"},{"1":"2644","2":"6"},{"1":"2659","2":"6"},{"1":"2704","2":"6"},{"1":"2706","2":"6"},{"1":"2739","2":"6"},{"1":"2746","2":"6"},{"1":"2769","2":"6"},{"1":"2775","2":"6"},{"1":"2783","2":"6"},{"1":"2796","2":"6"},{"1":"2805","2":"6"},{"1":"2842","2":"6"},{"1":"2857","2":"6"},{"1":"2881","2":"6"},{"1":"2886","2":"6"},{"1":"2915","2":"6"},{"1":"2928","2":"6"},{"1":"2951","2":"6"},{"1":"2980","2":"6"},{"1":"2999","2":"6"},{"1":"3028","2":"6"},{"1":"3080","2":"6"},{"1":"3104","2":"6"},{"1":"3122","2":"6"},{"1":"3151","2":"6"},{"1":"3159","2":"6"},{"1":"3187","2":"6"},{"1":"3202","2":"6"},{"1":"3216","2":"6"},{"1":"3259","2":"6"},{"1":"3284","2":"6"},{"1":"3289","2":"6"},{"1":"3333","2":"6"},{"1":"3349","2":"6"},{"1":"3353","2":"6"},{"1":"3369","2":"6"},{"1":"3370","2":"6"},{"1":"3408","2":"6"},{"1":"3418","2":"6"},{"1":"3426","2":"6"},{"1":"3452","2":"6"},{"1":"3460","2":"6"},{"1":"3462","2":"6"},{"1":"3463","2":"6"},{"1":"3495","2":"6"},{"1":"3521","2":"6"},{"1":"3522","2":"6"},{"1":"3532","2":"6"},{"1":"3562","2":"6"},{"1":"3566","2":"6"},{"1":"3609","2":"6"},{"1":"3611","2":"6"},{"1":"3621","2":"6"},{"1":"3628","2":"6"},{"1":"3641","2":"6"},{"1":"3644","2":"6"},{"1":"3674","2":"6"},{"1":"3698","2":"6"},{"1":"3714","2":"6"},{"1":"3736","2":"6"},{"1":"3759","2":"6"},{"1":"3770","2":"6"},{"1":"3772","2":"6"},{"1":"3796","2":"6"},{"1":"3798","2":"6"},{"1":"3801","2":"6"},{"1":"3819","2":"6"},{"1":"3822","2":"6"},{"1":"3823","2":"6"},{"1":"3847","2":"6"},{"1":"3852","2":"6"},{"1":"3855","2":"6"},{"1":"3857","2":"6"},{"1":"3865","2":"6"},{"1":"3880","2":"6"},{"1":"3916","2":"6"},{"1":"3920","2":"6"},{"1":"3955","2":"6"},{"1":"3976","2":"6"},{"1":"4023","2":"6"},{"1":"4025","2":"6"},{"1":"4031","2":"6"},{"1":"4034","2":"6"},{"1":"4038","2":"6"},{"1":"4093","2":"6"},{"1":"4095","2":"6"},{"1":"4117","2":"6"},{"1":"4147","2":"6"},{"1":"4158","2":"6"},{"1":"4161","2":"6"},{"1":"4186","2":"6"},{"1":"4192","2":"6"},{"1":"4265","2":"6"},{"1":"4275","2":"6"},{"1":"4279","2":"6"},{"1":"4284","2":"6"},{"1":"4300","2":"6"},{"1":"4308","2":"6"},{"1":"4323","2":"6"},{"1":"4330","2":"6"},{"1":"4332","2":"6"},{"1":"4344","2":"6"},{"1":"4361","2":"6"},{"1":"4367","2":"6"},{"1":"4369","2":"6"},{"1":"4393","2":"6"},{"1":"4404","2":"6"},{"1":"4456","2":"6"},{"1":"4466","2":"6"},{"1":"4488","2":"6"},{"1":"1290","2":"5"},{"1":"1306","2":"5"},{"1":"1310","2":"5"},{"1":"1343","2":"5"},{"1":"1372","2":"5"},{"1":"1387","2":"5"},{"1":"1395","2":"5"},{"1":"1396","2":"5"},{"1":"1461","2":"5"},{"1":"1464","2":"5"},{"1":"1528","2":"5"},{"1":"1584","2":"5"},{"1":"1585","2":"5"},{"1":"1623","2":"5"},{"1":"1788","2":"5"},{"1":"1887","2":"5"},{"1":"1891","2":"5"},{"1":"1901","2":"5"},{"1":"1978","2":"5"},{"1":"1993","2":"5"},{"1":"2032","2":"5"},{"1":"2226","2":"5"},{"1":"2260","2":"5"},{"1":"2304","2":"5"},{"1":"2317","2":"5"},{"1":"2429","2":"5"},{"1":"2434","2":"5"},{"1":"2463","2":"5"},{"1":"2491","2":"5"},{"1":"2495","2":"5"},{"1":"2502","2":"5"},{"1":"2527","2":"5"},{"1":"2565","2":"5"},{"1":"2570","2":"5"},{"1":"2573","2":"5"},{"1":"2580","2":"5"},{"1":"2587","2":"5"},{"1":"2596","2":"5"},{"1":"2612","2":"5"},{"1":"2639","2":"5"},{"1":"2650","2":"5"},{"1":"2675","2":"5"},{"1":"2685","2":"5"},{"1":"2689","2":"5"},{"1":"2705","2":"5"},{"1":"2718","2":"5"},{"1":"2754","2":"5"},{"1":"2757","2":"5"},{"1":"2782","2":"5"},{"1":"2853","2":"5"},{"1":"2863","2":"5"},{"1":"2958","2":"5"},{"1":"3009","2":"5"},{"1":"3018","2":"5"},{"1":"3039","2":"5"},{"1":"3076","2":"5"},{"1":"3085","2":"5"},{"1":"3088","2":"5"},{"1":"3109","2":"5"},{"1":"3123","2":"5"},{"1":"3154","2":"5"},{"1":"3164","2":"5"},{"1":"3169","2":"5"},{"1":"3194","2":"5"},{"1":"3273","2":"5"},{"1":"3304","2":"5"},{"1":"3350","2":"5"},{"1":"3363","2":"5"},{"1":"3390","2":"5"},{"1":"3428","2":"5"},{"1":"3468","2":"5"},{"1":"3484","2":"5"},{"1":"3498","2":"5"},{"1":"3524","2":"5"},{"1":"3529","2":"5"},{"1":"3545","2":"5"},{"1":"3555","2":"5"},{"1":"3557","2":"5"},{"1":"3569","2":"5"},{"1":"3620","2":"5"},{"1":"3656","2":"5"},{"1":"3703","2":"5"},{"1":"3725","2":"5"},{"1":"3750","2":"5"},{"1":"3751","2":"5"},{"1":"3764","2":"5"},{"1":"3766","2":"5"},{"1":"3784","2":"5"},{"1":"3787","2":"5"},{"1":"3793","2":"5"},{"1":"3804","2":"5"},{"1":"3805","2":"5"},{"1":"3834","2":"5"},{"1":"3839","2":"5"},{"1":"3843","2":"5"},{"1":"3854","2":"5"},{"1":"3896","2":"5"},{"1":"3900","2":"5"},{"1":"3901","2":"5"},{"1":"3902","2":"5"},{"1":"3914","2":"5"},{"1":"3933","2":"5"},{"1":"3936","2":"5"},{"1":"3951","2":"5"},{"1":"3965","2":"5"},{"1":"3982","2":"5"},{"1":"3993","2":"5"},{"1":"4002","2":"5"},{"1":"4006","2":"5"},{"1":"4098","2":"5"},{"1":"4104","2":"5"},{"1":"4113","2":"5"},{"1":"4138","2":"5"},{"1":"4145","2":"5"},{"1":"4146","2":"5"},{"1":"4162","2":"5"},{"1":"4175","2":"5"},{"1":"4200","2":"5"},{"1":"4202","2":"5"},{"1":"4224","2":"5"},{"1":"4229","2":"5"},{"1":"4232","2":"5"},{"1":"4235","2":"5"},{"1":"4241","2":"5"},{"1":"4256","2":"5"},{"1":"4257","2":"5"},{"1":"4261","2":"5"},{"1":"4277","2":"5"},{"1":"4315","2":"5"},{"1":"4325","2":"5"},{"1":"4329","2":"5"},{"1":"4350","2":"5"},{"1":"4364","2":"5"},{"1":"4368","2":"5"},{"1":"4379","2":"5"},{"1":"4384","2":"5"},{"1":"4396","2":"5"},{"1":"4401","2":"5"},{"1":"4410","2":"5"},{"1":"4423","2":"5"},{"1":"4467","2":"5"},{"1":"4480","2":"5"},{"1":"4487","2":"5"},{"1":"1285","2":"4"},{"1":"1311","2":"4"},{"1":"1332","2":"4"},{"1":"1431","2":"4"},{"1":"1436","2":"4"},{"1":"1505","2":"4"},{"1":"1507","2":"4"},{"1":"1510","2":"4"},{"1":"1536","2":"4"},{"1":"1537","2":"4"},{"1":"1621","2":"4"},{"1":"1634","2":"4"},{"1":"1635","2":"4"},{"1":"1636","2":"4"},{"1":"1642","2":"4"},{"1":"1686","2":"4"},{"1":"1711","2":"4"},{"1":"1714","2":"4"},{"1":"1770","2":"4"},{"1":"1774","2":"4"},{"1":"1775","2":"4"},{"1":"1789","2":"4"},{"1":"1882","2":"4"},{"1":"1905","2":"4"},{"1":"1980","2":"4"},{"1":"2002","2":"4"},{"1":"2004","2":"4"},{"1":"2045","2":"4"},{"1":"2209","2":"4"},{"1":"2230","2":"4"},{"1":"2263","2":"4"},{"1":"2264","2":"4"},{"1":"2321","2":"4"},{"1":"2329","2":"4"},{"1":"2332","2":"4"},{"1":"2367","2":"4"},{"1":"2368","2":"4"},{"1":"2379","2":"4"},{"1":"2388","2":"4"},{"1":"2399","2":"4"},{"1":"2403","2":"4"},{"1":"2412","2":"4"},{"1":"2427","2":"4"},{"1":"2440","2":"4"},{"1":"2443","2":"4"},{"1":"2471","2":"4"},{"1":"2476","2":"4"},{"1":"2481","2":"4"},{"1":"2485","2":"4"},{"1":"2520","2":"4"},{"1":"2531","2":"4"},{"1":"2538","2":"4"},{"1":"2549","2":"4"},{"1":"2550","2":"4"},{"1":"2568","2":"4"},{"1":"2583","2":"4"},{"1":"2584","2":"4"},{"1":"2586","2":"4"},{"1":"2588","2":"4"},{"1":"2595","2":"4"},{"1":"2602","2":"4"},{"1":"2604","2":"4"},{"1":"2606","2":"4"},{"1":"2610","2":"4"},{"1":"2614","2":"4"},{"1":"2615","2":"4"},{"1":"2620","2":"4"},{"1":"2623","2":"4"},{"1":"2624","2":"4"},{"1":"2638","2":"4"},{"1":"2658","2":"4"},{"1":"2673","2":"4"},{"1":"2676","2":"4"},{"1":"2698","2":"4"},{"1":"2727","2":"4"},{"1":"2743","2":"4"},{"1":"2750","2":"4"},{"1":"2767","2":"4"},{"1":"2772","2":"4"},{"1":"2800","2":"4"},{"1":"2819","2":"4"},{"1":"2824","2":"4"},{"1":"2825","2":"4"},{"1":"2855","2":"4"},{"1":"2878","2":"4"},{"1":"2896","2":"4"},{"1":"2900","2":"4"},{"1":"2907","2":"4"},{"1":"2916","2":"4"},{"1":"2922","2":"4"},{"1":"2927","2":"4"},{"1":"2933","2":"4"},{"1":"2939","2":"4"},{"1":"2947","2":"4"},{"1":"2949","2":"4"},{"1":"3005","2":"4"},{"1":"3012","2":"4"},{"1":"3021","2":"4"},{"1":"3029","2":"4"},{"1":"3033","2":"4"},{"1":"3034","2":"4"},{"1":"3038","2":"4"},{"1":"3045","2":"4"},{"1":"3051","2":"4"},{"1":"3060","2":"4"},{"1":"3061","2":"4"},{"1":"3075","2":"4"},{"1":"3082","2":"4"},{"1":"3084","2":"4"},{"1":"3086","2":"4"},{"1":"3097","2":"4"},{"1":"3105","2":"4"},{"1":"3107","2":"4"},{"1":"3118","2":"4"},{"1":"3119","2":"4"},{"1":"3145","2":"4"},{"1":"3158","2":"4"},{"1":"3163","2":"4"},{"1":"3197","2":"4"},{"1":"3203","2":"4"},{"1":"3205","2":"4"},{"1":"3209","2":"4"},{"1":"3211","2":"4"},{"1":"3212","2":"4"},{"1":"3215","2":"4"},{"1":"3219","2":"4"},{"1":"3221","2":"4"},{"1":"3244","2":"4"},{"1":"3247","2":"4"},{"1":"3270","2":"4"},{"1":"3275","2":"4"},{"1":"3283","2":"4"},{"1":"3286","2":"4"},{"1":"3312","2":"4"},{"1":"3313","2":"4"},{"1":"3319","2":"4"},{"1":"3329","2":"4"},{"1":"3330","2":"4"},{"1":"3331","2":"4"},{"1":"3336","2":"4"},{"1":"3339","2":"4"},{"1":"3345","2":"4"},{"1":"3351","2":"4"},{"1":"3352","2":"4"},{"1":"3355","2":"4"},{"1":"3392","2":"4"},{"1":"3394","2":"4"},{"1":"3395","2":"4"},{"1":"3401","2":"4"},{"1":"3411","2":"4"},{"1":"3427","2":"4"},{"1":"3437","2":"4"},{"1":"3444","2":"4"},{"1":"3449","2":"4"},{"1":"3455","2":"4"},{"1":"3487","2":"4"},{"1":"3489","2":"4"},{"1":"3518","2":"4"},{"1":"3523","2":"4"},{"1":"3553","2":"4"},{"1":"3563","2":"4"},{"1":"3581","2":"4"},{"1":"3582","2":"4"},{"1":"3585","2":"4"},{"1":"3586","2":"4"},{"1":"3587","2":"4"},{"1":"3592","2":"4"},{"1":"3594","2":"4"},{"1":"3599","2":"4"},{"1":"3603","2":"4"},{"1":"3605","2":"4"},{"1":"3612","2":"4"},{"1":"3637","2":"4"},{"1":"3652","2":"4"},{"1":"3653","2":"4"},{"1":"3663","2":"4"},{"1":"3681","2":"4"},{"1":"3683","2":"4"},{"1":"3690","2":"4"},{"1":"3691","2":"4"},{"1":"3696","2":"4"},{"1":"3702","2":"4"},{"1":"3719","2":"4"},{"1":"3722","2":"4"},{"1":"3729","2":"4"},{"1":"3745","2":"4"},{"1":"3753","2":"4"},{"1":"3754","2":"4"},{"1":"3757","2":"4"},{"1":"3768","2":"4"},{"1":"3769","2":"4"},{"1":"3773","2":"4"},{"1":"3775","2":"4"},{"1":"3778","2":"4"},{"1":"3782","2":"4"},{"1":"3794","2":"4"},{"1":"3807","2":"4"},{"1":"3812","2":"4"},{"1":"3824","2":"4"},{"1":"3827","2":"4"},{"1":"3830","2":"4"},{"1":"3836","2":"4"},{"1":"3837","2":"4"},{"1":"3853","2":"4"},{"1":"3861","2":"4"},{"1":"3870","2":"4"},{"1":"3887","2":"4"},{"1":"3889","2":"4"},{"1":"3904","2":"4"},{"1":"3912","2":"4"},{"1":"3934","2":"4"},{"1":"3939","2":"4"},{"1":"3964","2":"4"},{"1":"4007","2":"4"},{"1":"4016","2":"4"},{"1":"4039","2":"4"},{"1":"4049","2":"4"},{"1":"4053","2":"4"},{"1":"4066","2":"4"},{"1":"4080","2":"4"},{"1":"4087","2":"4"},{"1":"4088","2":"4"},{"1":"4100","2":"4"},{"1":"4144","2":"4"},{"1":"4155","2":"4"},{"1":"4196","2":"4"},{"1":"4208","2":"4"},{"1":"4220","2":"4"},{"1":"4223","2":"4"},{"1":"4239","2":"4"},{"1":"4240","2":"4"},{"1":"4248","2":"4"},{"1":"4259","2":"4"},{"1":"4267","2":"4"},{"1":"4276","2":"4"},{"1":"4287","2":"4"},{"1":"4297","2":"4"},{"1":"4305","2":"4"},{"1":"4319","2":"4"},{"1":"4322","2":"4"},{"1":"4326","2":"4"},{"1":"4335","2":"4"},{"1":"4336","2":"4"},{"1":"4351","2":"4"},{"1":"4355","2":"4"},{"1":"4363","2":"4"},{"1":"4366","2":"4"},{"1":"4370","2":"4"},{"1":"4373","2":"4"},{"1":"4397","2":"4"},{"1":"4398","2":"4"},{"1":"4418","2":"4"},{"1":"4421","2":"4"},{"1":"4424","2":"4"},{"1":"4429","2":"4"},{"1":"4440","2":"4"},{"1":"4441","2":"4"},{"1":"4443","2":"4"},{"1":"4447","2":"4"},{"1":"4448","2":"4"},{"1":"4451","2":"4"},{"1":"4452","2":"4"},{"1":"4475","2":"4"},{"1":"4479","2":"4"},{"1":"4481","2":"4"},{"1":"4500","2":"4"},{"1":"1292","2":"3"},{"1":"1295","2":"3"},{"1":"1331","2":"3"},{"1":"1333","2":"3"},{"1":"1349","2":"3"},{"1":"1363","2":"3"},{"1":"1365","2":"3"},{"1":"1366","2":"3"},{"1":"1367","2":"3"},{"1":"1369","2":"3"},{"1":"1373","2":"3"},{"1":"1399","2":"3"},{"1":"1462","2":"3"},{"1":"1495","2":"3"},{"1":"1554","2":"3"},{"1":"1559","2":"3"},{"1":"1563","2":"3"},{"1":"1582","2":"3"},{"1":"1588","2":"3"},{"1":"1712","2":"3"},{"1":"1780","2":"3"},{"1":"1841","2":"3"},{"1":"1842","2":"3"},{"1":"1889","2":"3"},{"1":"1911","2":"3"},{"1":"1973","2":"3"},{"1":"1999","2":"3"},{"1":"2076","2":"3"},{"1":"2077","2":"3"},{"1":"2086","2":"3"},{"1":"2090","2":"3"},{"1":"2096","2":"3"},{"1":"2174","2":"3"},{"1":"2297","2":"3"},{"1":"2298","2":"3"},{"1":"2303","2":"3"},{"1":"2305","2":"3"},{"1":"2309","2":"3"},{"1":"2312","2":"3"},{"1":"2326","2":"3"},{"1":"2336","2":"3"},{"1":"2344","2":"3"},{"1":"2375","2":"3"},{"1":"2382","2":"3"},{"1":"2387","2":"3"},{"1":"2395","2":"3"},{"1":"2397","2":"3"},{"1":"2404","2":"3"},{"1":"2408","2":"3"},{"1":"2414","2":"3"},{"1":"2419","2":"3"},{"1":"2424","2":"3"},{"1":"2425","2":"3"},{"1":"2426","2":"3"},{"1":"2431","2":"3"},{"1":"2437","2":"3"},{"1":"2439","2":"3"},{"1":"2464","2":"3"},{"1":"2467","2":"3"},{"1":"2468","2":"3"},{"1":"2472","2":"3"},{"1":"2477","2":"3"},{"1":"2488","2":"3"},{"1":"2493","2":"3"},{"1":"2497","2":"3"},{"1":"2501","2":"3"},{"1":"2506","2":"3"},{"1":"2521","2":"3"},{"1":"2532","2":"3"},{"1":"2535","2":"3"},{"1":"2536","2":"3"},{"1":"2543","2":"3"},{"1":"2563","2":"3"},{"1":"2564","2":"3"},{"1":"2578","2":"3"},{"1":"2579","2":"3"},{"1":"2581","2":"3"},{"1":"2590","2":"3"},{"1":"2600","2":"3"},{"1":"2607","2":"3"},{"1":"2608","2":"3"},{"1":"2609","2":"3"},{"1":"2617","2":"3"},{"1":"2625","2":"3"},{"1":"2637","2":"3"},{"1":"2671","2":"3"},{"1":"2680","2":"3"},{"1":"2686","2":"3"},{"1":"2690","2":"3"},{"1":"2703","2":"3"},{"1":"2714","2":"3"},{"1":"2715","2":"3"},{"1":"2717","2":"3"},{"1":"2728","2":"3"},{"1":"2742","2":"3"},{"1":"2751","2":"3"},{"1":"2779","2":"3"},{"1":"2788","2":"3"},{"1":"2789","2":"3"},{"1":"2790","2":"3"},{"1":"2801","2":"3"},{"1":"2802","2":"3"},{"1":"2809","2":"3"},{"1":"2812","2":"3"},{"1":"2815","2":"3"},{"1":"2817","2":"3"},{"1":"2821","2":"3"},{"1":"2838","2":"3"},{"1":"2839","2":"3"},{"1":"2841","2":"3"},{"1":"2847","2":"3"},{"1":"2849","2":"3"},{"1":"2868","2":"3"},{"1":"2875","2":"3"},{"1":"2876","2":"3"},{"1":"2913","2":"3"},{"1":"2917","2":"3"},{"1":"2921","2":"3"},{"1":"2945","2":"3"},{"1":"2957","2":"3"},{"1":"2970","2":"3"},{"1":"2979","2":"3"},{"1":"2982","2":"3"},{"1":"2992","2":"3"},{"1":"2993","2":"3"},{"1":"2997","2":"3"},{"1":"3010","2":"3"},{"1":"3015","2":"3"},{"1":"3016","2":"3"},{"1":"3022","2":"3"},{"1":"3023","2":"3"},{"1":"3037","2":"3"},{"1":"3044","2":"3"},{"1":"3050","2":"3"},{"1":"3052","2":"3"},{"1":"3054","2":"3"},{"1":"3065","2":"3"},{"1":"3069","2":"3"},{"1":"3070","2":"3"},{"1":"3074","2":"3"},{"1":"3078","2":"3"},{"1":"3079","2":"3"},{"1":"3095","2":"3"},{"1":"3108","2":"3"},{"1":"3111","2":"3"},{"1":"3120","2":"3"},{"1":"3148","2":"3"},{"1":"3149","2":"3"},{"1":"3156","2":"3"},{"1":"3170","2":"3"},{"1":"3172","2":"3"},{"1":"3183","2":"3"},{"1":"3196","2":"3"},{"1":"3204","2":"3"},{"1":"3228","2":"3"},{"1":"3236","2":"3"},{"1":"3240","2":"3"},{"1":"3242","2":"3"},{"1":"3243","2":"3"},{"1":"3257","2":"3"},{"1":"3266","2":"3"},{"1":"3278","2":"3"},{"1":"3280","2":"3"},{"1":"3282","2":"3"},{"1":"3306","2":"3"},{"1":"3334","2":"3"},{"1":"3337","2":"3"},{"1":"3347","2":"3"},{"1":"3356","2":"3"},{"1":"3371","2":"3"},{"1":"3381","2":"3"},{"1":"3402","2":"3"},{"1":"3403","2":"3"},{"1":"3404","2":"3"},{"1":"3405","2":"3"},{"1":"3413","2":"3"},{"1":"3424","2":"3"},{"1":"3425","2":"3"},{"1":"3430","2":"3"},{"1":"3464","2":"3"},{"1":"3482","2":"3"},{"1":"3509","2":"3"},{"1":"3512","2":"3"},{"1":"3517","2":"3"},{"1":"3533","2":"3"},{"1":"3543","2":"3"},{"1":"3547","2":"3"},{"1":"3550","2":"3"},{"1":"3561","2":"3"},{"1":"3564","2":"3"},{"1":"3577","2":"3"},{"1":"3580","2":"3"},{"1":"3591","2":"3"},{"1":"3601","2":"3"},{"1":"3613","2":"3"},{"1":"3615","2":"3"},{"1":"3616","2":"3"},{"1":"3617","2":"3"},{"1":"3619","2":"3"},{"1":"3631","2":"3"},{"1":"3633","2":"3"},{"1":"3643","2":"3"},{"1":"3659","2":"3"},{"1":"3675","2":"3"},{"1":"3693","2":"3"},{"1":"3710","2":"3"},{"1":"3741","2":"3"},{"1":"3758","2":"3"},{"1":"3800","2":"3"},{"1":"3810","2":"3"},{"1":"3844","2":"3"},{"1":"3849","2":"3"},{"1":"3868","2":"3"},{"1":"3875","2":"3"},{"1":"3878","2":"3"},{"1":"3879","2":"3"},{"1":"3885","2":"3"},{"1":"3891","2":"3"},{"1":"3909","2":"3"},{"1":"3928","2":"3"},{"1":"3932","2":"3"},{"1":"3961","2":"3"},{"1":"3972","2":"3"},{"1":"3987","2":"3"},{"1":"3992","2":"3"},{"1":"4009","2":"3"},{"1":"4010","2":"3"},{"1":"4017","2":"3"},{"1":"4033","2":"3"},{"1":"4045","2":"3"},{"1":"4055","2":"3"},{"1":"4069","2":"3"},{"1":"4086","2":"3"},{"1":"4089","2":"3"},{"1":"4101","2":"3"},{"1":"4118","2":"3"},{"1":"4122","2":"3"},{"1":"4125","2":"3"},{"1":"4132","2":"3"},{"1":"4133","2":"3"},{"1":"4149","2":"3"},{"1":"4163","2":"3"},{"1":"4171","2":"3"},{"1":"4180","2":"3"},{"1":"4182","2":"3"},{"1":"4187","2":"3"},{"1":"4211","2":"3"},{"1":"4213","2":"3"},{"1":"4215","2":"3"},{"1":"4218","2":"3"},{"1":"4222","2":"3"},{"1":"4234","2":"3"},{"1":"4242","2":"3"},{"1":"4244","2":"3"},{"1":"4245","2":"3"},{"1":"4247","2":"3"},{"1":"4249","2":"3"},{"1":"4274","2":"3"},{"1":"4285","2":"3"},{"1":"4286","2":"3"},{"1":"4288","2":"3"},{"1":"4295","2":"3"},{"1":"4298","2":"3"},{"1":"4303","2":"3"},{"1":"4314","2":"3"},{"1":"4317","2":"3"},{"1":"4321","2":"3"},{"1":"4337","2":"3"},{"1":"4353","2":"3"},{"1":"4354","2":"3"},{"1":"4356","2":"3"},{"1":"4357","2":"3"},{"1":"4360","2":"3"},{"1":"4371","2":"3"},{"1":"4419","2":"3"},{"1":"4430","2":"3"},{"1":"4445","2":"3"},{"1":"4455","2":"3"},{"1":"4491","2":"3"},{"1":"4499","2":"3"},{"1":"1282","2":"2"},{"1":"1283","2":"2"},{"1":"1284","2":"2"},{"1":"1298","2":"2"},{"1":"1303","2":"2"},{"1":"1305","2":"2"},{"1":"1315","2":"2"},{"1":"1322","2":"2"},{"1":"1326","2":"2"},{"1":"1329","2":"2"},{"1":"1330","2":"2"},{"1":"1335","2":"2"},{"1":"1346","2":"2"},{"1":"1359","2":"2"},{"1":"1364","2":"2"},{"1":"1388","2":"2"},{"1":"1390","2":"2"},{"1":"1394","2":"2"},{"1":"1401","2":"2"},{"1":"1407","2":"2"},{"1":"1411","2":"2"},{"1":"1429","2":"2"},{"1":"1430","2":"2"},{"1":"1434","2":"2"},{"1":"1441","2":"2"},{"1":"1496","2":"2"},{"1":"1501","2":"2"},{"1":"1506","2":"2"},{"1":"1509","2":"2"},{"1":"1526","2":"2"},{"1":"1527","2":"2"},{"1":"1558","2":"2"},{"1":"1562","2":"2"},{"1":"1566","2":"2"},{"1":"1587","2":"2"},{"1":"1622","2":"2"},{"1":"1624","2":"2"},{"1":"1632","2":"2"},{"1":"1640","2":"2"},{"1":"1641","2":"2"},{"1":"1643","2":"2"},{"1":"1644","2":"2"},{"1":"1645","2":"2"},{"1":"1646","2":"2"},{"1":"1672","2":"2"},{"1":"1677","2":"2"},{"1":"1681","2":"2"},{"1":"1683","2":"2"},{"1":"1687","2":"2"},{"1":"1689","2":"2"},{"1":"1713","2":"2"},{"1":"1777","2":"2"},{"1":"1785","2":"2"},{"1":"1787","2":"2"},{"1":"1791","2":"2"},{"1":"1843","2":"2"},{"1":"1886","2":"2"},{"1":"1890","2":"2"},{"1":"1902","2":"2"},{"1":"1904","2":"2"},{"1":"1972","2":"2"},{"1":"1974","2":"2"},{"1":"1976","2":"2"},{"1":"1982","2":"2"},{"1":"1983","2":"2"},{"1":"2003","2":"2"},{"1":"2030","2":"2"},{"1":"2033","2":"2"},{"1":"2046","2":"2"},{"1":"2048","2":"2"},{"1":"2083","2":"2"},{"1":"2095","2":"2"},{"1":"2098","2":"2"},{"1":"2158","2":"2"},{"1":"2183","2":"2"},{"1":"2184","2":"2"},{"1":"2229","2":"2"},{"1":"2258","2":"2"},{"1":"2259","2":"2"},{"1":"2265","2":"2"},{"1":"2302","2":"2"},{"1":"2306","2":"2"},{"1":"2308","2":"2"},{"1":"2325","2":"2"},{"1":"2327","2":"2"},{"1":"2331","2":"2"},{"1":"2333","2":"2"},{"1":"2334","2":"2"},{"1":"2338","2":"2"},{"1":"2339","2":"2"},{"1":"2347","2":"2"},{"1":"2348","2":"2"},{"1":"2353","2":"2"},{"1":"2354","2":"2"},{"1":"2357","2":"2"},{"1":"2376","2":"2"},{"1":"2377","2":"2"},{"1":"2380","2":"2"},{"1":"2385","2":"2"},{"1":"2386","2":"2"},{"1":"2393","2":"2"},{"1":"2396","2":"2"},{"1":"2405","2":"2"},{"1":"2406","2":"2"},{"1":"2416","2":"2"},{"1":"2418","2":"2"},{"1":"2422","2":"2"},{"1":"2430","2":"2"},{"1":"2441","2":"2"},{"1":"2444","2":"2"},{"1":"2445","2":"2"},{"1":"2446","2":"2"},{"1":"2450","2":"2"},{"1":"2452","2":"2"},{"1":"2460","2":"2"},{"1":"2462","2":"2"},{"1":"2474","2":"2"},{"1":"2479","2":"2"},{"1":"2500","2":"2"},{"1":"2509","2":"2"},{"1":"2510","2":"2"},{"1":"2511","2":"2"},{"1":"2518","2":"2"},{"1":"2522","2":"2"},{"1":"2534","2":"2"},{"1":"2539","2":"2"},{"1":"2541","2":"2"},{"1":"2546","2":"2"},{"1":"2554","2":"2"},{"1":"2557","2":"2"},{"1":"2567","2":"2"},{"1":"2582","2":"2"},{"1":"2589","2":"2"},{"1":"2591","2":"2"},{"1":"2592","2":"2"},{"1":"2593","2":"2"},{"1":"2597","2":"2"},{"1":"2603","2":"2"},{"1":"2611","2":"2"},{"1":"2618","2":"2"},{"1":"2622","2":"2"},{"1":"2626","2":"2"},{"1":"2629","2":"2"},{"1":"2630","2":"2"},{"1":"2634","2":"2"},{"1":"2640","2":"2"},{"1":"2653","2":"2"},{"1":"2654","2":"2"},{"1":"2664","2":"2"},{"1":"2666","2":"2"},{"1":"2669","2":"2"},{"1":"2679","2":"2"},{"1":"2682","2":"2"},{"1":"2691","2":"2"},{"1":"2692","2":"2"},{"1":"2693","2":"2"},{"1":"2696","2":"2"},{"1":"2700","2":"2"},{"1":"2701","2":"2"},{"1":"2708","2":"2"},{"1":"2709","2":"2"},{"1":"2710","2":"2"},{"1":"2713","2":"2"},{"1":"2716","2":"2"},{"1":"2719","2":"2"},{"1":"2722","2":"2"},{"1":"2730","2":"2"},{"1":"2733","2":"2"},{"1":"2735","2":"2"},{"1":"2737","2":"2"},{"1":"2749","2":"2"},{"1":"2752","2":"2"},{"1":"2755","2":"2"},{"1":"2770","2":"2"},{"1":"2771","2":"2"},{"1":"2774","2":"2"},{"1":"2778","2":"2"},{"1":"2791","2":"2"},{"1":"2792","2":"2"},{"1":"2804","2":"2"},{"1":"2808","2":"2"},{"1":"2810","2":"2"},{"1":"2816","2":"2"},{"1":"2828","2":"2"},{"1":"2830","2":"2"},{"1":"2836","2":"2"},{"1":"2840","2":"2"},{"1":"2851","2":"2"},{"1":"2852","2":"2"},{"1":"2856","2":"2"},{"1":"2858","2":"2"},{"1":"2866","2":"2"},{"1":"2867","2":"2"},{"1":"2873","2":"2"},{"1":"2888","2":"2"},{"1":"2897","2":"2"},{"1":"2903","2":"2"},{"1":"2911","2":"2"},{"1":"2930","2":"2"},{"1":"2932","2":"2"},{"1":"2935","2":"2"},{"1":"2938","2":"2"},{"1":"2944","2":"2"},{"1":"2946","2":"2"},{"1":"2948","2":"2"},{"1":"2950","2":"2"},{"1":"2967","2":"2"},{"1":"2976","2":"2"},{"1":"2978","2":"2"},{"1":"2985","2":"2"},{"1":"2994","2":"2"},{"1":"2998","2":"2"},{"1":"3007","2":"2"},{"1":"3011","2":"2"},{"1":"3020","2":"2"},{"1":"3036","2":"2"},{"1":"3040","2":"2"},{"1":"3043","2":"2"},{"1":"3047","2":"2"},{"1":"3053","2":"2"},{"1":"3062","2":"2"},{"1":"3063","2":"2"},{"1":"3064","2":"2"},{"1":"3068","2":"2"},{"1":"3073","2":"2"},{"1":"3081","2":"2"},{"1":"3091","2":"2"},{"1":"3092","2":"2"},{"1":"3093","2":"2"},{"1":"3102","2":"2"},{"1":"3106","2":"2"},{"1":"3112","2":"2"},{"1":"3117","2":"2"},{"1":"3125","2":"2"},{"1":"3129","2":"2"},{"1":"3131","2":"2"},{"1":"3132","2":"2"},{"1":"3136","2":"2"},{"1":"3142","2":"2"},{"1":"3143","2":"2"},{"1":"3153","2":"2"},{"1":"3165","2":"2"},{"1":"3171","2":"2"},{"1":"3174","2":"2"},{"1":"3175","2":"2"},{"1":"3178","2":"2"},{"1":"3180","2":"2"},{"1":"3182","2":"2"},{"1":"3185","2":"2"},{"1":"3190","2":"2"},{"1":"3193","2":"2"},{"1":"3198","2":"2"},{"1":"3201","2":"2"},{"1":"3206","2":"2"},{"1":"3226","2":"2"},{"1":"3230","2":"2"},{"1":"3231","2":"2"},{"1":"3237","2":"2"},{"1":"3239","2":"2"},{"1":"3248","2":"2"},{"1":"3258","2":"2"},{"1":"3267","2":"2"},{"1":"3276","2":"2"},{"1":"3277","2":"2"},{"1":"3295","2":"2"},{"1":"3296","2":"2"},{"1":"3297","2":"2"},{"1":"3298","2":"2"},{"1":"3301","2":"2"},{"1":"3305","2":"2"},{"1":"3310","2":"2"},{"1":"3320","2":"2"},{"1":"3323","2":"2"},{"1":"3324","2":"2"},{"1":"3326","2":"2"},{"1":"3332","2":"2"},{"1":"3341","2":"2"},{"1":"3344","2":"2"},{"1":"3348","2":"2"},{"1":"3364","2":"2"},{"1":"3372","2":"2"},{"1":"3379","2":"2"},{"1":"3382","2":"2"},{"1":"3383","2":"2"},{"1":"3386","2":"2"},{"1":"3388","2":"2"},{"1":"3393","2":"2"},{"1":"3407","2":"2"},{"1":"3414","2":"2"},{"1":"3415","2":"2"},{"1":"3417","2":"2"},{"1":"3434","2":"2"},{"1":"3439","2":"2"},{"1":"3447","2":"2"},{"1":"3450","2":"2"},{"1":"3451","2":"2"},{"1":"3453","2":"2"},{"1":"3457","2":"2"},{"1":"3465","2":"2"},{"1":"3471","2":"2"},{"1":"3474","2":"2"},{"1":"3485","2":"2"},{"1":"3486","2":"2"},{"1":"3492","2":"2"},{"1":"3505","2":"2"},{"1":"3510","2":"2"},{"1":"3511","2":"2"},{"1":"3516","2":"2"},{"1":"3519","2":"2"},{"1":"3520","2":"2"},{"1":"3527","2":"2"},{"1":"3539","2":"2"},{"1":"3541","2":"2"},{"1":"3544","2":"2"},{"1":"3549","2":"2"},{"1":"3552","2":"2"},{"1":"3558","2":"2"},{"1":"3572","2":"2"},{"1":"3576","2":"2"},{"1":"3583","2":"2"},{"1":"3584","2":"2"},{"1":"3598","2":"2"},{"1":"3610","2":"2"},{"1":"3624","2":"2"},{"1":"3630","2":"2"},{"1":"3634","2":"2"},{"1":"3657","2":"2"},{"1":"3666","2":"2"},{"1":"3676","2":"2"},{"1":"3694","2":"2"},{"1":"3701","2":"2"},{"1":"3713","2":"2"},{"1":"3717","2":"2"},{"1":"3724","2":"2"},{"1":"3732","2":"2"},{"1":"3734","2":"2"},{"1":"3743","2":"2"},{"1":"3752","2":"2"},{"1":"3761","2":"2"},{"1":"3797","2":"2"},{"1":"3802","2":"2"},{"1":"3811","2":"2"},{"1":"3815","2":"2"},{"1":"3825","2":"2"},{"1":"3829","2":"2"},{"1":"3831","2":"2"},{"1":"3841","2":"2"},{"1":"3856","2":"2"},{"1":"3862","2":"2"},{"1":"3877","2":"2"},{"1":"3888","2":"2"},{"1":"3890","2":"2"},{"1":"3893","2":"2"},{"1":"3903","2":"2"},{"1":"3908","2":"2"},{"1":"3911","2":"2"},{"1":"3913","2":"2"},{"1":"3917","2":"2"},{"1":"3918","2":"2"},{"1":"3922","2":"2"},{"1":"3923","2":"2"},{"1":"3937","2":"2"},{"1":"3943","2":"2"},{"1":"3953","2":"2"},{"1":"3966","2":"2"},{"1":"3975","2":"2"},{"1":"4024","2":"2"},{"1":"4037","2":"2"},{"1":"4051","2":"2"},{"1":"4063","2":"2"},{"1":"4075","2":"2"},{"1":"4081","2":"2"},{"1":"4083","2":"2"},{"1":"4084","2":"2"},{"1":"4092","2":"2"},{"1":"4097","2":"2"},{"1":"4102","2":"2"},{"1":"4103","2":"2"},{"1":"4108","2":"2"},{"1":"4127","2":"2"},{"1":"4134","2":"2"},{"1":"4136","2":"2"},{"1":"4139","2":"2"},{"1":"4140","2":"2"},{"1":"4141","2":"2"},{"1":"4151","2":"2"},{"1":"4165","2":"2"},{"1":"4166","2":"2"},{"1":"4168","2":"2"},{"1":"4176","2":"2"},{"1":"4178","2":"2"},{"1":"4181","2":"2"},{"1":"4183","2":"2"},{"1":"4191","2":"2"},{"1":"4193","2":"2"},{"1":"4194","2":"2"},{"1":"4197","2":"2"},{"1":"4201","2":"2"},{"1":"4214","2":"2"},{"1":"4217","2":"2"},{"1":"4226","2":"2"},{"1":"4231","2":"2"},{"1":"4246","2":"2"},{"1":"4252","2":"2"},{"1":"4262","2":"2"},{"1":"4264","2":"2"},{"1":"4270","2":"2"},{"1":"4271","2":"2"},{"1":"4272","2":"2"},{"1":"4278","2":"2"},{"1":"4280","2":"2"},{"1":"4281","2":"2"},{"1":"4307","2":"2"},{"1":"4334","2":"2"},{"1":"4342","2":"2"},{"1":"4347","2":"2"},{"1":"4349","2":"2"},{"1":"4374","2":"2"},{"1":"4375","2":"2"},{"1":"4376","2":"2"},{"1":"4383","2":"2"},{"1":"4385","2":"2"},{"1":"4386","2":"2"},{"1":"4388","2":"2"},{"1":"4433","2":"2"},{"1":"4450","2":"2"},{"1":"4458","2":"2"},{"1":"4465","2":"2"},{"1":"4478","2":"2"},{"1":"4502","2":"2"},{"1":"4504","2":"2"},{"1":"1294","2":"1"},{"1":"1328","2":"1"},{"1":"1334","2":"1"},{"1":"1347","2":"1"},{"1":"1350","2":"1"},{"1":"1362","2":"1"},{"1":"1371","2":"1"},{"1":"1386","2":"1"},{"1":"1389","2":"1"},{"1":"1393","2":"1"},{"1":"1398","2":"1"},{"1":"1400","2":"1"},{"1":"1409","2":"1"},{"1":"1428","2":"1"},{"1":"1494","2":"1"},{"1":"1500","2":"1"},{"1":"1560","2":"1"},{"1":"1561","2":"1"},{"1":"1590","2":"1"},{"1":"1678","2":"1"},{"1":"1679","2":"1"},{"1":"1684","2":"1"},{"1":"1721","2":"1"},{"1":"1722","2":"1"},{"1":"1723","2":"1"},{"1":"1773","2":"1"},{"1":"1778","2":"1"},{"1":"1781","2":"1"},{"1":"1790","2":"1"},{"1":"1837","2":"1"},{"1":"1840","2":"1"},{"1":"1845","2":"1"},{"1":"1888","2":"1"},{"1":"1900","2":"1"},{"1":"1977","2":"1"},{"1":"1981","2":"1"},{"1":"2000","2":"1"},{"1":"2031","2":"1"},{"1":"2038","2":"1"},{"1":"2044","2":"1"},{"1":"2078","2":"1"},{"1":"2085","2":"1"},{"1":"2089","2":"1"},{"1":"2094","2":"1"},{"1":"2100","2":"1"},{"1":"2178","2":"1"},{"1":"2180","2":"1"},{"1":"2181","2":"1"},{"1":"2227","2":"1"},{"1":"2228","2":"1"},{"1":"2231","2":"1"},{"1":"2328","2":"1"},{"1":"2330","2":"1"},{"1":"2361","2":"1"},{"1":"2362","2":"1"},{"1":"2365","2":"1"},{"1":"2390","2":"1"},{"1":"2398","2":"1"},{"1":"2401","2":"1"},{"1":"2421","2":"1"},{"1":"2433","2":"1"},{"1":"2438","2":"1"},{"1":"2442","2":"1"},{"1":"2448","2":"1"},{"1":"2458","2":"1"},{"1":"2461","2":"1"},{"1":"2465","2":"1"},{"1":"2473","2":"1"},{"1":"2478","2":"1"},{"1":"2498","2":"1"},{"1":"2508","2":"1"},{"1":"2512","2":"1"},{"1":"2519","2":"1"},{"1":"2523","2":"1"},{"1":"2528","2":"1"},{"1":"2529","2":"1"},{"1":"2533","2":"1"},{"1":"2544","2":"1"},{"1":"2545","2":"1"},{"1":"2553","2":"1"},{"1":"2559","2":"1"},{"1":"2569","2":"1"},{"1":"2572","2":"1"},{"1":"2575","2":"1"},{"1":"2576","2":"1"},{"1":"2599","2":"1"},{"1":"2627","2":"1"},{"1":"2633","2":"1"},{"1":"2641","2":"1"},{"1":"2647","2":"1"},{"1":"2651","2":"1"},{"1":"2672","2":"1"},{"1":"2677","2":"1"},{"1":"2678","2":"1"},{"1":"2681","2":"1"},{"1":"2707","2":"1"},{"1":"2720","2":"1"},{"1":"2721","2":"1"},{"1":"2725","2":"1"},{"1":"2726","2":"1"},{"1":"2740","2":"1"},{"1":"2741","2":"1"},{"1":"2758","2":"1"},{"1":"2759","2":"1"},{"1":"2760","2":"1"},{"1":"2764","2":"1"},{"1":"2766","2":"1"},{"1":"2784","2":"1"},{"1":"2786","2":"1"},{"1":"2793","2":"1"},{"1":"2794","2":"1"},{"1":"2795","2":"1"},{"1":"2798","2":"1"},{"1":"2799","2":"1"},{"1":"2803","2":"1"},{"1":"2807","2":"1"},{"1":"2811","2":"1"},{"1":"2813","2":"1"},{"1":"2814","2":"1"},{"1":"2818","2":"1"},{"1":"2823","2":"1"},{"1":"2829","2":"1"},{"1":"2833","2":"1"},{"1":"2845","2":"1"},{"1":"2846","2":"1"},{"1":"2854","2":"1"},{"1":"2860","2":"1"},{"1":"2864","2":"1"},{"1":"2870","2":"1"},{"1":"2874","2":"1"},{"1":"2887","2":"1"},{"1":"2889","2":"1"},{"1":"2891","2":"1"},{"1":"2892","2":"1"},{"1":"2894","2":"1"},{"1":"2901","2":"1"},{"1":"2902","2":"1"},{"1":"2909","2":"1"},{"1":"2910","2":"1"},{"1":"2914","2":"1"},{"1":"2920","2":"1"},{"1":"2924","2":"1"},{"1":"2934","2":"1"},{"1":"2940","2":"1"},{"1":"2956","2":"1"},{"1":"2966","2":"1"},{"1":"2981","2":"1"},{"1":"2988","2":"1"},{"1":"2989","2":"1"},{"1":"2990","2":"1"},{"1":"2991","2":"1"},{"1":"2995","2":"1"},{"1":"2996","2":"1"},{"1":"3006","2":"1"},{"1":"3008","2":"1"},{"1":"3017","2":"1"},{"1":"3019","2":"1"},{"1":"3027","2":"1"},{"1":"3041","2":"1"},{"1":"3042","2":"1"},{"1":"3046","2":"1"},{"1":"3049","2":"1"},{"1":"3058","2":"1"},{"1":"3066","2":"1"},{"1":"3083","2":"1"},{"1":"3096","2":"1"},{"1":"3121","2":"1"},{"1":"3124","2":"1"},{"1":"3139","2":"1"},{"1":"3157","2":"1"},{"1":"3160","2":"1"},{"1":"3177","2":"1"},{"1":"3181","2":"1"},{"1":"3186","2":"1"},{"1":"3189","2":"1"},{"1":"3191","2":"1"},{"1":"3214","2":"1"},{"1":"3229","2":"1"},{"1":"3232","2":"1"},{"1":"3233","2":"1"},{"1":"3249","2":"1"},{"1":"3265","2":"1"},{"1":"3279","2":"1"},{"1":"3281","2":"1"},{"1":"3285","2":"1"},{"1":"3287","2":"1"},{"1":"3294","2":"1"},{"1":"3299","2":"1"},{"1":"3311","2":"1"},{"1":"3317","2":"1"},{"1":"3322","2":"1"},{"1":"3328","2":"1"},{"1":"3335","2":"1"},{"1":"3342","2":"1"},{"1":"3354","2":"1"},{"1":"3384","2":"1"},{"1":"3391","2":"1"},{"1":"3399","2":"1"},{"1":"3422","2":"1"},{"1":"3429","2":"1"},{"1":"3431","2":"1"},{"1":"3433","2":"1"},{"1":"3440","2":"1"},{"1":"3454","2":"1"},{"1":"3456","2":"1"},{"1":"3466","2":"1"},{"1":"3480","2":"1"},{"1":"3493","2":"1"},{"1":"3503","2":"1"},{"1":"3507","2":"1"},{"1":"3508","2":"1"},{"1":"3513","2":"1"},{"1":"3515","2":"1"},{"1":"3534","2":"1"},{"1":"3535","2":"1"},{"1":"3537","2":"1"},{"1":"3538","2":"1"},{"1":"3546","2":"1"},{"1":"3560","2":"1"},{"1":"3579","2":"1"},{"1":"3588","2":"1"},{"1":"3606","2":"1"},{"1":"3618","2":"1"},{"1":"3627","2":"1"},{"1":"3632","2":"1"},{"1":"3638","2":"1"},{"1":"3651","2":"1"},{"1":"3664","2":"1"},{"1":"3665","2":"1"},{"1":"3670","2":"1"},{"1":"3677","2":"1"},{"1":"3688","2":"1"},{"1":"3723","2":"1"},{"1":"3730","2":"1"},{"1":"3735","2":"1"},{"1":"3744","2":"1"},{"1":"3789","2":"1"},{"1":"3795","2":"1"},{"1":"3832","2":"1"},{"1":"3876","2":"1"},{"1":"3883","2":"1"},{"1":"3884","2":"1"},{"1":"3895","2":"1"},{"1":"3898","2":"1"},{"1":"3907","2":"1"},{"1":"3919","2":"1"},{"1":"3935","2":"1"},{"1":"3938","2":"1"},{"1":"3940","2":"1"},{"1":"3942","2":"1"},{"1":"3954","2":"1"},{"1":"3973","2":"1"},{"1":"3977","2":"1"},{"1":"3980","2":"1"},{"1":"3983","2":"1"},{"1":"3985","2":"1"},{"1":"4004","2":"1"},{"1":"4011","2":"1"},{"1":"4070","2":"1"},{"1":"4082","2":"1"},{"1":"4090","2":"1"},{"1":"4126","2":"1"},{"1":"4137","2":"1"},{"1":"4159","2":"1"},{"1":"4174","2":"1"},{"1":"4203","2":"1"},{"1":"4207","2":"1"},{"1":"4230","2":"1"},{"1":"4282","2":"1"},{"1":"4291","2":"1"},{"1":"4299","2":"1"},{"1":"4302","2":"1"},{"1":"4304","2":"1"},{"1":"4324","2":"1"},{"1":"4340","2":"1"},{"1":"4348","2":"1"},{"1":"4352","2":"1"},{"1":"4358","2":"1"},{"1":"4359","2":"1"},{"1":"4362","2":"1"},{"1":"4372","2":"1"},{"1":"4382","2":"1"},{"1":"4414","2":"1"},{"1":"4444","2":"1"},{"1":"4468","2":"1"},{"1":"4477","2":"1"},{"1":"4482","2":"1"},{"1":"4486","2":"1"},{"1":"4503","2":"1"}],"options":{"columns":{"min":{},"max":[12]},"rows":{"min":[5],"max":[5]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="cleaning-choices" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="cleaning-choices"><span class="header-section-number">4</span> Cleaning choices</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Choice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Keep February 22, 2021 to December 6, 2026</td>
+<td>The weeks where all three datasets have records</td>
+</tr>
+<tr class="even">
+<td>Patrol = officer-initiated security checks</td>
+<td>The closest measure of officers being present; traffic and parking stops are enforcement</td>
+</tr>
+<tr class="odd">
+<td>Crime = theft, burglary, robbery and assault cases</td>
+<td>Crimes the public reports; types officers find on patrol would rise with patrol</td>
+</tr>
+<tr class="even">
+<td>Exclude police headquarters</td>
+<td>Activity and reports logged at the station are not neighborhood patrol or crime</td>
+</tr>
+<tr class="odd">
+<td>One row per case and per use of force incident</td>
+<td>The raw files repeat a case for each charge and an incident for each officer</td>
+</tr>
+<tr class="even">
+<td>Standardize block addresses</td>
+<td>The same block is written in more than one way</td>
+</tr>
+<tr class="odd">
+<td>Group dates into weeks starting Monday</td>
+<td>Weeks smooth out daily noise and give a shared time key</td>
+</tr>
+<tr class="even">
+<td>Drop rows with no date or no address</td>
+<td>Each event needs a week and a block to be counted</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-the-variables-are-defined" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="how-the-variables-are-defined"><span class="header-section-number">5</span> How the variables are defined</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>date</code></td>
+<td>Calls: <code>CreateDatetime</code>, converted to Pacific time. Cases: <code>Occurred Datetime</code>. Use of force: <code>OccurredDate</code>.</td>
+</tr>
+<tr class="even">
+<td><code>week</code></td>
+<td>The week each date falls in, starting on Monday.</td>
+</tr>
+<tr class="odd">
+<td><code>block</code></td>
+<td><code>Block Address</code> in capitals, with “, Berkeley” and extra spaces removed.</td>
+</tr>
+<tr class="even">
+<td>Patrol</td>
+<td>Calls whose <code>Source</code> is “Officer Initiated” or “On View” and whose <code>Call Type</code> starts with “CFS SEC” (security checks).</td>
+</tr>
+<tr class="odd">
+<td>Crime</td>
+<td>Cases whose <code>Incident Type</code> is one of: Theft Misdemeanor (Under $950), Theft Felony (over $950), Theft from Auto, Theft from Person, Vehicle Stolen, Burglary Auto, Burglary Residential, Burglary Commercial, Robbery, Assault/Battery Misdemeanor, Assault/Battery Felony. One row per <code>Case Number</code>.</td>
+</tr>
+<tr class="even">
+<td>Use of force</td>
+<td>One row per <code>Incident Number</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="functions"><span class="header-section-number">6</span> Functions</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../scripts/r/clean.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="clean" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="clean"><span class="header-section-number">7</span> Clean</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>calls <span class="ot">&lt;-</span> <span class="fu">clean_calls</span>(calls_raw)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>cases <span class="ot">&lt;-</span> <span class="fu">clean_cases</span>(cases_raw)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>force <span class="ot">&lt;-</span> <span class="fu">clean_force</span>(useofforce_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">calls =</span> <span class="fu">nrow</span>(calls), <span class="at">cases =</span> <span class="fu">nrow</span>(cases), <span class="at">force =</span> <span class="fu">nrow</span>(force))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>calls cases force 
+28828 38863  1978 </code></pre>
+</div>
+</div>
+</section>
+<section id="save" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="save"><span class="header-section-number">8</span> Save</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(calls, <span class="st">"../output/data/calls_clean.rds"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(cases, <span class="st">"../output/data/cases_clean.rds"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(force, <span class="st">"../output/data/force_clean.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="session-info" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="session-info"><span class="header-section-number">9</span> Session Info</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show session info
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>R.version.string</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "R version 4.5.3 (2026-03-11)"</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>info <span class="ot">&lt;-</span> <span class="fu">sessionInfo</span>()</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(info<span class="sc">$</span>otherPkgs, <span class="cf">function</span>(pkg) pkg<span class="sc">$</span>Version)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>lubridate   forcats   stringr     dplyr     purrr     readr     tidyr    tibble 
+  "1.9.5"   "1.0.1"   "1.6.0"   "1.2.1"   "1.2.2"   "2.2.0"   "1.3.2"   "3.3.1" 
+  ggplot2 tidyverse 
+  "4.0.5"   "2.0.0" </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
