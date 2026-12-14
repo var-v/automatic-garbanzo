@@ -10,3 +10,16 @@ format:
           th { text-transform: none !important; }
         </style>
 ---
+
+This project taught me about diminishing returns and trade-offs. You usually can't have good, careful work done quickly. Unless you have years of experience, it's very difficult. There is also a point where using too much AI reduces the quality of the work. In this case, and in statistics in general, this is important to be aware of. Statistical analyses are extremely sensitive to inputs and methodology.
+
+Here, I accidentally broke my analysis' validity by using too much AI. There is a saying in statistics about "garbage in, garbage out." By pre-committing to hypothesis tests, and inferential stats, and making small, unnoticed (at first) mistakes along the way, I messed up the possibility of having a valid test. I walked into the type of situation that produces p-hacking: just accepting the methodology problem and trying to redo the steps after running a hypothesis test. Instead of p-hacking, I stopped, looked more at the code and results, and then told the AI assistant to go learn about statistics. It found an introductory textbook, realized that inferential stats would not be possible given the errors, and suggested putting disclaimers about how the data should only be considered for exploratory purposes (i.e. descriptive stats).
+
+The point of learning statistics is:
+
+1. to be aware that the process of generating an analysis is susceptible to bias, error, and many other things that can render it useless (or worse, misleading)
+2. that "susceptible to bias and error" is an understatement
+3. actually good methodology is what the subject is about
+4. it goes back to basic stats: sources of bias like sampling and measurement
+
+

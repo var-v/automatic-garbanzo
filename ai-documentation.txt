@@ -271,3 +271,7 @@ Answer: Deleted scripts/python; removed pandas, matplotlib, seaborn and openpyxl
 --Claude Opus 5.5--
 Prompt: Fix the scripts part of the README structure tree.
 Answer: Made r/ the only folder under scripts/, listed the analyze.R functions, and put the scripts in run order.
+
+--Claude Opus 5.5--
+Prompt: Format the about page.
+Answer: Turned the numbered points into a Markdown list without changing the wording, and noted that the decision against further tests was the author's, not the AI's.
