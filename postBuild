@@ -1,0 +1,6 @@
+#!/bin/bash
+# Binder setup: runs once after the environment is built.
+set -e
+
+# Unzip the raw data into data/raw/ (never overwrites existing files)
+make data

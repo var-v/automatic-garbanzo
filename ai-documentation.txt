@@ -419,3 +419,15 @@ Answer: The site builds and works: every page rendered, the figures show, the jo
 --Claude Opus 5.5--
 Prompt: Make the index cover all the pages in navbar order.
 Answer: index.qmd now summarizes each page in navbar order: questions, preregistration, the four Functions notebooks, Stage 1, Stage 2, answers, About and AI log. The author's original sentences are kept; the Binder badge is added at the top; variable definitions stay on the Clean page.
+
+--Claude Opus 5.5--
+Prompt: Compare the README with the project; match the question wording; the AI log page is ai-documentation.qmd with a hyphen.
+Answer: Removed test_functions.qmd from the README tree, added () to clean_force, and changed the AI log page name to ai-documentation.qmd. index.qmd now uses the preregistration wording for Question 2, matching the README.
+
+--Claude Opus 5.5--
+Prompt: Write postBuild (it was empty) and the Binder notebook.
+Answer: postBuild runs make data to unzip the data. run_all.ipynb (R kernel) moves to the project folder, runs make all and prints the output and exit status, lists the outputs and shows one figure. Not yet tested; to be run once in JupyterLab before pushing.
+
+--Claude Opus 5.5--
+Prompt: How does Binder use these files? What are #!/bin/bash and the @ in ls -l?
+Answer: Binder copies the repo, installs environment.yml, runs postBuild once, then opens JupyterLab; nothing done there changes the repo. #!/bin/bash says which program runs the script; set -e stops at the first error. The @ marks macOS extended attributes, which git does not save.
