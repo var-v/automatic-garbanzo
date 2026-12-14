@@ -86,7 +86,6 @@ sum(panel$patrol) == nrow(calls)
 sum(panel$crime) == nrow(cases)
 ```
 
-
 ## Add lagged patrol
 ```{r}
 panel <- add_patrol_lags(panel)

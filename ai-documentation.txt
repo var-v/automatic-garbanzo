@@ -185,3 +185,27 @@ Answer: Yes; order is clean, aggregate, plot, analyze. Wrote plot.qmd with weekl
 --Claude Fable 5.2--
 Prompt: Limit all datasets to where they all have data, in the cleaning step.
 Answer: Shared window from the week of Feb 22, 2021 (when use of force records begin) to Dec 6, 2026 (last full week), applied in clean.qmd along with excluding headquarters from cases; removed the partial-week step from aggregate.qmd.
+
+--Claude Fable 5.2--
+Prompt: Make the weekly plots scatterplots, and put only the block plot on a log scale.
+Answer: Weekly figures as points with a smooth trend line; block patrol vs. crime plot on a log scale with +1 so zero blocks still show.
+
+--Claude Fable 5.2--
+Prompt: Add a simple histogram or boxplot, and handle the extreme distribution of cases per block.
+Answer: Crime-by-year boxplot and a log-scale histogram of cases per block; keep extreme blocks (2100 Shattuck Ave is the busiest), describe with medians and summaries, and check the model without the ten busiest blocks.
+
+--Claude Fable 5.2--
+Prompt: Update each notebook to match the plan, explain the cleaning and modeling choices inside them, and deliver them in order.
+Answer: Delivered clean.qmd (shared window, headquarters excluded, cleaning choices table), aggregate.qmd (partial-week step removed), plot.qmd (distribution plots, summaries, busiest blocks) and analyze.qmd (modeling choices table, p-values, placebo, without-top-blocks check, yearly effects next to yearly totals).
+
+--Claude Opus 5.5--
+Prompt: I want a linear model, not Poisson.
+Answer: Updated analyze.qmd to use feols (linear regression with block and week fixed effects, clustered by block); estimates read as the change in crimes per extra security check, and the percent-change column was removed.
+
+--Claude Opus 5.5--
+Prompt: Review the notebooks and give me the updated files.
+Answer: Confirmed the four notebooks fit together (run order, shared date window, headquarters excluded, linear model); added a missing row to the cleaning choices table in clean.qmd for dropping rows with no date or address; delivered all four files.
+
+--Claude Opus 5.5--
+Prompt: What do I do about the outputs?
+Answer: Commit figures and model_results.rds (small, used by the report); ignore the other .rds files in output/data/ (rebuilt by the notebooks) with a .gitignore exception for model_results.rds.

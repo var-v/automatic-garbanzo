@@ -102,6 +102,19 @@ data.frame(
 count(useofforce_raw, `Incident Number`, sort = TRUE)
 ```
 
+## Cleaning choices
+
+| Choice | Why |
+|---|---|
+| Keep February 22, 2021 to December 6, 2026 | The weeks where all three datasets have records |
+| Patrol = officer-initiated security checks | The closest measure of officers being present; traffic and parking stops are enforcement |
+| Crime = theft, burglary, robbery and assault cases | Crimes the public reports; types officers find on patrol would rise with patrol |
+| Exclude police headquarters | Activity and reports logged at the station are not neighborhood patrol or crime |
+| One row per case and per use of force incident | The raw files repeat a case for each charge and an incident for each officer |
+| Standardize block addresses | The same block is written in more than one way |
+| Group dates into weeks starting Monday | Weeks smooth out daily noise and give a shared time key |
+| Drop rows with no date or no address | Each event needs a week and a block to be counted |
+
 ## Functions
 ```{r}
 # The weeks where all three datasets have records

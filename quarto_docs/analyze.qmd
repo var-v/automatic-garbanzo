@@ -31,55 +31,56 @@ panel <- mutate(panel, year = year(week))
 head(panel, n = 5)
 ```
 
-## Inspect
-```{r}
-data.frame(
-  rows            = nrow(panel),
-  mean_patrol     = mean(panel$patrol),
-  mean_crime      = mean(panel$crime),
-  share_no_crime  = mean(panel$crime == 0)
-)
-```
+## Modeling choices
+
+| Choice | Why |
+|---|---|
+| Linear model | The estimate reads directly as the change in crimes per extra security check |
+| Last week's patrol | The cause has to come before the effect |
+| Block effects | Compare each block with itself |
+| Week effects | Remove citywide ups and downs |
+| Clustered by block | Weeks on the same block are related |
+| Placebo test | Checks whether patrol is following crime |
+| By year | Shows how the effect changes over time |
 
 ## Functions
 ```{r}
 # Purpose: estimate how last week's patrol relates to this week's crime.
 # Input: the block-week panel. Output: a fitted fixest model.
 fit_main <- function(panel) {
-  fepois(crime ~ patrol_lag1 | block + week, data = panel, cluster = ~block)
+  feols(crime ~ patrol_lag1 | block + week, data = panel, cluster = ~block)
 }
 
 # Purpose: placebo test, using next week's patrol in place of last week's.
 # Input: the block-week panel. Output: a fitted fixest model.
 fit_placebo <- function(panel) {
-  fepois(crime ~ patrol_lead1 | block + week, data = panel, cluster = ~block)
+  feols(crime ~ patrol_lead1 | block + week, data = panel, cluster = ~block)
 }
 
 # Purpose: estimate the patrol effect separately for each year.
 # Input: the block-week panel with a year column. Output: a fitted fixest model.
 fit_by_year <- function(panel) {
-  fepois(crime ~ i(year, patrol_lag1) | block + week, data = panel, cluster = ~block)
+  feols(crime ~ i(year, patrol_lag1) | block + week, data = panel, cluster = ~block)
 }
 
 # Purpose: put a model's estimates in a table.
 # Input: a fitted fixest model.
-# Output: a data frame of term, estimate, low, high (95% interval) and percent_change.
+# Output: a data frame of term, estimate, low and high (95% interval).
 summarize_model <- function(model) {
   estimates <- coef(model)
   intervals <- confint(model)
   data.frame(
-    term           = names(estimates),
-    estimate       = estimates,
-    low            = intervals[, 1],
-    high           = intervals[, 2],
-    percent_change = 100 * (exp(estimates) - 1),
-    row.names      = NULL
+    term      = names(estimates),
+    estimate  = estimates,
+    low       = intervals[, 1],
+    high      = intervals[, 2],
+    row.names = NULL
   )
 }
 ```
 
 ## Question 1: is there a deterrence effect?
-Crime this week is modeled on patrol last week. Block effects compare each block with itself, and week effects remove citywide ups and downs.
+The estimate is the change in crimes on a block this week for one more security check there last week. Negative means more patrol goes with less crime.
 
 ```{r}
 main <- fit_main(panel)
@@ -87,13 +88,33 @@ main_results <- summarize_model(main)
 main_results
 ```
 
-## Placebo test
-Next week's patrol cannot cause this week's crime. An estimate near zero supports the main result. An estimate far from zero means patrol is following crime.
+The hypothesis test, with the p-value in the last column:
 
+```{r}
+coeftable(main)
+```
+
+## Placebo test
 ```{r}
 placebo <- fit_placebo(panel)
 placebo_results <- summarize_model(placebo)
 placebo_results
+```
+
+## Without the ten busiest blocks
+This checks whether a few very busy blocks drive the result.
+
+```{r}
+top_blocks <- panel |>
+  group_by(block) |>
+  summarize(crime = sum(crime)) |>
+  arrange(desc(crime)) |>
+  head(n = 10) |>
+  pull(block)
+
+without_top <- fit_main(filter(panel, !block %in% top_blocks))
+without_top_results <- summarize_model(without_top)
+without_top_results
 ```
 
 ## Question 2: does the effect change over time?
@@ -103,9 +124,25 @@ by_year_results <- summarize_model(by_year)
 by_year_results
 ```
 
+Each year's effect next to that year's patrol and crime totals:
+
+```{r}
+yearly_totals <- panel |>
+  group_by(year) |>
+  summarize(patrol = sum(patrol),
+            crime  = sum(crime))
+
+yearly <- by_year_results |>
+  mutate(year = parse_number(term)) |>
+  left_join(yearly_totals, by = "year") |>
+  select(year, patrol, crime, estimate, low, high)
+yearly
+```
+
 ## Save
 ```{r}
-results <- list(main = main_results, placebo = placebo_results, by_year = by_year_results)
+results <- list(main = main_results, placebo = placebo_results,
+                without_top = without_top_results, yearly = yearly)
 saveRDS(results, "../output/data/model_results.rds")
 ```
 

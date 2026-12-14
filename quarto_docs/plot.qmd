@@ -31,14 +31,15 @@ head(panel, n = 5)
 
 ## Functions
 ```{r}
-# Purpose: draw a weekly count as a line over time.
+# Purpose: draw a weekly count as points with a smooth trend.
 # Input: weekly, a data frame with columns week and n; y_label, a character label.
 # Output: a ggplot object.
 plot_weekly <- function(weekly, y_label) {
   ggplot(weekly, aes(x = week, y = n)) +
-    geom_line() +
+    geom_point(alpha = 0.4, size = 1.5) +
+    geom_smooth(method = "loess", span = 0.2, se = FALSE, color = "steelblue", linewidth = 1) +
     labs(x = NULL, y = y_label) +
-    theme_minimal()
+    theme_minimal(base_size = 13)
 }
 ```
 
@@ -50,6 +51,11 @@ weekly <- panel |>
             crime  = sum(crime),
             force  = first(force_citywide))
 head(weekly, n = 5)
+```
+
+```{r}
+summary(weekly$patrol)
+summary(weekly$crime)
 ```
 
 ## Patrol over time
@@ -70,6 +76,15 @@ fig_force <- plot_weekly(select(weekly, week, n = force), "Use of force incident
 fig_force
 ```
 
+## Crime by year
+```{r}
+fig_crime_year <- ggplot(weekly, aes(x = factor(year(week)), y = crime)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Cases per week") +
+  theme_minimal(base_size = 13)
+fig_crime_year
+```
+
 ## Patrol and crime by block
 Each point is one block, with its totals over the whole period.
 
@@ -82,7 +97,7 @@ by_block <- panel |>
 fig_blocks <- ggplot(by_block, aes(x = patrol, y = crime)) +
   geom_point(alpha = 0.3) +
   labs(x = "Total security checks", y = "Total public-reported cases") +
-  theme_minimal()
+  theme_minimal(base_size = 13)
 fig_blocks
 ```
 
@@ -90,12 +105,36 @@ fig_blocks
 cor(by_block$patrol, by_block$crime)
 ```
 
+## Crime per block
+Most blocks have few cases and a few have hundreds, so this uses a log scale. One is added so blocks with zero still appear.
+
+```{r}
+summary(by_block$crime)
+```
+
+```{r}
+fig_crime_block <- ggplot(by_block, aes(x = crime + 1)) +
+  geom_histogram(bins = 30) +
+  scale_x_log10() +
+  labs(x = "Cases per block (+1, log scale)", y = "Number of blocks") +
+  theme_minimal(base_size = 13)
+fig_crime_block
+```
+
+The ten busiest blocks:
+
+```{r}
+arrange(by_block, desc(crime)) |> head(n = 10)
+```
+
 ## Save
 ```{r}
 ggsave("../output/figures/fig01_patrol_weekly.png", fig_patrol, width = 8, height = 4)
-ggsave("../output/figures/fig02_crime_weekly.png",  fig_crime,  width = 8, height = 4)
-ggsave("../output/figures/fig03_force_weekly.png",  fig_force,  width = 8, height = 4)
-ggsave("../output/figures/fig04_patrol_crime_by_block.png", fig_blocks, width = 6, height = 5)
+ggsave("../output/figures/fig02_crime_weekly.png", fig_crime, width = 8, height = 4)
+ggsave("../output/figures/fig03_force_weekly.png", fig_force, width = 8, height = 4)
+ggsave("../output/figures/fig04_crime_by_year.png", fig_crime_year, width = 8, height = 4)
+ggsave("../output/figures/fig05_patrol_crime_by_block.png", fig_blocks, width = 6, height = 5)
+ggsave("../output/figures/fig06_crime_per_block.png", fig_crime_block, width = 6, height = 4)
 ```
 
 ## Session Info
