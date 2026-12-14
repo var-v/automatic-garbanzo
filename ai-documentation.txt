@@ -261,3 +261,7 @@ Answer: Targets all, data (unzip without overwriting, make raw CSVs read-only), 
 --Claude Opus 5.5--
 Prompt: Update the README.
 Answer: Fixed the function names, notebook order and workflow line, and removed make publish.
+
+--Claude Opus 5.5--
+Prompt: Remove the unused Python files and packages, and recover the deleted jupyter_nb_docs folder.
+Answer: Deleted scripts/python; removed pandas, matplotlib, seaborn and openpyxl from environment.yml and updated with conda env update --prune, keeping Python for Jupyter and Binder; restored the folder with git restore.
