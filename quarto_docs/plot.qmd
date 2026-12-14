@@ -1,0 +1,21 @@
+---
+title: "Plot"
+engine: knitr
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: paged
+    embed-resources: false
+execute:
+  warning: false
+  message: false
+---
+
+
+## Session Info
+
+```{r}
+#| label: session-info
+sessionInfo()
+```
