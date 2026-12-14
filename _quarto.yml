@@ -9,6 +9,7 @@ project:
 #     - quarto_docs/plot.qmd
 #     - quarto_docs/test_functions.qmd
 #     - quarto_docs/analysis_stage01.qmd
+#     - quarto_docs/analysis_stage02.qmd
 #     - about.qmd
 #     - preregistration_statement.qmd
 
