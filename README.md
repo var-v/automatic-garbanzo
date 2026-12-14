@@ -1,5 +1,4 @@
-> 🚧 **Work in progress.** Some files and links below are still being set up.
- 
+
 <div align="center">
  
 # 🚨 Project 3: Patrol and the Deterrence Effect 🚨
@@ -26,10 +25,12 @@ The analysis plan is in [`preregistration_statement.txt`](preregistration_statem
  
 ## Analysis
  
-<!-- TODO (author): a few sentences on the analysis conducted and how the project changed. -->
+The original plan did not work out. The project explains how and why that happened.
  
 - **Stage 1** (`quarto_docs/analysis_stage01.qmd`): case study of the first analysis.
 - **Stage 2** (`quarto_docs/analysis_stage02.qmd`): what went wrong.
+
+See website for the explanation. Many items in the repo are listed on there, each with their own pages. 
  
 ## Quick Start
  
