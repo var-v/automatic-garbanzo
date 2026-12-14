@@ -71,9 +71,17 @@ useofforce2 <- useofforce2 |>
 ```
 
 * 
-Here, AI suggested to drop missing rows. That introduces selection bias. Dropping the columns that have missing values is the better choice. That way, we keep all observations, and don't accidentally create graphs or analyses that could be misleading. If we ever want to drop specific rows, there needs to be a structural/theoretical reason why. We would need to record that for each row and hold on to the left-out data.
+In the AI version of the cleaning, it dropped hundreds of rows with missing values, mostly based on one variable. It then used that variable as a foundation for the analysis. 
 
+*
+That introduces selection bias. Dropping the columns that have missing values is the better choice. That way, we keep all observations, and don't accidentally create graphs or analyses that could be misleading. If we ever want to drop specific rows, there needs to be a structural/theoretical reason why. We would need to record that for each row and hold on to the left-out data.
 
 
 *
 This is why we can't use the analysis. It shows that the cleaning step was one major reason why, that the error was of sufficient severity to suggest that the rest of the analysis was invalid too. 
+
+*
+AI then said it didn't even check the join key.
+
+*
+It told me all of this after, towards the end of the project.

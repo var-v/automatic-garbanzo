@@ -303,3 +303,11 @@ Answer: Listed the core topics missing from the skill. The analyst chose 8 of th
 --Claude Opus 5.5--
 Prompt: Read an intro stats textbook (OpenStax, Introductory Statistics 2e) to review the notebooks; later, read it again with the stats skill.
 Answer: Read OpenStax pages without first checking their terms. OpenStax says its books may not be used in generative AI without permission. When the analyst pointed this out, the assistant checked the terms and switched to Lane's public-domain Online Statistics Education. The skill lines taken from OpenStax were rewritten from Lane.
+
+--Claude Opus 5.5--
+Prompt: Did you drop 4,000 rows? In total?
+Answer: No. 4,335 cases rows have no Block Address in the whole raw file. After the window and crime-type filters, the old cleaning silently dropped 209 case rows (62 cases) and 13 call rows (filter() drops NA conditions): 222 in total. No count was reported and no copy was saved.
+
+--Claude Opus 5.5--
+Prompt: You did a graph on block address.
+Answer: Block address was the base of the old analysis: the block-week panel, the block scatterplot and histogram, the ten-busiest table, block fixed effects and clustering. The 62 cases without an address were missing from all of these without notice. Under the analyst's column rule, no block-level analysis would be possible. The address was also an unchecked join key, and complete() assumed zeros for every empty block-week.
