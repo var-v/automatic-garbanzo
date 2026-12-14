@@ -83,3 +83,39 @@ Answer: Updated the README Data section with the ArcGIS Online source (owner: gi
 Prompt: Command to zip the data and commit it.
 Answer: zip the contents of data/raw/ into data/data.zip (excluding .DS_Store), 
 check the size with ls -lh, and commit with "Add zipped BPD datasets".
+
+--Claude Fable 5.2--
+Prompt: How to structure the project like a pro, simple and clean.
+Answer: One pipeline (clean → aggregate → analyze → plot → report), one function script and one notebook per step; the report reads saved outputs and computes nothing.
+
+--Claude Fable 5.2--
+Prompt: What does "patrol follows crime" mean, and can RD or IV fix it?
+Answer: Police patrol where crime already is, so the cause runs both ways; RD/IV need a cutoff or instrument unrelated to crime.
+
+--Gemini--
+Prompt: Searched for Berkeley crime news and police incidents in February–March 2024.
+Answer: Timeline of local events (car break-in sprees, Zellerbach protest, shootings, first 2024 homicide, 2023 crime report release) used to explain the February 2024 patrol jump.
+
+--Claude Fable 5.2--
+Prompt: Can the cutoff be found from the data?
+Answer: Security checks jumped ~70% the week of Feb 26, 2024; I identified the cause as the late-February car break-in sprees, so it is a response to crime and used as an illustration, not a natural experiment.
+
+--Claude Fable 5.2--
+Prompt: Frame the patrol jump economically and translate it to statistics.
+Answer: The department updated its priors on the benefit of patrol; modeled as crime on lagged patrol (β) and patrol on lagged crime (δ), with Poisson fixed effects by block and week, and β estimated by period for question 2.
+
+--Claude Opus 5.5--
+Prompt: Do I need a random seed and a train/test split?
+Answer: set.seed(159) at the top of each notebook; no train/test split, since the goal is estimation, not prediction.
+
+--Claude Fable 5.2--
+Prompt: Set up the Quarto website (_quarto.yml, icons, pages).
+Answer: _quarto.yml with a navbar (Report, Analysis dropdown in pipeline order, About), Binder and GitHub links, Bootstrap icons, toc and code folding.
+
+--Claude Fable 5.2--
+Prompt: Review the whole project, reproducible practices and naming.
+Answer: Removed analysis_stage01.qmd; naming conventions for scripts, functions, saved data and figures; reproducibility checklist (raw data untouched, source and checksum recorded, pinned environment, relative paths, logged cleaning decisions, seed and sessionInfo).
+
+--Claude Fable 5.2--
+Prompt: A simple Makefile.
+Answer: Five targets: all, data, test, publish, clean.
