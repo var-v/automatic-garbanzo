@@ -229,3 +229,15 @@ Answer: Ordered to-do list: finish the four notebooks, move functions to scripts
 --Claude Opus 5.5--
 Prompt: Review Claude Code's to-do list.
 Answer: Order is right; run plot before analyze, drop analysis_stage01.qmd, test_functions.qmd is optional, decide on committing outputs before writing index.qmd, remove the TEMP block from .gitignore.
+
+--Claude Opus 5.5--
+Prompt: Research simple, interpretable methodology (Mastering 'Metrics, an elementary stats textbook) and critique the four notebooks against basic statistics and the preregistration.
+Answer: The analysis did not follow the preregistration; the block-week fixed-effects model could not separate deterrence from police patrolling where crime already is; every notebook had intro-level errors (dropped data, unvalidated measures, partial years, ignored placebo, no conclusion).
+
+--Claude Opus 5.5--
+Prompt: Changed the plan: further tests on this data would be p-hacking.
+Answer: Agreed; the project is restricted to description, with any earlier inferential results labeled exploratory.
+
+--Claude Opus 5.5--
+Prompt: Write up the errors and lessons about using AI for statistics.
+Answer: An error list, a reflective essay and a short case study (case_study.qmd) recording which decisions came from the analyst and which from the AI, based on the AI log.

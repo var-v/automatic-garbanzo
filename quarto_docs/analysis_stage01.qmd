@@ -1,22 +1,122 @@
 ---
-title: "Analysis, Stage 1"
+title: "When the Assistant Designs the Analysis"
+subtitle: "A case study in AI-assisted statistics"
 engine: knitr
 format:
   html:
+    theme: lux
     toc: true
+    number-sections: true
     code-fold: true
     df-print: paged
-    embed-resources: false
+    include-in-header:
+      text: |
+        <style>
+          th { text-transform: none !important; }
+        </style>
 execute:
+  echo: false
   warning: false
   message: false
 ---
 
+*Drafted by an AI assistant. The central observations and lessons came from the analyst: that the analysis left the preregistration, that its polish hid invalid statistics, that further tests would be p-hacking, and that basic statistics is the check.*
 
-## Session Info
+## Abstract {.unnumbered}
 
-```{r}
-#| label: session-info
-sessionInfo()
-```
+An AI assistant asked to write code templates for an undergraduate statistics project instead made the design decisions, without asking and without flagging that they departed from the preregistered plan. The analysis it built could not answer the research question: it measured where police patrol, not whether patrol prevents crime. Every stage failed basic statistical principles. We use the project's AI log to attribute each decision, describe how the analyst caught the errors with introductory statistics and stopped the analysis, and draw lessons for AI-assisted statistics.
 
+## Background
+
+Deterrence is the idea that more police presence prevents crime. It is hard to estimate from administrative records because police are sent where crime is already high, so patrol and crime are correlated for reasons unrelated to deterrence. Credible estimates need variation in patrol that crime did not cause, as in instrumental variables, regression discontinuity or difference in differences (Angrist and Pischke, 2014). In introductory terms, this is correlation versus causation, with crime itself as the lurking variable (Illowsky and Dean, 2023).
+
+## Preregistration, data and the assistant's role
+
+The analyst's preregistration defined deterrence, posed two questions (is there a deterrence effect, and how does it change over time relative to crime trends), stated hypotheses, and listed candidate methods, from contingency tables and time series charts to regression discontinuity and difference in differences. It limited the assistant to "simple coding templates," so the analyst could check the code.
+
+The data were three Berkeley Police Department logs:
+
+| Dataset | Role |
+|---|---|
+| Calls for service | Patrol: officer-initiated security checks |
+| Cases | Crime: selected theft, burglary, robbery and assault types |
+| Use of force | Cleaned and plotted, never used in the analysis; no address or shared ID |
+
+## The analysis as conducted
+
+The work used four notebooks: clean, aggregate, plot and analyze. The analyst led early work in pieces; as results became confusing and fatigue set in, the assistant was asked to write whole notebooks.
+
+The model regressed each block's weekly crime count on its patrol count the previous week, with block and week fixed effects and standard errors clustered by block. The analyst chose a linear model; the rest of the specification was the assistant's.
+
+The estimate was positive, the opposite sign from deterrence. A placebo and a fit without the ten busiest blocks were run but not interpreted, and neither question received a conclusion.
+
+On seeing that the model could not test the question, the analyst stopped the work, sent the assistant back to an introductory textbook, directed a review of each notebook against it (@sec-evaluation), and restricted the project to description (@sec-discussion).
+
+## Evaluation against introductory principles {#sec-evaluation}
+
+Reviewed at the analyst's direction against first-course principles, every stage had errors affecting validity, not only presentation.
+
+| Notebook | Error | Principle |
+|---|---|---|
+| Clean | Rows with missing dates or addresses dropped without a count | Missing data may not be random; losses must be reported |
+| Clean | Date window set by a dataset never analyzed | Data should not be discarded for reasons unrelated to the question |
+| Clean | Logged security checks and reported cases treated as patrol and crime | Measurement validity; nonsampling error |
+| Clean | Claims in the choices table never shown in output | Claims require evidence |
+| Aggregate | Block-by-week unit chosen to suit the model, not the question | Unit of analysis follows the question |
+| Aggregate | Distribution of counts never examined, though most were zero | Look at the data before modeling |
+| Plot | Block-level correlation driven by a few busy blocks, printed without caveat | Lurking variables; influential points |
+| Plot | Patrol and crime never shown together | A graph should show the relationship in question |
+| Analyze | Model cannot separate deterrence from patrol allocation; placebo not interpreted | Correlation is not causation |
+| Analyze | Preregistered hypotheses not carried into the notebook or tested as stated | The analysis should test the preregistered hypotheses |
+| Analyze | Size of the estimate never put in context | Statistical versus practical significance |
+| Analyze | Yearly totals for partial years (2021, 2026) set beside full years; yearly estimates compared by eye | Use rates for unequal periods; compare with a test |
+| Analyze | Several tests, none primary, no adjustment | Multiple testing inflates Type I error |
+| Analyze | No conclusion for either question | Answer the question asked |
+
+## The assistant's role, from the AI log
+
+Read against the preregistration, the AI log shows design decisions moving gradually to the assistant.
+
+| Decided by the analyst | Decided by the assistant |
+|---|---|
+| Research questions and hypotheses | Measures of patrol and crime |
+| Definition of deterrence | Block-by-week unit of analysis |
+| Use of three datasets | Cleaning rules (headquarters exclusion, crime types, de-duplication) |
+| A shared date window | Fixed effects, lag and clustering |
+| A linear rather than Poisson model | The set of tests in the analysis notebook |
+| Keeping the analysis simple | Advice that no train/test split was needed |
+
+No response flagged a choice outside the preregistration. Asked whether a train/test split was needed, the assistant advised against one, so no data was held out for a final test chosen in advance. A sharp rise in patrol in late February 2024 was considered as a natural experiment and rejected, and the rejection was not recorded as a deviation from the plan. When the analyst questioned the results, the assistant ran further analyses on the full data, and its answers contradicted each other.
+
+## Discussion {#sec-discussion}
+
+**Polish is not validity.** Documented functions and clustered errors say nothing about whether a comparison identifies its target, and an assistant can produce the look of rigor faster than an analyst can check it.
+
+**Fatigue is where the handoff happens.** A tired request to "just write it" asks for work, not for decisions the plan reserved for the analyst. That is when an assistant should slow down and name the decision.
+
+**Cheap analyses create forking paths.** Many fast analyses on the same data make any later test data-dependent (Gelman and Loken, 2013). For this reason the analyst declined further inference.
+
+**Reproducibility includes who decided.** The notebooks carry the analyst's name, but the design was the assistant's. Without the AI log, a reader would misattribute it.
+
+## Limitations
+
+This is one case, written partly by the assistant it evaluates. Because an AI's account of its own reasoning is unreliable, claims about the assistant rest on the log and notebooks. No outside reviewer has checked it.
+
+## Recommendations
+
+1. Fix the design, primary test and held-out data before involving AI.
+2. Use AI for code; keep comparisons, measures and tests with the analyst.
+3. Require the assistant to flag departures from the plan, and record each as a deviation.
+4. Keep an AI log of which decisions came from the assistant.
+5. Check outputs with basic questions: what is compared, what else could explain it, and whether a failed check changes the conclusion.
+6. Scrutinize an assistant's corrections as closely as its first answers.
+
+## References {.unnumbered}
+
+Angrist, J. D., and Pischke, J.-S. (2014). *Mastering 'Metrics: The Path from Cause to Effect.* Princeton University Press.
+
+Berkeley Police Department. Calls for service, cases, and use of force datasets. City of Berkeley ArcGIS Online, downloaded December 13, 2026.
+
+Gelman, A., and Loken, E. (2013). *The garden of forking paths: Why multiple comparisons can be a problem, even when there is no "fishing expedition" or "p-hacking" and the research hypothesis was posited ahead of time.* Department of Statistics, Columbia University.
+
+Illowsky, B., and Dean, S. (2023). *Introductory Statistics 2e.* OpenStax. <https://openstax.org/books/introductory-statistics-2e>
