@@ -84,7 +84,12 @@ proj_03/
 │   │   └── test_functions.R         # tests for each function
 │   └── python/                      # Python scripts 
 ├── quarto_docs/
-│   └── analysis_stage01.qmd         # analysis notebook
+│   ├── clean.qmd                    # 1. clean raw data
+│   ├── aggregate.qmd                # 2. build block-week panel
+│   ├── analyze.qmd                  # 3. fit models
+│   ├── plot.qmd                     # 4. make figures
+│   ├── analysis_stage01.qmd         # analysis notebook
+│   └── test_functions.qmd           # run function tests    
 ├── jupyter_nb_docs/                 # Binder notebook
 ├── reports/                         # PDF export of the report
 ├── index.qmd                        # main report (website home page)

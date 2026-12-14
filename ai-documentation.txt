@@ -119,3 +119,7 @@ Answer: Removed analysis_stage01.qmd; naming conventions for scripts, functions,
 --Claude Fable 5.2--
 Prompt: A simple Makefile.
 Answer: Five targets: all, data, test, publish, clean.
+
+--Claude Opus 5.5--
+Prompt: Update the quarto_docs/ part of the README structure tree.
+Answer: Tree now lists the clean, aggregate, analyze, plot, analysis_stage01 and test_functions notebooks.
