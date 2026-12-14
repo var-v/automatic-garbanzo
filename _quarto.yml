@@ -5,13 +5,12 @@ project:
     - quarto_docs/aggregate.qmd
     - quarto_docs/plot.qmd
     - quarto_docs/analyze.qmd
-    - quarto_docs/test_functions.qmd
     - quarto_docs/analysis_stage02.qmd
     - index.qmd
     - preregistration_statement.qmd
     - quarto_docs/analysis_stage01.qmd
     - about.qmd
-    - ai_documentation.qmd
+    - ai-documentation.qmd
 
 website:
   title: "Patrol and the Deterrence Effect"
@@ -39,9 +38,6 @@ website:
           - href: quarto_docs/analyze.qmd
             text: "4. Analyze"
             icon: graph-up
-          - href: quarto_docs/test_functions.qmd
-            text: "Tests"
-            icon: check2-circle
       - href: quarto_docs/analysis_stage01.qmd
         text: "Stage 1"
         icon: exclamation-triangle
