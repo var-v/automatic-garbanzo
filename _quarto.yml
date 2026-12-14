@@ -47,7 +47,7 @@ website:
       - href: about.qmd
         text: About
         icon: people
-      - href: ai_documentation.qmd
+      - href: ai-documentation.qmd
         text: AI log
         icon: robot
     right:
