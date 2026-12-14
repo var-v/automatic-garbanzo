@@ -257,3 +257,7 @@ Answer: Exploratory-results callout for analyze.qmd; a draft index.qmd (question
 --Claude Opus 5.5--
 Prompt: Write the Makefile.
 Answer: Targets all, data (unzip without overwriting, make raw CSVs read-only), test, notebooks (clean, aggregate, plot, analyze in order), site (render to _site, no publishing) and clean.
+
+--Claude Opus 5.5--
+Prompt: Update the README.
+Answer: Fixed the function names, notebook order and workflow line, and removed make publish.

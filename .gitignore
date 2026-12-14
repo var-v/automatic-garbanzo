@@ -63,8 +63,9 @@ __MACOSX/
 
 **/*.quarto_ipynb
 
-# --- Generated outputs (rebuilt by the notebooks) ---
+# --- Generated outputs ---
 output/data/*.rds
 output/figures/*.png
 /index.html
 /about.html
+/README.html
