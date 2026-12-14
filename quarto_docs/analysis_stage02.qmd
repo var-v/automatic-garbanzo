@@ -84,3 +84,9 @@ AI then said it didn't even check the join key.
 
 *
 It told me all of this after, towards the end of the project.
+
+*
+It also then added a caveat about checking the join key, saying it "checked it partly"
+
+*
+??!
