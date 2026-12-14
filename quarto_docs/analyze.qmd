@@ -24,6 +24,10 @@ library(tidyverse)
 library(fixest)
 ```
 
+::: {.callout-warning title="Exploratory results"}
+These results are exploratory, not a test of the preregistered hypotheses. The model does not use a design from the preregistration, and the data was explored before any test was chosen, so these estimates cannot show whether patrol deters crime. See the case study for details.
+:::
+
 ## Read the panel
 ```{r}
 panel <- readRDS("../output/data/panel_block_week.rds")
