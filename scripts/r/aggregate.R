@@ -1,3 +1,5 @@
+library(tidyverse)
+
 # Purpose: count patrol and crime for every block and week.
 # Input: the cleaned calls and cases data frames.
 # Output: a data frame of block, week, patrol, crime, with one row per block and week.

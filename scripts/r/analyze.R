@@ -1,3 +1,5 @@
+library(tidyverse)
+
 # Purpose: estimate how last week's patrol relates to this week's crime.
 # Input: the block-week panel. Output: a fitted fixest model.
 fit_main <- function(panel) {

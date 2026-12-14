@@ -1,3 +1,5 @@
+library(tidyverse)
+
 # The weeks where all three datasets have records
 start_date <- as_date("2021-02-22")   # use of force records begin this week
 end_date   <- as_date("2026-12-06")   # last day of the last full week

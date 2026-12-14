@@ -375,3 +375,27 @@ Answer: Not an error: grep exits with code 1 when it finds no matches, and Posit
 --Claude Opus 5.5--
 Prompt: How to rebuild the environment, with and without make; simplify the env target.
 Answer: Update with conda env update --prune, or rebuild with conda env remove then create. env target simplified to one line: update, or create if the update fails.
+
+--Claude Opus 5.5--
+Prompt: Check the environment outside Positron.
+Answer: Terminal checks: R 4.5.3, R packages load, Quarto 1.11.9, the ir (R) kernel is installed, unzip 6.00, GNU Make 4.4.1. The build itself could not run from Terminal because macOS blocks its access to Documents, so it was run from Positron's terminal instead.
+
+--Claude Opus 5.5--
+Prompt: Run make all.
+Answer: Tests passed and all pages rendered with no errors. One warning: the AI log page was missing from the render list.
+
+--Claude Opus 5.5--
+Prompt: Should tests use the raw files?
+Answer: No. Unit tests use small made-up data with answers known by hand. Checks on the real data (unique IDs, NAs, row counts) belong in the cleaning notebook.
+
+--Claude Opus 5.5--
+Prompt: Review test_functions.R.
+Answer: Seven tests on made-up data, more than the four required. The clean_cases test confirms that the old cleaning drops rows with a missing address, which documents the behavior described in Stage 2.
+
+--Claude Opus 5.5--
+Prompt: Keep the tests off the website; why is ai_documentation.qmd not linked in the yml?
+Answer: Removed the Tests page from _quarto.yml and deleted test_functions.qmd; tests still run with make test. The page file had a hyphen; renamed it to ai_documentation.qmd and kept ai-documentation.txt as the spec names it.
+
+--Claude Opus 5.5--
+Prompt: Positron shows 14 "No symbol named ... in scope" warnings in clean.R.
+Answer: Code-checker warnings, not errors: the script uses tidyverse functions but doesn't load tidyverse itself; the notebooks and tests load it before sourcing, so the code runs. Fix: add library(tidyverse) at the top of each script.

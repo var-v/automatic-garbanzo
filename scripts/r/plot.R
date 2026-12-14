@@ -1,3 +1,5 @@
+library(tidyverse)
+
 # Purpose: draw a weekly count as points with a smooth trend.
 # Input: weekly, a data frame with columns week and n; y_label, a character label.
 # Output: a ggplot object.
