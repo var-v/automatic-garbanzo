@@ -275,3 +275,31 @@ Answer: Made r/ the only folder under scripts/, listed the analyze.R functions, 
 --Claude Opus 5.5--
 Prompt: Format the about page.
 Answer: Turned the numbered points into a Markdown list without changing the wording, and noted that the decision against further tests was the author's, not the AI's.
+
+--Claude Opus 5.5--
+Prompt: Show how pivot_wider/pivot_longer relate to the unit of observation, with an example from the use-of-force data.
+Answer: A pivot changes the unit. Before pivot_wider, check that the IDs are unique. NAs created by a pivot mean "didn't happen," not missing. Incident 1285 has 4 rows but only 2 force actions (officer × subject rows), so counting rows double-counts.
+
+--Claude Opus 5.5--
+Prompt: Can you still count incidents?
+Answer: Yes, with n_distinct(`Incident Number`): 1,986 incidents. The ID has no NAs, and each incident has one date. The analyst chose incident as the unit.
+
+--Claude Opus 5.5--
+Prompt: Create a skill for basic statistics good practice.
+Answer: Drafted basic-stats-practice: go one step at a time, the analyst decides, follow the preregistration, start from the data (collection, unit, types, structure), and clean by dropping columns, not rows. The analyst added the pivot rule (encode pivot NAs as 0/1 indicators where that makes sense) and removed one line.
+
+--Claude Opus 5.5--
+Prompt: Try the skill.
+Answer: It caught that step 1 (how the data was collected) had been skipped. These are administrative records, not a random sample. Recorded crime can rise with patrol (detection), so deterrence and detection can't be separated. The analyst linked this to validity.
+
+--Claude Opus 5.5--
+Prompt: Read the intro stats textbook again with the skill; then research sources that can be used.
+Answer: Read OpenStax 1.3 without first checking its terms. The analyst pointed out its AI-use restriction. Found Lane's Online Statistics Education (public domain) and rewrote the skill's OpenStax-derived lines from it.
+
+--Claude Opus 5.5--
+Prompt: There are more important things in an intro stats course.
+Answer: Listed the core topics missing from the skill. The analyst chose 8 of them to add: population vs. sample, describing distributions, test conditions, standard error, confidence intervals, Type I/II errors and multiple comparisons, study design, and regression cautions.
+
+--Claude Opus 5.5--
+Prompt: Read an intro stats textbook (OpenStax, Introductory Statistics 2e) to review the notebooks; later, read it again with the stats skill.
+Answer: Read OpenStax pages without first checking their terms. OpenStax says its books may not be used in generative AI without permission. When the analyst pointed this out, the assistant checked the terms and switched to Lane's public-domain Online Statistics Education. The skill lines taken from OpenStax were rewritten from Lane.

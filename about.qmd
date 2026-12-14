@@ -11,9 +11,9 @@ format:
         </style>
 ---
 
-This project taught me about diminishing returns and trade-offs. You usually can't have good, careful work done quickly. Unless you have years of experience, it's very difficult. There is also a point where using too much AI reduces the quality of the work. In this case, and in statistics in general, this is important to be aware of. Statistical analyses are extremely sensitive to inputs and methodology.
+This project taught me about diminishing returns and trade-offs. You usually can't have good, careful work done quickly. Unless you have years of experience, it's very difficult. There is also a point where using too much AI reduces the quality of the work. In this case, and in statistics in general, this is important to be aware of. Statistical analyses are extremely sensitive to inputs and methodology.Here, I accidentally broke my analysis' validity by using too much AI. 
 
-Here, I accidentally broke my analysis' validity by using too much AI. There is a saying in statistics about "garbage in, garbage out." By pre-committing to hypothesis tests, and inferential stats, and making small, unnoticed (at first) mistakes along the way, I messed up the possibility of having a valid test. I walked into the type of situation that produces p-hacking: just accepting the methodology problem and trying to redo the steps after running a hypothesis test. Instead of p-hacking, I stopped, looked more at the code and results, and then told the AI assistant to go learn about statistics. It found an introductory textbook, realized that inferential stats would not be possible given the errors, and suggested putting disclaimers about how the data should only be considered for exploratory purposes (i.e. descriptive stats).
+There is a saying in statistics about "garbage in, garbage out." By pre-committing to hypothesis tests, and inferential stats, and making small, unnoticed (at first) mistakes along the way, I messed up the possibility of having a valid test. I walked into the type of situation that produces p-hacking: just accepting the methodology problem and trying to redo the steps after running a hypothesis test. Instead of p-hacking, I stopped, looked more at the code and results, and then told the AI assistant to go learn about statistics. It found an introductory textbook, realized that inferential stats would not be possible given the errors, and suggested putting disclaimers about how the data should only be considered for exploratory purposes (i.e. descriptive stats).
 
 The point of learning statistics is:
 
@@ -21,5 +21,18 @@ The point of learning statistics is:
 2. that "susceptible to bias and error" is an understatement
 3. actually good methodology is what the subject is about
 4. it goes back to basic stats: sources of bias like sampling and measurement
+
+I discovered that AI is not very good at following directions, and makes a lot of mistakes! Even when I tried to correct the errors, and teach it statistics, it still made the same mistakes. It also read summaries of pages from a textbook that required permission for genAI use, and told me after a large part of the work had been done. Basically, its answer to that was "oops, sorry." This is bad for reproducible data science.
+
+It is easy to see now why reproducing those graphs during the semester gave different results. When output, or "running analyses" is cheap, and it looks fancy, and it actually takes time to check and do it properly... that creates misleading data. Statistics is probably the discipline that is most sensitive to this. At the very basic/intro level of elementary stats, you can see how precision and methodology is extremely important. It is so easy to mess up the stats, even for a human who is carefully checking it.
+
+As a former statistics tutor, I used to do stats all day, probably for years. I remember the Pearson's Statistics online question bank, going through hundreds of questions, over and over again, and explaining them to students. When you actually go back to first principles, you see that the subject needs critical thinking and precision, and that errors are incredibly easy to make at all stages. You see also that graphs and even summary statistics can be misleading, in ways that you don't even realize. For example, with graphs: not having them start at 0. For summary stats, conditional distributions change the denominator. 
+
+Sounds fine, but think about what the subject actually needs: careful translation of wording and hypotheses into statistics. Two statements about a variable, or claim, or whatever, can have extremely subtle differences that totally change the statistics. 
+
+By polishing up data, and making it look presentable, AI use can convince students that it produced a rigorous analysis. It makes it look silly to go back to basics, because it takes so much time. Worse yet, it totally skips over the basics, and that is what this project shows. The ironic thing is that AI itself is based on statistics, but it is not very good at statistics. 
+
+The moral of the story is that trade-offs exist, and it is important to be aware of that.
+
 
 

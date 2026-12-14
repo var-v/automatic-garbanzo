@@ -1,13 +1,13 @@
 ---
-title: "When the Human Designs the Analysis"
-subtitle: "(and AI just helps with the code)"
+title: "An example of what went wrong"
+subtitle: "Coding by hand catches the first major error"
 engine: knitr
 format:
   html:
     theme: lux
     toc: true
     number-sections: true
-    code-fold: true
+    code-fold: false
     df-print: paged
     include-in-header:
       text: |
@@ -15,8 +15,65 @@ format:
           th { text-transform: none !important; }
         </style>
 execute:
-  echo: false
   warning: false
-  message: false
 ---
 
+# Setup
+```{r}
+library(tidyverse)
+library(ggplot2)
+set.seed(123)
+```
+
+# Read CSV
+
+```{r}
+cases2 <- read_csv("../data/raw/bpd_cases_data.csv")
+calls2 <- read_csv("../data/raw/callsforservice_pst.csv")
+useofforce2 <- read_csv("../data/raw/use_of_force.csv")
+```
+
+# Previewing data
+## Cases
+```{r}
+head(cases2)
+print("Column has NA values?")
+colSums(is.na(cases2)) != 0 
+```
+
+## Calls
+```{r}
+head(calls2)
+print("Column has NA values?")
+colSums(is.na(calls2)) != 0
+```
+
+## Use of Force
+```{r}
+head(useofforce2)
+print("Column has NA values?")
+colSums(is.na(useofforce2)) != 0
+```
+
+# Drop Columns with NA values
+
+```{r}
+# cases
+cases2 <- cases2 |>
+    select(which(colSums(is.na(cases2)) == 0))
+# calls
+calls2 <- calls2 |>
+    select(which(colSums(is.na(calls2)) == 0))
+# use of force
+useofforce2 <- useofforce2 |>
+    select(which(colSums(is.na(useofforce2)) == 0))
+
+```
+
+* 
+Here, AI suggested to drop missing rows. That introduces selection bias. Dropping the columns that have missing values is the better choice. That way, we keep all observations, and don't accidentally create graphs or analyses that could be misleading. If we ever want to drop specific rows, there needs to be a structural/theoretical reason why. We would need to record that for each row and hold on to the left-out data.
+
+
+
+*
+This is why we can't use the analysis. It shows that the cleaning step was one major reason why, and of sufficient severity to realize that the rest of the analysis was invalid too. 
