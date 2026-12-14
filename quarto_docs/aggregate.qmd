@@ -80,6 +80,20 @@ panel <- left_join(panel, force_counts, by = "week") |>
   mutate(force_citywide = replace_na(force_citywide, 0))
 ```
 
+## How the variables are defined
+
+Each row is one block in one week.
+
+| Variable | Definition |
+|---|---|
+| `block` | The standardized block address, from the cleaned data. |
+| `week` | The week, starting on Monday, from the cleaned data. |
+| `patrol` | Number of security checks in that block and week. 0 if none were recorded. |
+| `crime` | Number of cases in that block and week. 0 if none were recorded. |
+| `patrol_lag1` | The same block's `patrol` the week before. Empty (NA) for a block's first week. |
+| `patrol_lead1` | The same block's `patrol` the week after. Empty (NA) for a block's last week. |
+| `force_citywide` | Number of use of force incidents in that week, for the whole city. The same value for every block, since use of force has no address to match. 0 if none were recorded. |
+
 ## Result
 ```{r}
 head(panel, n = 5)
