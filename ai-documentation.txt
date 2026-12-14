@@ -249,3 +249,7 @@ Answer: Functions moved unchanged into scripts/r/ (clean.R, aggregate.R, plot.R,
 --Claude Opus 5.5--
 Prompt: Write a test file.
 Answer: test_functions.R with testthat tests on small made-up data for to_week, clean_block, clean_calls, clean_cases, count_by_block_week, add_patrol_lags and summarize_model; run with Rscript scripts/r/test_functions.R from the project root.
+
+--Claude Opus 5.5--
+Prompt: Next steps after the tests passed.
+Answer: Exploratory-results callout for analyze.qmd; a draft index.qmd (questions, data, saved figures, why no deterrence test was run, answers, links to the notebooks and case study); case study link pointed to analysis_stage01.qmd, with a suggestion to rename it case_study.qmd.
