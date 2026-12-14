@@ -431,3 +431,7 @@ Answer: postBuild runs make data to unzip the data. run_all.ipynb (R kernel) mov
 --Claude Opus 5.5--
 Prompt: How does Binder use these files? What are #!/bin/bash and the @ in ls -l?
 Answer: Binder copies the repo, installs environment.yml, runs postBuild once, then opens JupyterLab; nothing done there changes the repo. #!/bin/bash says which program runs the script; set -e stops at the first error. The @ marks macOS extended attributes, which git does not save.
+
+--Claude Opus 5.5--
+Prompt: What do you mean about the notebook?
+Answer: The project has two kinds of notebooks. The Quarto notebooks (.qmd) hold the analysis and become the website pages. The Binder notebook (jupyter_nb_docs/run_all.ipynb) is the Jupyter notebook Binder opens; it runs make all, which runs every .qmd notebook in order and builds the site.
