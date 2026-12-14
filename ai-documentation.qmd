@@ -1,0 +1,67 @@
+---
+title: "AI Documentation"
+format:
+  html:
+    theme: lux
+    toc: true
+    include-in-header:
+      text: |
+        <style>
+          th { text-transform: none !important; }
+        </style>
+---
+
+```{=html}
+<style>
+  div.ai-log {
+    max-height: 700px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 1em 1.5em;
+  }
+</style>
+```
+
+How AI was used in this project, by date. The complete log is in
+`ai-documentation.txt` in the repository.
+
+```{r}
+#| echo: false
+#| output: asis
+
+log <- readLines("ai-documentation.txt", warn = FALSE)
+log <- trimws(log)
+
+# Remove the label lines (like --Model name--) and blank lines
+log <- log[!grepl("^--.*--$", log)]
+log <- log[log != ""]
+
+# Replace model names with "[model]"; all other words stay as in the log
+log <- gsub("Claude Code", "[model]", log)
+log <- gsub("Claude (Opus|Fable|Sonnet|Haiku)( [0-9]+(\\.[0-9]+)*)?", "[model]", log)
+log <- gsub("Claude|Gemini", "[model]", log, ignore.case = TRUE)
+
+# Turn the log into Markdown: dates as headings, prompts and answers in bold
+out <- character(0)
+for (line in log) {
+  if (startsWith(line, "# ")) {
+    out <- c(out, "", paste0("## ", sub("^# ", "", line)), "")
+  } else if (startsWith(line, "Prompt:")) {
+    # a line between entries, but not right under a date heading
+    after_heading <- length(out) > 1 && startsWith(out[length(out) - 1], "## ")
+    if (!after_heading) out <- c(out, "", "---")
+    out <- c(out, "", paste0("**Prompt:** ", sub("^Prompt:\\s*", "", line)))
+  } else if (startsWith(line, "Answer:")) {
+    out <- c(out, "", paste0("**Answer:** ", sub("^Answer:\\s*", "", line)))
+  } else if (length(out) == 0) {
+    out <- line
+  } else {
+    # a continuation of the line before it
+    out[length(out)] <- paste(out[length(out)], line)
+  }
+}
+
+cat("::: {.ai-log}\n")
+cat(out, sep = "\n")
+cat("\n:::\n")
+```

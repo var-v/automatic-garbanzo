@@ -335,3 +335,15 @@ Answer: A free service that builds a public repo into a live Jupyter session fro
 --Claude Opus 5.5--
 Prompt: Write the LICENSE; no copyright, whatever is standard.
 Answer: Checked Stodden (2009): MIT/BSD/Apache for code, CC BY for text, public domain allowed. The analyst weighed CC0, No Derivatives and all rights reserved, then chose MIT for code and CC BY 4.0 for text, with "the author" as the name. Added notes that BPD data and cited works (OpenStax) are not covered.
+
+--Claude Opus 5.5--
+Prompt: Show the AI log on the website as a scrollable page, with model names hidden only on the site.
+Answer: ai_documentation.qmd reads ai-documentation.txt and shows it in a scrolling box, with dates as headings and Prompt/Answer in bold. The txt stays complete. Model names are replaced with [model]; all other words match the log.
+
+--Claude Opus 5.5--
+Prompt: Review the AI log file.
+Answer: Suggested trimming stray spaces before filtering label lines. Flagged two entries that wrongly said the analyst found the OpenStax restriction (the assistant found it; the analyst pointed out it should have been checked first) and the seed change from 159 to 123.
+
+--Claude Opus 5.5--
+Prompt: Keep page settings on the individual pages, not in _quarto.yml.
+Answer: Remove the format: block from _quarto.yml so each page's own header sets its look; pages without one get Quarto's default. Added a matching header to ai_documentation.qmd.
