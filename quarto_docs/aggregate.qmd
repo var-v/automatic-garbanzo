@@ -1,0 +1,141 @@
+---
+title: "Aggregate"
+engine: knitr
+format:
+  html:
+    theme: lux
+    toc: true
+    number-sections: true
+    code-fold: true
+    df-print: paged
+    include-in-header:
+      text: |
+        <style>
+          th { text-transform: none !important; }
+        </style>
+execute:
+  warning: false
+  message: false
+---
+## Setup
+```{r}
+set.seed(123)
+library(tidyverse)
+```
+
+## Read cleaned data
+```{r}
+calls <- readRDS("../output/data/calls_clean.rds")
+cases <- readRDS("../output/data/cases_clean.rds")
+force <- readRDS("../output/data/force_clean.rds")
+```
+
+## Inspect
+```{r}
+head(calls, n = 5)
+```
+
+```{r}
+head(cases, n = 5)
+```
+
+```{r}
+head(force, n = 5)
+```
+
+## Functions
+```{r}
+# Purpose: count patrol and crime for every block and week.
+# Input: the cleaned calls and cases data frames.
+# Output: a data frame of block, week, patrol, crime, with one row per block and week.
+count_by_block_week <- function(calls, cases) {
+  patrol_counts <- count(calls, block, week, name = "patrol")
+  crime_counts  <- count(cases, block, week, name = "crime")
+
+  full_join(patrol_counts, crime_counts, by = c("block", "week")) |>
+    complete(block, week, fill = list(patrol = 0, crime = 0))
+}
+
+# Purpose: add last week's and next week's patrol for each block.
+# Input: a data frame of block, week, patrol.
+# Output: the same data frame with patrol_lag1 and patrol_lead1 added.
+add_patrol_lags <- function(panel) {
+  panel |>
+    arrange(block, week) |>
+    group_by(block) |>
+    mutate(patrol_lag1  = lag(patrol),
+           patrol_lead1 = lead(patrol)) |>
+    ungroup()
+}
+```
+
+## Join patrol and crime
+The key is block and week. A block and week with no events counts as zero.
+
+```{r}
+panel <- count_by_block_week(calls, cases)
+head(panel, n = 5)
+```
+
+### Check the join
+All three should be TRUE: one row per block and week, and no events lost or duplicated.
+
+```{r}
+nrow(panel) == n_distinct(panel$block) * n_distinct(panel$week)
+sum(panel$patrol) == nrow(calls)
+sum(panel$crime) == nrow(cases)
+```
+
+## Drop partial weeks
+The first and last weeks in the data are incomplete, so they are removed.
+
+```{r}
+panel <- filter(panel, week > min(week), week < max(week))
+range(panel$week)
+```
+
+## Add lagged patrol
+```{r}
+panel <- add_patrol_lags(panel)
+```
+
+## Join use of force
+Use of force has no matching address, so it joins on week only, as a citywide count.
+
+```{r}
+force_counts <- count(force, week, name = "force_citywide")
+
+panel <- left_join(panel, force_counts, by = "week") |>
+  mutate(force_citywide = replace_na(force_citywide, 0))
+```
+
+## Result
+```{r}
+head(panel, n = 5)
+```
+
+```{r}
+data.frame(
+  blocks = n_distinct(panel$block),
+  weeks  = n_distinct(panel$week),
+  rows   = nrow(panel),
+  patrol = sum(panel$patrol),
+  crime  = sum(panel$crime)
+)
+```
+
+## Save
+```{r}
+saveRDS(panel, "../output/data/panel_block_week.rds")
+```
+
+## Session Info
+
+::: {.callout-note collapse="true" title="Show session info"}
+```{r}
+#| label: session-info
+R.version.string
+info <- sessionInfo()
+sapply(info$otherPkgs, function(pkg) pkg$Version)
+```
+:::

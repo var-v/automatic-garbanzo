@@ -169,3 +169,7 @@ Answer: Category counts (Incident Type, Source, Call Type, rows per incident), t
 --Claude Fable 5.2--
 Prompt: How to join the datasets by a key, and how the scripts, notebooks and Makefile fit together.
 Answer: Join patrol and crime on block and week with explicit by =, complete() so empty block-weeks are zero, use of force by week; scripts hold functions, notebooks source and run them, Makefile written last.
+
+--Claude Fable 5.2--
+Prompt: Write aggregate.qmd.
+Answer: Reads cleaned data, builds the block-week panel with count_by_block_week() and add_patrol_lags(), checks the join, drops partial weeks, adds citywide use of force by week, saves panel_block_week.rds.
