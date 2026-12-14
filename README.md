@@ -89,7 +89,7 @@ proj_03/
 │   └── figures/                     # saved plots for the report
 ├── scripts/
 │   └── r/
-│       ├── clean.R                  # to_week(), clean_block(), clean_calls(), clean_cases(), clean_force
+│       ├── clean.R                  # to_week(), clean_block(), clean_calls(), clean_cases(), clean_force()
 │       ├── aggregate.R              # count_by_block_week(), add_patrol_lags()
 │       ├── plot.R                   # plot_weekly()
 │       ├── analyze.R                # fit_main(), fit_placebo(), fit_by_year(), summarize_model()
@@ -99,7 +99,6 @@ proj_03/
 │   ├── aggregate.qmd                # 2. build block-week panel
 │   ├── plot.qmd                     # 3. make figures
 │   ├── analyze.qmd                  # 4. exploratory models
-│   ├── test_functions.qmd           # run function tests
 │   ├── analysis_stage01.qmd         # stage 1: case study
 │   └── analysis_stage02.qmd         # stage 2: what went wrong
 ├── jupyter_nb_docs/
@@ -108,7 +107,7 @@ proj_03/
 ├── preregistration_statement.qmd    # analysis plan (website page)
 ├── preregistration_statement.txt    # analysis plan (original)
 ├── about.qmd                        # author contributions and reflections
-├── ai_documentation.qmd             # AI usage log (website page)
+├── ai-documentation.qmd             # AI usage log (website page)
 ├── ai-documentation.txt             # AI usage log (complete)
 ├── _quarto.yml                      # website configuration
 ├── Makefile                         # build commands
