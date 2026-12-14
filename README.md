@@ -75,13 +75,12 @@ proj_03/
 │   ├── data/                        # cleaned and intermediate data
 │   └── figures/                     # saved plots for the report
 ├── scripts/
-│   ├── r/
-│   │   ├── clean.R                  # to_week(), clean_block(), clean_calls(), clean_cases(), clean_force()
-│   │   ├── aggregate.R              # count_by_block_week(), add_patrol_lags()
-│   │   ├── analyze.R                # model and test functions
-│   │   ├── plot.R                   # plot_weekly()
-│   │   └── test_functions.R         # tests for each function
-│   └── python/                      # Python scripts 
+│   └── r/
+│       ├── clean.R                  # to_week(), clean_block(), clean_calls(), clean_cases(), clean_force()
+│       ├── aggregate.R              # count_by_block_week(), add_patrol_lags()
+│       ├── plot.R                   # plot_weekly()
+│       ├── analyze.R                # fit_main(), fit_placebo(), fit_by_year(), summarize_model()
+│       └── test_functions.R         # tests for each function
 ├── quarto_docs/
 │   ├── clean.qmd                    # 1. clean raw data
 │   ├── aggregate.qmd                # 2. build block-week panel

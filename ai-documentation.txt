@@ -265,3 +265,7 @@ Answer: Fixed the function names, notebook order and workflow line, and removed 
 --Claude Opus 5.5--
 Prompt: Remove the unused Python files and packages, and recover the deleted jupyter_nb_docs folder.
 Answer: Deleted scripts/python; removed pandas, matplotlib, seaborn and openpyxl from environment.yml and updated with conda env update --prune, keeping Python for Jupyter and Binder; restored the folder with git restore.
+
+--Claude Opus 5.5--
+Prompt: Fix the scripts part of the README structure tree.
+Answer: Made r/ the only folder under scripts/, listed the analyze.R functions, and put the scripts in run order.
