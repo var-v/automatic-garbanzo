@@ -115,6 +115,17 @@ count(useofforce_raw, `Incident Number`, sort = TRUE)
 | Group dates into weeks starting Monday | Weeks smooth out daily noise and give a shared time key |
 | Drop rows with no date or no address | Each event needs a week and a block to be counted |
 
+## How the variables are defined
+
+| Variable | Definition |
+|---|---|
+| `date` | Calls: `CreateDatetime`, converted to Pacific time. Cases: `Occurred Datetime`. Use of force: `OccurredDate`. |
+| `week` | The week each date falls in, starting on Monday. |
+| `block` | `Block Address` in capitals, with ", Berkeley" and extra spaces removed. |
+| Patrol | Calls whose `Source` is "Officer Initiated" or "On View" and whose `Call Type` starts with "CFS SEC" (security checks). |
+| Crime | Cases whose `Incident Type` is one of: Theft Misdemeanor (Under $950), Theft Felony (over $950), Theft from Auto, Theft from Person, Vehicle Stolen, Burglary Auto, Burglary Residential, Burglary Commercial, Robbery, Assault/Battery Misdemeanor, Assault/Battery Felony. One row per `Case Number`. |
+| Use of force | One row per `Incident Number`. |
+
 ## Functions
 ```{r}
 source("../scripts/r/clean.R")
