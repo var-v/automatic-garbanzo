@@ -1,0 +1,22 @@
+---
+title: "When the Human Designs the Analysis"
+subtitle: "(and AI just helps with the code)"
+engine: knitr
+format:
+  html:
+    theme: lux
+    toc: true
+    number-sections: true
+    code-fold: true
+    df-print: paged
+    include-in-header:
+      text: |
+        <style>
+          th { text-transform: none !important; }
+        </style>
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
