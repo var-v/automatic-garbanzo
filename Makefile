@@ -1,8 +1,18 @@
 # Build the project. Run from the project root.
 
-.PHONY: all data test notebooks site clean
+ENV_NAME = proj_03-environment
 
-all: data test notebooks site
+.PHONY: all env data test site clean
+
+all: data test site
+
+# Create the conda environment, or update it if it already exists
+env:
+	if conda env list | grep -q "^$(ENV_NAME) "; then \
+		conda env update -n $(ENV_NAME) -f environment.yml --prune; \
+	else \
+		conda env create -f environment.yml; \
+	fi
 
 # Unzip the raw data (never overwrites existing files) and make it read-only
 data:
@@ -14,16 +24,10 @@ data:
 test:
 	Rscript scripts/r/test_functions.R
 
-# Run the notebooks in order; each saves results for the next
-notebooks:
-	mkdir -p output/data output/figures
-	quarto render quarto_docs/clean.qmd
-	quarto render quarto_docs/aggregate.qmd
-	quarto render quarto_docs/plot.qmd
-	quarto render quarto_docs/analyze.qmd
-
-# Build the website into _site/ (nothing is published)
+# Run all notebooks in the order set in _quarto.yml, and build the site into _site/
+# (nothing is published)
 site:
+	mkdir -p output/data output/figures
 	quarto render
 
 # Remove generated outputs; raw data is left alone

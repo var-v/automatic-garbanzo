@@ -311,3 +311,27 @@ Answer: No. 4,335 cases rows have no Block Address in the whole raw file. After 
 --Claude Opus 5.5--
 Prompt: You did a graph on block address.
 Answer: Block address was the base of the old analysis: the block-week panel, the block scatterplot and histogram, the ten-busiest table, block fixed effects and clustering. The 62 cases without an address were missing from all of these without notice. Under the analyst's column rule, no block-level analysis would be possible. The address was also an unchecked join key, and complete() assumed zeros for every empty block-week.
+
+--Claude Opus 5.5--
+Prompt: Review the .gitignore.
+Answer: Nothing needed is hidden: data.zip and environment.yml are tracked, outputs are rebuilt. Suggested removing the TEMP block and changing /.quarto/ to .quarto/.
+
+--Claude Opus 5.5--
+Prompt: Check the project against the assignment spec.
+Answer: Missing: Makefile env target, LICENSE, Binder notebook. The spec asks for GitHub Pages hosting; the analyst will publish it herself. Committing outputs is not required.
+
+--Claude Opus 5.5--
+Prompt: Fix _quarto.yml; order the site as report, preregistration, functions, stage 1, stage 2, about.
+Answer: Turned on type: website. Render list runs the notebooks before index (which uses their figures); the navbar follows the analyst's order. Plot moved before analyze. Analyst kept the menu name "Functions".
+
+--Claude Opus 5.5--
+Prompt: Update the Makefile.
+Answer: Added an env target (create or update the conda env). Dropped the separate notebooks target so quarto render runs every notebook once, in render-list order.
+
+--Claude Opus 5.5--
+Prompt: What is Binder?
+Answer: A free service that builds a public repo into a live Jupyter session from environment.yml and postBuild. It needs a .ipynb notebook to run.
+
+--Claude Opus 5.5--
+Prompt: Write the LICENSE; no copyright, whatever is standard.
+Answer: Checked Stodden (2009): MIT/BSD/Apache for code, CC BY for text, public domain allowed. The analyst weighed CC0, No Derivatives and all rights reserved, then chose MIT for code and CC BY 4.0 for text, with "the author" as the name. Added notes that BPD data and cited works (OpenStax) are not covered.
