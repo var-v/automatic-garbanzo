@@ -123,3 +123,8 @@ Answer: Five targets: all, data, test, publish, clean.
 --Claude Opus 5.5--
 Prompt: Update the quarto_docs/ part of the README structure tree.
 Answer: Tree now lists the clean, aggregate, analyze, plot, analysis_stage01 and test_functions notebooks.
+
+--Claude Fable 5.2--
+Prompt: What does chmod a-w data/raw/*.csv do?
+Answer: Makes the raw CSVs read-only for all users so they can't be changed by accident; 
+reversible with chmod u+w data/raw/*.csv.
