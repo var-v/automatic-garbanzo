@@ -8,6 +8,7 @@ dependencies:
   - r-base=4.5.3
   - quarto=1.11.9
   - make=4.4
+  - unzip=6.0
 
   # --- Jupyter / Binder ---
   - jupyterlab=4.6
@@ -16,17 +17,12 @@ dependencies:
 
   # --- R: data & documents ---
   - r-tidyverse=2.0
-  - r-janitor=2.2
   - r-rmarkdown=2.32
   - r-knitr=1.52
 
   # --- R: analysis ---
-  - r-fixest=0.14     # regression, diff-in-diff, IV/2SLS
-  - r-slider=0.3      # rolling averages
+  - r-fixest=0.14     # regression
 
-  # --- R: tables, figures & tests ---
+  # --- R: figures & tests ---
   - r-ggplot2=4.0
-  - r-gt=1.4
-  - r-modelsummary=2.6
-  - r-gridextra=2.3
   - r-testthat=3.3    # function tests
