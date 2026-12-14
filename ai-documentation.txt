@@ -253,3 +253,7 @@ Answer: test_functions.R with testthat tests on small made-up data for to_week, 
 --Claude Opus 5.5--
 Prompt: Next steps after the tests passed.
 Answer: Exploratory-results callout for analyze.qmd; a draft index.qmd (questions, data, saved figures, why no deterrence test was run, answers, links to the notebooks and case study); case study link pointed to analysis_stage01.qmd, with a suggestion to rename it case_study.qmd.
+
+--Claude Opus 5.5--
+Prompt: Write the Makefile.
+Answer: Targets all, data (unzip without overwriting, make raw CSVs read-only), test, notebooks (clean, aggregate, plot, analyze in order), site (render to _site, no publishing) and clean.
