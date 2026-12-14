@@ -20,7 +20,7 @@ format:
 In criminology, the deterrence effect is the idea that more police patrol prevents crime. This project asked two preregistered questions:
 
 1. Is there evidence of a deterrence effect in the data?
-2. How does the deterrence effect change over time, and how does that relate to trends in crime?
+2. Is it possible to see how this deterrence effect changes over time, and how that relates to trends in crime?
 
 ## Preregistration
 
@@ -85,7 +85,7 @@ The [case study](quarto_docs/analysis_stage01.qmd) explains how this happened. A
 ## Answers
 
 1. **Is there evidence of a deterrence effect?** This data, analyzed this way, cannot show evidence for or against one.
-2. **How does it change over time?** No effect was estimated, so its change over time cannot be described. Patrol and crime moved in different directions over time, but that pattern alone does not show deterrence.
+2. **Is it possible to see how it changes over time?** No effect was estimated, so its change over time cannot be described. Patrol and crime moved in different directions over time, but that pattern alone does not show deterrence.
 
 ## About
 
@@ -93,4 +93,4 @@ The [case study](quarto_docs/analysis_stage01.qmd) explains how this happened. A
 
 ## AI log
 
-[AI log](ai_documentation.qmd): how AI was used throughout the project.
+[AI log](ai-documentation.qmd): how AI was used throughout the project.
