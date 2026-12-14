@@ -241,3 +241,11 @@ Answer: Agreed; the project is restricted to description, with any earlier infer
 --Claude Opus 5.5--
 Prompt: Write up the errors and lessons about using AI for statistics.
 Answer: An error list, a reflective essay and a short case study (case_study.qmd) recording which decisions came from the analyst and which from the AI, based on the AI log.
+
+--Claude Opus 5.5--
+Prompt: Move the functions from the notebooks into R scripts.
+Answer: Functions moved unchanged into scripts/r/ (clean.R, aggregate.R, plot.R, analyze.R); each notebook's Functions section replaced with a source() line; feols calls written as fixest::feols; two comments in clean.R corrected.
+
+--Claude Opus 5.5--
+Prompt: Write a test file.
+Answer: test_functions.R with testthat tests on small made-up data for to_week, clean_block, clean_calls, clean_cases, count_by_block_week, add_patrol_lags and summarize_model; run with Rscript scripts/r/test_functions.R from the project root.
