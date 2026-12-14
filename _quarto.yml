@@ -1,57 +1,69 @@
 project:
-  type: website
-  render:
-    - index.qmd
-    - quarto_docs/clean.qmd
-    - quarto_docs/aggregate.qmd
-    - quarto_docs/analyze.qmd
-    - quarto_docs/plot.qmd
-    - quarto_docs/test_functions.qmd
-    - quarto_docs/analysis_stage01.qmd
-    - about.qmd
+  type: default
+#   type: website
+#   render:
+#     - index.qmd
+#     - quarto_docs/clean.qmd
+#     - quarto_docs/aggregate.qmd
+#     - quarto_docs/analyze.qmd
+#     - quarto_docs/plot.qmd
+#     - quarto_docs/test_functions.qmd
+#     - quarto_docs/analysis_stage01.qmd
+#     - about.qmd
 
-website:
-  title: "Patrol and the Deterrence Effect"
-  search: true
-  navbar:
-    left:
-      - href: index.qmd
-        text: Report
-        icon: house
-      - text: Analysis
-        icon: bar-chart
-        menu:
-          - href: quarto_docs/clean.qmd
-            text: "1. Clean"
-            icon: eraser
-          - href: quarto_docs/aggregate.qmd
-            text: "2. Aggregate"
-            icon: grid-3x3
-          - href: quarto_docs/analyze.qmd
-            text: "3. Analyze"
-            icon: graph-up
-          - href: quarto_docs/plot.qmd
-            text: "4. Plot"
-            icon: image
-          - href: quarto_docs/test_functions.qmd
-            text: "Tests"
-            icon: check2-circle
-      - href: about.qmd
-        text: About
-        icon: people
-    right:
-      - text: "Launch Binder"
-        icon: rocket-takeoff
-        href: https://mybinder.org/v2/gh/[user]/[repo]/HEAD
-      - icon: github
-        href: https://github.com/[user]/[repo]
+# website:
+#   title: "Patrol and the Deterrence Effect"
+#   search: true
+#   navbar:
+#     left:
+#       - href: index.qmd
+#         text: Report
+#         icon: house
+#       - text: Analysis
+#         icon: bar-chart
+#         menu:
+#           - href: quarto_docs/clean.qmd
+#             text: "1. Clean"
+#             icon: eraser
+#           - href: quarto_docs/aggregate.qmd
+#             text: "2. Aggregate"
+#             icon: grid-3x3
+#           - href: quarto_docs/analyze.qmd
+#             text: "3. Analyze"
+#             icon: graph-up
+#           - href: quarto_docs/plot.qmd
+#             text: "4. Plot"
+#             icon: image
+#           - href: quarto_docs/test_functions.qmd
+#             text: "Tests"
+#             icon: check2-circle
+#       - href: about.qmd
+#         text: About
+#         icon: people
+#     right:
+#       - text: "Launch Binder"
+#         icon: rocket-takeoff
+#         href: https://mybinder.org/v2/gh/[user]/[repo]/HEAD
+#       - icon: github
+#         href: https://github.com/[user]/[repo]
+# knitr:
+#   opts_chunk:
+#     cols.print: 12
+#     rows.print: 5
+# format:
+#   html:
+#     theme: lux
+#     toc: true
+#     number-sections: true
+#     code-fold: true
+#     df-print: paged
+#     include-in-header:
+#       text: |
+#         <style>
+#           th { text-transform: none !important; }
+#           .pagedtable { font-size: 0.75em; }
+#         </style>
 
-format:
-  html:
-    theme: cosmo
-    toc: true
-    code-fold: true
-
-execute:
-  warning: false
-  message: false
+# execute:
+#   warning: false
+#   message: false

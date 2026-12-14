@@ -60,3 +60,6 @@ __MACOSX/
 
 # --- Quarto website output ---
 /_site/
+
+**/*.quarto_ipynb
+output/data/*.rds

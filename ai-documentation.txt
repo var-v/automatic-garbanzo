@@ -128,3 +128,32 @@ Answer: Tree now lists the clean, aggregate, analyze, plot, analysis_stage01 and
 Prompt: What does chmod a-w data/raw/*.csv do?
 Answer: Makes the raw CSVs read-only for all users so they can't be changed by accident; 
 reversible with chmod u+w data/raw/*.csv.
+
+--Claude Fable 5.2--
+Prompt: Fix the error reading data/raw/bpd_cases_data.csv from quarto_docs/.
+Answer: Paths are relative to the notebook's folder; use ../data/raw/... (or execute-dir: project in _quarto.yml).
+
+
+--Claude Fable 5.2--
+Prompt: How would a good statistician keep the analysis simple?
+Answer: One weekly patrol/crime plot, one attrition table, one fepois model with block and week fixed effects, one placebo test, and the same model by period for question 2.
+
+--Claude Fable 5.2--
+Prompt: Is session info sensitive, and how do I fold it?
+Answer: Replaced sessionInfo() with R and package versions only, inside a collapsed callout box.
+
+--Claude Fable 5.2--
+Prompt: Neat table of column names, types and missing values; why summarize() returned nothing.
+Answer: data.frame() of names, class, colSums(is.na()) and n_distinct per column; summarize() with no arguments returns an empty table, so use summary().
+
+--Claude Fable 5.2--
+Prompt: Lux theme, numbered sections and neat tables.
+Answer: theme: lux, number-sections: true and df-print: paged in _quarto.yml, plus CSS so table headers keep their original capitalization.
+
+--Claude Opus 5.5--
+Prompt: Can I just comment out my whole _quarto.yml?
+Answer: Yes; notebooks then render one at a time with their own header settings and no website navigation. Select all and press Cmd + / to comment or uncomment.
+
+--Claude Opus 5.5--
+Prompt: Commenting out all of _quarto.yml throws a "YAML value is missing" error.
+Answer: Quarto needs at least one setting; keep project: type: default uncommented and the rest commented.
