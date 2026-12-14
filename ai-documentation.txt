@@ -435,3 +435,15 @@ Answer: Binder copies the repo, installs environment.yml, runs postBuild once, t
 --Claude Opus 5.5--
 Prompt: What do you mean about the notebook?
 Answer: The project has two kinds of notebooks. The Quarto notebooks (.qmd) hold the analysis and become the website pages. The Binder notebook (jupyter_nb_docs/run_all.ipynb) is the Jupyter notebook Binder opens; it runs make all, which runs every .qmd notebook in order and builds the site.
+
+--Claude Opus 5.5--
+Prompt: Test the Binder notebook locally; what does running it do?
+Answer: jupyter lab runs a local server on the author's computer, not Binder. With the R kernel, run_all.ipynb runs make all (data, tests, notebooks, site) and ended with status 0.
+
+--Claude Opus 5.5--
+Prompt: The Report and home links do not work.
+Answer: The site was opened through JupyterLab's file server, which cannot show a folder's index.html, so links to _site/ returned 403. The site itself is fine; use quarto preview locally, and the links work on GitHub Pages. Updated the notebook's last cell to say so.
+
+--Claude Opus 5.5--
+Prompt: Check the notebook before committing.
+Answer: The notebook was committed before it was run, so no outputs were pushed. git diff showed only an empty cell, the R kernelspec (needed so Binder starts R) and language metadata: no outputs, paths or usernames. Outputs cleared before saving.
