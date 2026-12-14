@@ -104,6 +104,13 @@ count(useofforce_raw, `Incident Number`, sort = TRUE)
 
 ## Functions
 ```{r}
+# The weeks where all three datasets have records
+start_date <- as_date("2021-02-22")   # use of force records begin this week
+end_date   <- as_date("2026-12-06")   # last day of the last full week
+
+# The police station, where patrol and case reports are not neighborhood activity
+hq_block <- "2100 MARTIN LUTHER KING JR WAY"
+
 # Crimes the public reports (not ones officers find on patrol)
 crime_types <- c(
   "Theft Misdemeanor (Under $950)", "Theft Felony (over $950)",
@@ -133,20 +140,20 @@ clean_calls <- function(calls_raw) {
     mutate(date  = as_date(with_tz(CreateDatetime, "America/Los_Angeles")),
            week  = to_week(date),
            block = clean_block(`Block Address`)) |>
-    filter(!is.na(date), block != "2100 MARTIN LUTHER KING JR WAY") |>
+    filter(date >= start_date, date <= end_date, block != hq_block) |>
     select(date, week, block)
 }
 
-# Purpose: crime = public-reported cases since 2021, one row per case.
+# Purpose: crime = public-reported cases, one row per case, outside headquarters.
 # Input: the raw cases data frame. Output: a data frame of case_number, date, week, block.
 clean_cases <- function(cases_raw) {
   cases_raw |>
     mutate(date  = as_date(`Occurred Datetime`),
            week  = to_week(date),
            block = clean_block(`Block Address`)) |>
-    filter(date >= as_date("2021-01-01"),
+    filter(date >= start_date, date <= end_date,
            `Incident Type` %in% crime_types,
-           !is.na(block)) |>
+           !is.na(block), block != hq_block) |>
     distinct(`Case Number`, .keep_all = TRUE) |>
     select(case_number = `Case Number`, date, week, block)
 }
@@ -155,9 +162,10 @@ clean_cases <- function(cases_raw) {
 # Input: the raw use of force data frame. Output: a data frame of incident_number, date, week.
 clean_force <- function(useofforce_raw) {
   useofforce_raw |>
-    distinct(`Incident Number`, .keep_all = TRUE) |>
     mutate(date = as_date(OccurredDate),
            week = to_week(date)) |>
+    filter(date >= start_date, date <= end_date) |>
+    distinct(`Incident Number`, .keep_all = TRUE) |>
     select(incident_number = `Incident Number`, date, week)
 }
 ```

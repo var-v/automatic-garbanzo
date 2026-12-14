@@ -86,13 +86,6 @@ sum(panel$patrol) == nrow(calls)
 sum(panel$crime) == nrow(cases)
 ```
 
-## Drop partial weeks
-The first and last weeks in the data are incomplete, so they are removed.
-
-```{r}
-panel <- filter(panel, week > min(week), week < max(week))
-range(panel$week)
-```
 
 ## Add lagged patrol
 ```{r}

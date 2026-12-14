@@ -181,3 +181,7 @@ Answer: Three fepois models with block and week fixed effects (main with last we
 --Claude Fable 5.2--
 Prompt: Should plotting come before the analysis?
 Answer: Yes; order is clean, aggregate, plot, analyze. Wrote plot.qmd with weekly patrol, crime and use of force trends and a block-level patrol vs. crime scatter, saved to output/figures/.
+
+--Claude Fable 5.2--
+Prompt: Limit all datasets to where they all have data, in the cleaning step.
+Answer: Shared window from the week of Feb 22, 2021 (when use of force records begin) to Dec 6, 2026 (last full week), applied in clean.qmd along with excluding headquarters from cases; removed the partial-week step from aggregate.qmd.
