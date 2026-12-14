@@ -209,3 +209,23 @@ Answer: Confirmed the four notebooks fit together (run order, shared date window
 --Claude Opus 5.5--
 Prompt: What do I do about the outputs?
 Answer: Commit figures and model_results.rds (small, used by the report); ignore the other .rds files in output/data/ (rebuilt by the notebooks) with a .gitignore exception for model_results.rds.
+
+--Claude Opus 5.5--
+Prompt: Why do figures show up as untracked, and should generated outputs be committed?
+Answer: Untracked means not yet added and not ignored; two leftover figures from older plot versions should be deleted. Either commit figures or ignore all generated outputs; in both cases do a clean rebuild before committing or submitting.
+
+--Claude Opus 5.5--
+Prompt: Claude Code can't see my conda environment.
+Answer: Claude Code runs in a non-interactive shell that skips .zshrc; either start it from an activated terminal or have it use conda run -n proj_03-environment, noted in a CLAUDE.md file kept out of Git.
+
+--Claude Opus 5.5--
+Prompt: How to keep Claude Code out of my Documents folder with Mac settings.
+Answer: System Settings → Privacy & Security → Files and Folders, turn off Documents for the terminal app (and check Full Disk Access); use plan mode for read-only sessions.
+
+--Claude Code--
+Prompt: Review my project setup (read-only access) and list what's left to do.
+Answer: Ordered to-do list: finish the four notebooks, move functions to scripts, write tests, decide on analysis_stage01.qmd, write index.qmd and about.qmd, turn on the website, Makefile, Binder, PDF export, final cleanup.
+
+--Claude Opus 5.5--
+Prompt: Review Claude Code's to-do list.
+Answer: Order is right; run plot before analyze, drop analysis_stage01.qmd, test_functions.qmd is optional, decide on committing outputs before writing index.qmd, remove the TEMP block from .gitignore.
