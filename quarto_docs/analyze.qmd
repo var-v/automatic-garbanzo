@@ -3,19 +3,119 @@ title: "Analyze"
 engine: knitr
 format:
   html:
+    theme: lux
     toc: true
+    number-sections: true
     code-fold: true
     df-print: paged
-    embed-resources: false
+    include-in-header:
+      text: |
+        <style>
+          th { text-transform: none !important; }
+        </style>
 execute:
   warning: false
   message: false
 ---
+## Setup
+```{r}
+set.seed(123)
+library(tidyverse)
+library(fixest)
+```
 
+## Read the panel
+```{r}
+panel <- readRDS("../output/data/panel_block_week.rds")
+panel <- mutate(panel, year = year(week))
+head(panel, n = 5)
+```
+
+## Inspect
+```{r}
+data.frame(
+  rows            = nrow(panel),
+  mean_patrol     = mean(panel$patrol),
+  mean_crime      = mean(panel$crime),
+  share_no_crime  = mean(panel$crime == 0)
+)
+```
+
+## Functions
+```{r}
+# Purpose: estimate how last week's patrol relates to this week's crime.
+# Input: the block-week panel. Output: a fitted fixest model.
+fit_main <- function(panel) {
+  fepois(crime ~ patrol_lag1 | block + week, data = panel, cluster = ~block)
+}
+
+# Purpose: placebo test, using next week's patrol in place of last week's.
+# Input: the block-week panel. Output: a fitted fixest model.
+fit_placebo <- function(panel) {
+  fepois(crime ~ patrol_lead1 | block + week, data = panel, cluster = ~block)
+}
+
+# Purpose: estimate the patrol effect separately for each year.
+# Input: the block-week panel with a year column. Output: a fitted fixest model.
+fit_by_year <- function(panel) {
+  fepois(crime ~ i(year, patrol_lag1) | block + week, data = panel, cluster = ~block)
+}
+
+# Purpose: put a model's estimates in a table.
+# Input: a fitted fixest model.
+# Output: a data frame of term, estimate, low, high (95% interval) and percent_change.
+summarize_model <- function(model) {
+  estimates <- coef(model)
+  intervals <- confint(model)
+  data.frame(
+    term           = names(estimates),
+    estimate       = estimates,
+    low            = intervals[, 1],
+    high           = intervals[, 2],
+    percent_change = 100 * (exp(estimates) - 1),
+    row.names      = NULL
+  )
+}
+```
+
+## Question 1: is there a deterrence effect?
+Crime this week is modeled on patrol last week. Block effects compare each block with itself, and week effects remove citywide ups and downs.
+
+```{r}
+main <- fit_main(panel)
+main_results <- summarize_model(main)
+main_results
+```
+
+## Placebo test
+Next week's patrol cannot cause this week's crime. An estimate near zero supports the main result. An estimate far from zero means patrol is following crime.
+
+```{r}
+placebo <- fit_placebo(panel)
+placebo_results <- summarize_model(placebo)
+placebo_results
+```
+
+## Question 2: does the effect change over time?
+```{r}
+by_year <- fit_by_year(panel)
+by_year_results <- summarize_model(by_year)
+by_year_results
+```
+
+## Save
+```{r}
+results <- list(main = main_results, placebo = placebo_results, by_year = by_year_results)
+saveRDS(results, "../output/data/model_results.rds")
+```
 
 ## Session Info
 
+::: {.callout-note collapse="true" title="Show session info"}
 ```{r}
 #| label: session-info
-sessionInfo()
+R.version.string
+info <- sessionInfo()
+sapply(info$otherPkgs, function(pkg) pkg$Version)
 ```
+:::
