@@ -447,3 +447,23 @@ Answer: The site was opened through JupyterLab's file server, which cannot show 
 --Claude Opus 5.5--
 Prompt: Check the notebook before committing.
 Answer: The notebook was committed before it was run, so no outputs were pushed. git diff showed only an empty cell, the R kernelspec (needed so Binder starts R) and language metadata: no outputs, paths or usernames. Outputs cleared before saving.
+
+--Claude Opus 5.5--
+Prompt: The repo is private; what should I do?
+Answer: Binder needs a public repo, and Pages from a private repo needs a paid plan, so the spec assumes public. A search of the git history found only an old environment.yml prefix line with the Mac username; the author chose to leave it. The author made the repo public herself (GitHub asked for a password confirmation, "sudo mode").
+
+--Claude Opus 5.5--
+Prompt: Binder says "GitHub API rate limit exceeded."
+Answer: Binder's shared hourly limit for GitHub API requests ran out from overall traffic; nothing in the repo caused it. Waiting and retrying later fixed it.
+
+--Claude Opus 5.5--
+Prompt: Run the notebook on Binder.
+Answer: The Binder build succeeded (environment.yml and postBuild), and run_all.ipynb ran make all from /home/jovyan with status 0. All notebooks execute on Binder.
+
+--Claude Opus 5.5--
+Prompt: The project was supposed to go in another (course) repo.
+Answer: Finish and test in the personal repo first, then add the course repo as a second remote and push; update the repo links afterward. Do not force-push.
+
+--Claude Opus 5.5--
+Prompt: Publish to GitHub Pages first as a test.
+Answer: Steps: check git status, run quarto publish gh-pages (confirm the address), set Settings → Pages to the gh-pages branch, then check every page. Publishing can be undone in Settings → Pages.
