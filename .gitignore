@@ -67,3 +67,4 @@ __MACOSX/
 output/data/*.rds
 output/figures/*.png
 /index.html
+/about.html

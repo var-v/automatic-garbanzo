@@ -1,0 +1,12 @@
+---
+title: "About"
+format:
+  html:
+    theme: lux
+    toc: true
+    include-in-header:
+      text: |
+        <style>
+          th { text-transform: none !important; }
+        </style>
+---
