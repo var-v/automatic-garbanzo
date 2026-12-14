@@ -76,4 +76,4 @@ Here, AI suggested to drop missing rows. That introduces selection bias. Droppin
 
 
 *
-This is why we can't use the analysis. It shows that the cleaning step was one major reason why, and of sufficient severity to realize that the rest of the analysis was invalid too. 
+This is why we can't use the analysis. It shows that the cleaning step was one major reason why, that the error was of sufficient severity to suggest that the rest of the analysis was invalid too. 
