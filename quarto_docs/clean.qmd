@@ -27,11 +27,11 @@ library(tidyverse)
 ```{r}
 cases_raw <- read_csv("../data/raw/bpd_cases_data.csv")
 calls_raw <- read_csv("../data/raw/callsforservice_pst.csv")
-useofforce_raw <-read_csv("../data/raw/use_of_force.csv")
+useofforce_raw <- read_csv("../data/raw/use_of_force.csv")
 ```
 
 ## Inspect
-### Cases 
+### Cases
 #### Head
 ```{r}
 head(cases_raw, n = 5)
@@ -48,14 +48,18 @@ data.frame(
 )
 ```
 
-### Calls
+#### Incident types
+```{r}
+count(cases_raw, `Incident Type`, sort = TRUE)
+```
 
+### Calls
 #### Head
 ```{r}
 head(calls_raw, n = 5)
 ```
 
-#### Data Types
+#### Data types
 ```{r}
 data.frame(
   column   = names(calls_raw),
@@ -66,14 +70,23 @@ data.frame(
 )
 ```
 
-### Use of Force
+#### Source
+```{r}
+count(calls_raw, Source, sort = TRUE)
+```
 
+#### Call types
+```{r}
+count(calls_raw, `Call Type`, sort = TRUE)
+```
+
+### Use of Force
 #### Head
 ```{r}
 head(useofforce_raw, n = 5)
 ```
 
-#### Data Types 
+#### Data types
 ```{r}
 data.frame(
   column   = names(useofforce_raw),
@@ -84,7 +97,88 @@ data.frame(
 )
 ```
 
+#### Rows per incident
+```{r}
+count(useofforce_raw, `Incident Number`, sort = TRUE)
+```
 
+## Functions
+```{r}
+# Crimes the public reports (not ones officers find on patrol)
+crime_types <- c(
+  "Theft Misdemeanor (Under $950)", "Theft Felony (over $950)",
+  "Theft from Auto", "Theft from Person", "Vehicle Stolen",
+  "Burglary Auto", "Burglary Residential", "Burglary Commercial",
+  "Robbery", "Assault/Battery Misdemeanor", "Assault/Battery Felony"
+)
+
+# Purpose: find the Monday that starts each date's week.
+# Input: a Date vector. Output: a Date vector.
+to_week <- function(date) {
+  floor_date(date, "week", week_start = 1)
+}
+
+# Purpose: write addresses the same way in every dataset.
+# Input: a character vector. Output: a character vector.
+clean_block <- function(address) {
+  address |> str_to_upper() |> str_remove(", BERKELEY$") |> str_squish()
+}
+
+# Purpose: patrol = security checks officers started, outside headquarters.
+# Input: the raw calls data frame. Output: a data frame of date, week, block.
+clean_calls <- function(calls_raw) {
+  calls_raw |>
+    filter(Source %in% c("Officer Initiated", "On View"),
+           str_starts(`Call Type`, "CFS SEC")) |>
+    mutate(date  = as_date(with_tz(CreateDatetime, "America/Los_Angeles")),
+           week  = to_week(date),
+           block = clean_block(`Block Address`)) |>
+    filter(!is.na(date), block != "2100 MARTIN LUTHER KING JR WAY") |>
+    select(date, week, block)
+}
+
+# Purpose: crime = public-reported cases since 2021, one row per case.
+# Input: the raw cases data frame. Output: a data frame of case_number, date, week, block.
+clean_cases <- function(cases_raw) {
+  cases_raw |>
+    mutate(date  = as_date(`Occurred Datetime`),
+           week  = to_week(date),
+           block = clean_block(`Block Address`)) |>
+    filter(date >= as_date("2021-01-01"),
+           `Incident Type` %in% crime_types,
+           !is.na(block)) |>
+    distinct(`Case Number`, .keep_all = TRUE) |>
+    select(case_number = `Case Number`, date, week, block)
+}
+
+# Purpose: use of force = one row per incident.
+# Input: the raw use of force data frame. Output: a data frame of incident_number, date, week.
+clean_force <- function(useofforce_raw) {
+  useofforce_raw |>
+    distinct(`Incident Number`, .keep_all = TRUE) |>
+    mutate(date = as_date(OccurredDate),
+           week = to_week(date)) |>
+    select(incident_number = `Incident Number`, date, week)
+}
+```
+
+## Clean
+```{r}
+calls <- clean_calls(calls_raw)
+cases <- clean_cases(cases_raw)
+force <- clean_force(useofforce_raw)
+```
+
+```{r}
+c(calls = nrow(calls), cases = nrow(cases), force = nrow(force))
+```
+
+## Save
+```{r}
+saveRDS(calls, "../output/data/calls_clean.rds")
+saveRDS(cases, "../output/data/cases_clean.rds")
+saveRDS(force, "../output/data/force_clean.rds")
+```
 
 ## Session Info
 

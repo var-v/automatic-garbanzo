@@ -157,3 +157,15 @@ Answer: Yes; notebooks then render one at a time with their own header settings 
 --Claude Opus 5.5--
 Prompt: Commenting out all of _quarto.yml throws a "YAML value is missing" error.
 Answer: Quarto needs at least one setting; keep project: type: default uncommented and the rest commented.
+
+--Claude Opus 5.5--
+Prompt: Check my clean.qmd header, add the CSS for table headers, and explain the new clean_files/ folder.
+Answer: Header is fine; put include-in-header under html:. clean_files/ holds the page's supporting files when rendering outside a website, and .gitignore already ignores it.
+
+--Claude Fable 5.2--
+Prompt: Next data cleaning step, with the functions inside clean.qmd first.
+Answer: Category counts (Incident Type, Source, Call Type, rows per incident), then five documented functions (to_week, clean_block, clean_calls, clean_cases, clean_force), run and save the cleaned data to output/data/.
+
+--Claude Fable 5.2--
+Prompt: How to join the datasets by a key, and how the scripts, notebooks and Makefile fit together.
+Answer: Join patrol and crime on block and week with explicit by =, complete() so empty block-weeks are zero, use of force by week; scripts hold functions, notebooks source and run them, Makefile written last.
