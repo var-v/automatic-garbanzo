@@ -30,9 +30,3 @@ dependencies:
   - r-modelsummary=2.6
   - r-gridextra=2.3
   - r-testthat=3.3    # function tests
-
-  # --- Python ---
-  - pandas=3.1
-  - matplotlib=3.11
-  - seaborn=0.13
-  - openpyxl=3.1
