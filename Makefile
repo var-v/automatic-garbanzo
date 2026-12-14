@@ -8,11 +8,7 @@ all: data test site
 
 # Create the conda environment, or update it if it already exists
 env:
-	if conda env list | grep -q "^$(ENV_NAME) "; then \
-		conda env update -n $(ENV_NAME) -f environment.yml --prune; \
-	else \
-		conda env create -f environment.yml; \
-	fi
+	conda env update -n $(ENV_NAME) -f environment.yml --prune || conda env create -f environment.yml
 
 # Unzip the raw data (never overwrites existing files) and make it read-only
 data:
