@@ -467,3 +467,19 @@ Answer: Finish and test in the personal repo first, then add the course repo as 
 --Claude Opus 5.5--
 Prompt: Publish to GitHub Pages first as a test.
 Answer: Steps: check git status, run quarto publish gh-pages (confirm the address), set Settings → Pages to the gh-pages branch, then check every page. Publishing can be undone in Settings → Pages.
+
+--Claude Opus 5.5--
+Prompt: I did not run make clean before publishing.
+Answer: Not needed: quarto publish gh-pages re-renders every page from the current files. make clean only removes leftover outputs, which the site does not show; tests run separately with make test.
+
+--Claude Opus 5.5--
+Prompt: Why does GitHub say the branch is ahead and behind?
+Answer: gh-pages holds only the built website and main holds the project, so GitHub reports them as ahead and behind each other. This is expected; they should not be merged.
+
+--Claude Opus 5.5--
+Prompt: Does zipping the data keep the raw data from being edited?
+Answer: Partly. The tracked zip preserves the originals so they can be restored, unzip -n never overwrites, and chmod a-w makes the CSVs read-only. The README only mentioned the zip, so a fuller sentence was drafted. The preregistered compression check had not been done; unzip -t data/data.zip checks each file's checksum and can run in make data on every build.
+
+--Claude Opus 5.5--
+Prompt: Where should the Binder badge be?
+Answer: In the README (already there) and somewhere on the website: the top of index.qmd, plus the Launch Binder link in the navbar. The Binder notebook is jupyter_nb_docs/run_all.ipynb.
