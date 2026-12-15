@@ -13,7 +13,7 @@ project:
     - ai-documentation.qmd
 
 website:
-  title: "Patrol and the Deterrence Effect"
+  title: "🚔"
   search: true
   navbar:
     left:

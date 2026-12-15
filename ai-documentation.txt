@@ -483,3 +483,15 @@ Answer: Partly. The tracked zip preserves the originals so they can be restored,
 --Claude Opus 5.5--
 Prompt: Where should the Binder badge be?
 Answer: In the README (already there) and somewhere on the website: the top of index.qmd, plus the Launch Binder link in the navbar. The Binder notebook is jupyter_nb_docs/run_all.ipynb.
+
+--Claude Opus 5.5--
+Prompt: Add a police emoji to the title.
+Answer: Emoji work in Quarto titles: website: title in _quarto.yml (navbar, every page) or title in index.qmd.
+
+--Claude Opus 5.5--
+Prompt: Remove the Binder link from the navbar or the Report page.
+Answer: The author kept the navbar "Launch Binder" link and removed the badge line from index.qmd. Noted that the spec asks for the Binder badge on the website; the navbar link opens the same Binder and could show the badge image instead.
+
+--Claude Opus 5.5--
+Prompt: Add a link to the Berkeley data source.
+Answer: Linked the Berkeley Police Transparency Hub in the index data sentence, optionally as a navbar icon, and added it to the README source line next to the ArcGIS Online download link and date.
