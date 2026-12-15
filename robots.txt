@@ -1,0 +1,1 @@
+Sitemap: https://var-v.github.io/automatic-garbanzo/sitemap.xml

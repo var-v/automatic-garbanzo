@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>AI Documentation – Patrol and the Deterrence Effect</title>
+<title>AI Documentation – 🚔</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -89,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Patrol and the Deterrence Effect</span>
+    <span class="navbar-title">🚔</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -561,6 +561,27 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 <p><strong>Prompt:</strong> Publish to GitHub Pages first as a test.</p>
 <p><strong>Answer:</strong> Steps: check git status, run quarto publish gh-pages (confirm the address), set Settings → Pages to the gh-pages branch, then check every page. Publishing can be undone in Settings → Pages.</p>
+<hr>
+<p><strong>Prompt:</strong> I did not run make clean before publishing.</p>
+<p><strong>Answer:</strong> Not needed: quarto publish gh-pages re-renders every page from the current files. make clean only removes leftover outputs, which the site does not show; tests run separately with make test.</p>
+<hr>
+<p><strong>Prompt:</strong> Why does GitHub say the branch is ahead and behind?</p>
+<p><strong>Answer:</strong> gh-pages holds only the built website and main holds the project, so GitHub reports them as ahead and behind each other. This is expected; they should not be merged.</p>
+<hr>
+<p><strong>Prompt:</strong> Does zipping the data keep the raw data from being edited?</p>
+<p><strong>Answer:</strong> Partly. The tracked zip preserves the originals so they can be restored, unzip -n never overwrites, and chmod a-w makes the CSVs read-only. The README only mentioned the zip, so a fuller sentence was drafted. The preregistered compression check had not been done; unzip -t data/data.zip checks each file’s checksum and can run in make data on every build.</p>
+<hr>
+<p><strong>Prompt:</strong> Where should the Binder badge be?</p>
+<p><strong>Answer:</strong> In the README (already there) and somewhere on the website: the top of index.qmd, plus the Launch Binder link in the navbar. The Binder notebook is jupyter_nb_docs/run_all.ipynb.</p>
+<hr>
+<p><strong>Prompt:</strong> Add a police emoji to the title.</p>
+<p><strong>Answer:</strong> Emoji work in Quarto titles: website: title in _quarto.yml (navbar, every page) or title in index.qmd.</p>
+<hr>
+<p><strong>Prompt:</strong> Remove the Binder link from the navbar or the Report page.</p>
+<p><strong>Answer:</strong> The author kept the navbar “Launch Binder” link and removed the badge line from index.qmd. Noted that the spec asks for the Binder badge on the website; the navbar link opens the same Binder and could show the badge image instead.</p>
+<hr>
+<p><strong>Prompt:</strong> Add a link to the Berkeley data source.</p>
+<p><strong>Answer:</strong> Linked the Berkeley Police Transparency Hub in the index data sentence, optionally as a navbar icon, and added it to the README source line next to the ArcGIS Online download link and date.</p>
 </section>
 </div>
 
@@ -640,7 +661,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/var-v\.github\.io\/automatic-garbanzo\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
