@@ -16,7 +16,9 @@ STAT 159 · Fall 2026
 
 
 
-*This project shows how "p-hacking" can happen accidentally. It shows why good statistical methodology and multiple stages of review are important. When data science is reproducible, it helps find subtle, hard-to-catch mistakes. Such mistakes are extremely common in statistics, and greatly affect the validity of conclusions. It was originally intended to test hypotheses about the deterrence effect in crime, using records from Berkeley's Police Transparency Hub.*
+This project was originally intended to test hypotheses about the deterrence effect in crime, using records from Berkeley's Police Transparency Hub. I accidentally broke the analysis halfway through and stopped, to prevent "p-hacking." So, the project shifted to an exploration of why good statistical methodology and multiple stages of review are important. The project shows how "p-hacking" can happen accidentally, from basic mistakes in statistics. These kinds of mistakes are extremely common, because they are very subtle and hard-to-catch. They also greatly affect the validity of conclusions drawn from the data. 
+
+Statistics requires precision, interpretation, and decisions from the analyst at every stage. Even decisions that seem small or inconsequential can make or break an analysis, and they're very easy to accidentally overlook. When data science is done reproducibly, it helps the original analyst and other reviewers find and correct errors, and draw the right conclusions from the data.
 
 > [!IMPORTANT]
 > **Issue https://github.com/var-v/automatic-garbanzo/issues/1**
