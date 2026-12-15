@@ -13,6 +13,12 @@ STAT 159 · Fall 2026
 ![Quarto](https://img.shields.io/badge/Quarto-75AADB?logo=quarto&logoColor=white)
  
 </div>
+
+> [!IMPORTANT]
+> **Issue https://github.com/var-v/automatic-garbanzo/issues/1**
+> 
+> A very basic data cleaning mistake, *not defining the unit of observation first*. Opened after reviewing the project. It did not affect anything else, and illustrates the points mentioned in the "About" section of the website.
+
  
 ## Overview
  
@@ -30,7 +36,7 @@ The original plan did not work out. The project explains how and why that happen
 - **Stage 1** (`quarto_docs/analysis_stage01.qmd`): case study of the first analysis.
 - **Stage 2** (`quarto_docs/analysis_stage02.qmd`): what went wrong.
 
-See website for the explanation. Many items in the repo are listed on there, each with their own pages. 
+See website for the explanation. Many items in the repo are listed on there, each with their own pages.
  
 ## Quick Start
  
