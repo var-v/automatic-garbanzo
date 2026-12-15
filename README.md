@@ -14,12 +14,17 @@ STAT 159 · Fall 2026
  
 </div>
 
+
+
+*This project shows how "p-hacking" can happen accidentally. It shows why good statistical methodology and multiple stages of review are important. When data science is reproducible, it helps find subtle, hard-to-catch mistakes. Such mistakes are extremely common in statistics, and greatly affect the validity of conclusions. It was originally intended to test hypotheses about the deterrence effect in crime, using records from Berkeley's Police Transparency Hub.*
+
 > [!IMPORTANT]
 > **Issue https://github.com/var-v/automatic-garbanzo/issues/1**
 > 
-> A very basic data cleaning mistake, *not defining the unit of observation first*. Opened after reviewing the project. It did not affect anything else, and illustrates the points mentioned in the "About" section of the website.
+> A very basic data cleaning mistake, *not defining the unit of observation first*. Opened after reviewing the project. It did not affect anything else, and illustrates the points mentioned in the "About" section of the website:
+> 
+> https://var-v.github.io/automatic-garbanzo/about.html
 
- 
 ## Overview
  
 In criminology, the *deterrence effect* is the idea that increased patrol helps prevent crime. Using police transparency logs, this project asks:
