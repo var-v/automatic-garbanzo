@@ -73,9 +73,9 @@ Source: Berkeley Police Department, published on [ArcGIS Online](https://www.arc
 | `bpd_cases_data.csv` | Reported cases, 2016–2026 |
 | `use_of_force.csv` | Use of force incidents, 2021–2026 |
  
- 
+
 > [!NOTE]
-> The raw CSVs are stored in data/data.zip, which is tracked by Git, so the original files can always be restored. make data unzips them into data/raw/ (not tracked) without overwriting, and makes them read-only so they can't be changed by accident.
+> The raw CSVs are stored in `data/data.zip`, which is tracked by Git, so the original files can always be restored. `make data` checks the zip with `unzip -t`, unzips the CSVs into `data/raw/` (not tracked) without overwriting, and makes them read-only so they can't be changed by accident.
  
 ## Structure
  

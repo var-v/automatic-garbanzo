@@ -495,3 +495,11 @@ Answer: The author kept the navbar "Launch Binder" link and removed the badge li
 --Claude Opus 5.5--
 Prompt: Add a link to the Berkeley data source.
 Answer: Linked the Berkeley Police Transparency Hub in the index data sentence, optionally as a navbar icon, and added it to the README source line next to the ArcGIS Online download link and date.
+
+--Claude Opus 5.5--
+Prompt: Zip is lossless, so why check it?
+Answer: The method is lossless, but a file can still be corrupted; unzip -t checks each file against its stored checksum. Added it to make data. All three CSVs tested OK ("No errors detected"), completing the compression check from the preregistration.
+
+--Claude Opus 5.5--
+Prompt: Rewrite the README data note.
+Answer: One note: the tracked zip lets the originals be restored, make data checks the zip, unzips without overwriting and makes the CSVs read-only, and all cleaning happens in code.

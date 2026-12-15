@@ -10,9 +10,10 @@ all: data test site
 env:
 	conda env update -n $(ENV_NAME) -f environment.yml --prune || conda env create -f environment.yml
 
-# Unzip the raw data (never overwrites existing files) and make it read-only
+# Check the zip, unzip the raw data (never overwrites existing files) and make it read-only
 data:
 	mkdir -p data/raw
+	unzip -t data/data.zip
 	unzip -n data/data.zip -d data/raw
 	chmod a-w data/raw/*.csv
 
